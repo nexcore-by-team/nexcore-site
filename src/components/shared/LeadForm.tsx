@@ -42,7 +42,7 @@ export function LeadForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       <div className="space-y-1.5">
-        <Label htmlFor="lead-name" className="text-sm text-zinc-300">
+        <Label htmlFor="lead-name" className="text-sm text-foreground/90">
           {form.nameLabel}
         </Label>
         <Input
@@ -50,15 +50,15 @@ export function LeadForm() {
           placeholder={form.namePlaceholder}
           autoComplete="name"
           {...register("name")}
-          className="h-10 border-border bg-background text-white placeholder:text-zinc-600 focus-visible:ring-[#00F0FF]"
+          className="h-10 border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
         />
         {errors.name && (
-          <p className="text-xs text-red-400">{errors.name.message}</p>
+          <p className="text-xs text-destructive">{errors.name.message}</p>
         )}
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="lead-contact" className="text-sm text-zinc-300">
+        <Label htmlFor="lead-contact" className="text-sm text-foreground/90">
           {form.contactLabel}
         </Label>
         <Input
@@ -66,15 +66,15 @@ export function LeadForm() {
           placeholder={form.contactPlaceholder}
           autoComplete="tel"
           {...register("contact")}
-          className="h-10 border-border bg-background text-white placeholder:text-zinc-600 focus-visible:ring-[#00F0FF]"
+          className="h-10 border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
         />
         {errors.contact && (
-          <p className="text-xs text-red-400">{errors.contact.message}</p>
+          <p className="text-xs text-destructive">{errors.contact.message}</p>
         )}
       </div>
 
       <div className="space-y-2">
-        <span className="text-sm font-medium text-zinc-300">
+        <span className="text-sm font-medium text-foreground/90">
           {form.serviceLabel}
         </span>
         <div className="grid grid-cols-1 gap-1.5 min-[380px]:grid-cols-2">
@@ -86,21 +86,21 @@ export function LeadForm() {
                 {...register("service")}
                 className="peer sr-only"
               />
-              <span className="block rounded-md border border-border bg-background px-2.5 py-2 text-left text-xs leading-snug text-zinc-400 transition-colors hover:border-zinc-700 hover:text-white peer-checked:border-[#00F0FF] peer-checked:bg-[#00F0FF]/10 peer-checked:text-white">
+              <span className="block rounded-md border border-border bg-background px-2.5 py-2 text-left text-xs leading-snug text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-foreground">
                 {option.label}
               </span>
             </label>
           ))}
         </div>
         {errors.service && (
-          <p className="text-xs text-red-400">{errors.service.message}</p>
+          <p className="text-xs text-destructive">{errors.service.message}</p>
         )}
       </div>
 
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="h-11 w-full bg-[#00F0FF] text-base font-bold text-black hover:bg-[#00B8D4]"
+        className="h-11 w-full bg-primary text-base font-bold text-primary-foreground hover:bg-accent"
       >
         {isSubmitting ? (
           <>
@@ -115,7 +115,9 @@ export function LeadForm() {
         )}
       </Button>
 
-      <p className="text-center text-[11px] text-zinc-500">{form.footnote}</p>
+      <p className="text-center text-[11px] text-muted-foreground">
+        {form.footnote}
+      </p>
     </form>
   );
 }

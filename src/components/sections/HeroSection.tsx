@@ -20,24 +20,25 @@ export function HeroSection() {
       className="relative overflow-hidden border-b border-border bg-background py-16 lg:py-24"
     >
       <div className="bg-tech-grid pointer-events-none absolute inset-0 -z-20" />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_25%_30%,rgba(0,240,255,0.10),transparent_45%),radial-gradient(circle_at_80%_50%,rgba(0,240,255,0.12),transparent_45%)]" />
+      <div className="pointer-events-none absolute top-1/4 -left-24 -z-10 h-[420px] w-[420px] rounded-full bg-primary/10 blur-[120px]" />
+      <div className="pointer-events-none absolute top-1/3 -right-24 -z-10 h-[420px] w-[420px] rounded-full bg-primary/15 blur-[130px]" />
 
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 xl:grid-cols-[1.1fr_0.9fr] xl:gap-16">
         <div>
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-zinc-300 backdrop-blur sm:text-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00F0FF] shadow-[0_0_10px_#00F0FF]" />
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-muted-foreground backdrop-blur sm:text-xs">
+            <span className="shadow-dot h-1.5 w-1.5 rounded-full bg-primary" />
             {badge}
           </div>
 
-          <h1 className="text-4xl leading-[1.05] font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl leading-[1.05] font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             {title.prefix}
-            <span className="text-[#00F0FF]">{title.accent1}</span>
+            <span className="text-primary">{title.accent1}</span>
             {title.middle}
             {title.beforeAccent2}
-            <span className="text-[#00F0FF]">{title.accent2}</span>
+            <span className="text-primary">{title.accent2}</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             {description}
           </p>
 
@@ -46,7 +47,7 @@ export function HeroSection() {
               asChild
               size="lg"
               variant="outline"
-              className="w-full border-[#1F2430] bg-card/60 text-white hover:border-[#00F0FF]/60 hover:bg-card sm:w-auto"
+              className="w-full border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-card sm:w-auto"
             >
               <Link href="#services">{buttons.primary}</Link>
             </Button>
@@ -55,7 +56,7 @@ export function HeroSection() {
               asChild
               size="lg"
               variant="outline"
-              className="w-full border-[#1F2430] bg-card/60 text-white hover:border-[#00F0FF]/60 hover:bg-card sm:w-auto"
+              className="w-full border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-card sm:w-auto"
             >
               <Link
                 href="https://t.me/nexcoreby"
@@ -68,12 +69,12 @@ export function HeroSection() {
             </Button>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm text-zinc-300">
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm text-muted-foreground">
             {trustItems.map((item) => {
               const Icon = trustIcons[item.icon];
               return (
                 <div key={item.text} className="flex items-center gap-2">
-                  <Icon className="h-4 w-4 shrink-0 text-[#00F0FF]" />
+                  <Icon className="h-4 w-4 shrink-0 text-primary" />
                   <span>{item.text}</span>
                 </div>
               );
@@ -83,13 +84,15 @@ export function HeroSection() {
 
         <div className="mx-auto w-full max-w-xl xl:mx-0 xl:max-w-none">
           <div className="relative">
-            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-[#00F0FF]/25 via-transparent to-transparent blur-xl" />
-            <div className="relative rounded-2xl border border-border bg-card p-6 shadow-[0_0_50px_rgba(0,240,255,0.08)] sm:p-8">
+            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-primary/25 via-transparent to-transparent blur-xl" />
+            <div className="shadow-glow relative rounded-2xl border border-border bg-card p-6 sm:p-8">
               <div className="mb-6">
-                <h2 className="text-xl font-bold text-white sm:text-2xl">
+                <h2 className="text-xl font-bold text-foreground sm:text-2xl">
                   {form.title}
                 </h2>
-                <p className="mt-1.5 text-sm text-zinc-400">{form.subtitle}</p>
+                <p className="mt-1.5 text-sm text-muted-foreground">
+                  {form.subtitle}
+                </p>
               </div>
 
               <LeadForm />

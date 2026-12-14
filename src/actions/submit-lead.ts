@@ -78,7 +78,7 @@ export async function submitLeadAction(
 
     return {
       success: true,
-      message: "Заявка отправлена! Свяжусь с вами в ближайшее время.",
+      message: "Заявка отправлена! Свяжемся с вами в ближайшее время.",
     };
   } catch (error) {
     console.error("Telegram request failed:", error);

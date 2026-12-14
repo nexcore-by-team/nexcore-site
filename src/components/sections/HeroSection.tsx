@@ -1,0 +1,102 @@
+import Link from "next/link";
+import { FileCheck2, Palette, Send, ShieldCheck } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { LeadForm } from "@/components/shared/LeadForm";
+import { heroContent } from "@/config/hero";
+
+const trustIcons = {
+  palette: Palette,
+  shield: ShieldCheck,
+  file: FileCheck2,
+} as const;
+
+export function HeroSection() {
+  const { badge, title, description, buttons, trustItems, form } = heroContent;
+
+  return (
+    <section
+      id="contact"
+      className="relative overflow-hidden border-b border-border bg-background py-16 lg:py-24"
+    >
+      <div className="bg-tech-grid pointer-events-none absolute inset-0 -z-20" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_25%_30%,rgba(0,240,255,0.10),transparent_45%),radial-gradient(circle_at_80%_50%,rgba(0,240,255,0.12),transparent_45%)]" />
+
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 xl:grid-cols-[1.1fr_0.9fr] xl:gap-16">
+        <div>
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-zinc-300 backdrop-blur sm:text-xs">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00F0FF] shadow-[0_0_10px_#00F0FF]" />
+            {badge}
+          </div>
+
+          <h1 className="text-4xl leading-[1.05] font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            {title.prefix}
+            <span className="text-[#00F0FF]">{title.accent1}</span>
+            {title.middle}
+            {title.beforeAccent2}
+            <span className="text-[#00F0FF]">{title.accent2}</span>
+          </h1>
+
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+            {description}
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="w-full border-[#1F2430] bg-card/60 text-white hover:border-[#00F0FF]/60 hover:bg-card sm:w-auto"
+            >
+              <Link href="#services">{buttons.primary}</Link>
+            </Button>
+
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="w-full border-[#1F2430] bg-card/60 text-white hover:border-[#00F0FF]/60 hover:bg-card sm:w-auto"
+            >
+              <Link
+                href="https://t.me/nexcoreby"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Send className="mr-2 h-4 w-4" />
+                {buttons.telegram}
+              </Link>
+            </Button>
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm text-zinc-300">
+            {trustItems.map((item) => {
+              const Icon = trustIcons[item.icon];
+              return (
+                <div key={item.text} className="flex items-center gap-2">
+                  <Icon className="h-4 w-4 shrink-0 text-[#00F0FF]" />
+                  <span>{item.text}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mx-auto w-full max-w-xl xl:mx-0 xl:max-w-none">
+          <div className="relative">
+            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-[#00F0FF]/25 via-transparent to-transparent blur-xl" />
+            <div className="relative rounded-2xl border border-border bg-card p-6 shadow-[0_0_50px_rgba(0,240,255,0.08)] sm:p-8">
+              <div className="mb-6">
+                <h2 className="text-xl font-bold text-white sm:text-2xl">
+                  {form.title}
+                </h2>
+                <p className="mt-1.5 text-sm text-zinc-400">{form.subtitle}</p>
+              </div>
+
+              <LeadForm />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

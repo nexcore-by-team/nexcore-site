@@ -65,8 +65,11 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
         </ul>
       </div>
 
-      <div className="mt-auto pt-8">
-        <ScrollToContactButton label={servicesContent.cta} />
+          <div className="mt-auto pt-8">
+        <ScrollToContactButton
+          label={servicesContent.cta}
+          highlighted={tariff.featured}
+        />
       </div>
     </article>
   );

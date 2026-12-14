@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className="dark">
+    <html lang="ru" className="dark motion-safe:scroll-smooth">
       <body className={`${inter.variable} ${jetbrains.variable} font-sans antialiased`}>
         {children}
         <Toaster position="top-center" richColors />

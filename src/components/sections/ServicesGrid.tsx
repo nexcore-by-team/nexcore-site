@@ -1,7 +1,6 @@
-import Link from "next/link";
-import { ArrowRight, Check, Clock } from "lucide-react";
+import { Check, Clock } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { ScrollToContactButton } from "@/components/shared/ScrollToContactButton";
 import { servicesContent, type ServiceTariff } from "@/config/services";
 import { cn } from "@/lib/utils";
 
@@ -9,7 +8,7 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
   return (
     <article
       className={cn(
-        "relative flex h-full flex-col rounded-2xl border bg-card p-6 sm:p-8",
+        "relative flex h-full flex-col rounded-2xl border bg-card p-6 sm:p-8 transition-colors hover:border-primary/50",
         tariff.featured
           ? "border-primary/50 bg-gradient-to-b from-primary/10 via-card to-card shadow-glow"
           : "border-border"
@@ -21,9 +20,11 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
         </span>
       )}
 
-      <h3 className="text-xl font-bold text-foreground">{tariff.title}</h3>
+      <h3 className="text-xl font-bold text-foreground lg:min-h-[3.5rem]">
+        {tariff.title}
+      </h3>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 lg:min-h-[4.5rem] lg:content-start xl:min-h-0">
         <p className="text-3xl font-extrabold tracking-tight text-primary">
           {servicesContent.pricePrefix}{" "}
           {tariff.priceFrom.toLocaleString("ru-RU")}{" "}
@@ -39,12 +40,12 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
         <p className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
           {servicesContent.audienceLabel}
         </p>
-        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground lg:min-h-[4.5rem]">
           {tariff.audience}
         </p>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-6 flex-1">
         <p className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
           {servicesContent.includesLabel}
         </p>
@@ -65,21 +66,7 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
       </div>
 
       <div className="mt-auto pt-8">
-        <Button
-          asChild
-          variant={tariff.featured ? "default" : "outline"}
-          className={cn(
-            "h-11 w-full font-semibold",
-            tariff.featured
-              ? "bg-primary text-primary-foreground hover:bg-accent"
-              : "border-border bg-background text-foreground hover:border-primary/60 hover:bg-card"
-          )}
-        >
-          <Link href="#contact">
-            {servicesContent.cta}
-            <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
-          </Link>
-        </Button>
+        <ScrollToContactButton label={servicesContent.cta} />
       </div>
     </article>
   );
@@ -92,11 +79,9 @@ export function ServicesGrid() {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="relative scroll-mt-24 overflow-hidden border-b border-border bg-background py-16 lg:py-24"
+      className="scroll-mt-24 border-b border-border bg-background py-16 lg:py-24"
     >
-      <div className="bg-tech-grid pointer-events-none absolute inset-0 opacity-60" />
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-muted-foreground sm:text-xs">
             <span className="shadow-dot h-1.5 w-1.5 rounded-full bg-primary" />

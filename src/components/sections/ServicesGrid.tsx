@@ -76,12 +76,14 @@ export function ServicesGrid() {
   const { badge, title, description, tariffs } = servicesContent;
 
   return (
-    <section
-      id="services"
-      aria-labelledby="services-title"
-      className="scroll-mt-24 border-b border-border bg-background py-16 lg:py-24"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+<section
+  aria-labelledby="services-title"
+  className="border-b border-border bg-background py-16 lg:py-24"
+>
+      <div
+  id="services"
+  className="mx-auto max-w-6xl scroll-mt-16 px-4 sm:px-6 lg:scroll-mt-8"
+>
         <div className="mx-auto max-w-2xl text-center">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-muted-foreground sm:text-xs">
             <span className="shadow-dot h-1.5 w-1.5 rounded-full bg-primary" />

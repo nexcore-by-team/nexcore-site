@@ -40,8 +40,8 @@ export function LeadForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-      <div className="space-y-1.5">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-3" noValidate>
+      <div className="space-y-1">
         <Label htmlFor="lead-name" className="text-sm text-foreground/90">
           {form.nameLabel}
         </Label>
@@ -52,12 +52,12 @@ export function LeadForm() {
           {...register("name")}
           className="h-10 border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
         />
-        {errors.name && (
-          <p className="text-xs text-destructive">{errors.name.message}</p>
-        )}
+        <p className="mt-0.5 min-h-4 text-[11px] leading-4 text-destructive">
+          {errors.name?.message ?? ""}
+        </p>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="space-y-1">
         <Label htmlFor="lead-contact" className="text-sm text-foreground/90">
           {form.contactLabel}
         </Label>
@@ -68,12 +68,12 @@ export function LeadForm() {
           {...register("contact")}
           className="h-10 border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
         />
-        {errors.contact && (
-          <p className="text-xs text-destructive">{errors.contact.message}</p>
-        )}
+        <p className="mt-0.5 min-h-4 text-[11px] leading-4 text-destructive">
+          {errors.contact?.message ?? ""}
+        </p>
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         <span className="text-sm font-medium text-foreground/90">
           {form.serviceLabel}
         </span>
@@ -92,15 +92,15 @@ export function LeadForm() {
             </label>
           ))}
         </div>
-        {errors.service && (
-          <p className="text-xs text-destructive">{errors.service.message}</p>
-        )}
+        <p className="mt-0.5 min-h-4 text-[11px] leading-4 text-destructive">
+          {errors.service?.message ?? ""}
+        </p>
       </div>
 
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="h-11 w-full bg-primary text-base font-bold text-primary-foreground hover:bg-accent"
+        className="h-11 w-full cursor-pointer bg-primary text-base font-bold text-primary-foreground hover:bg-accent disabled:cursor-not-allowed"
       >
         {isSubmitting ? (
           <>

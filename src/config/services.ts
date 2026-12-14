@@ -1,0 +1,94 @@
+export const serviceIds = ["landing", "multipage", "integrations"] as const;
+
+export type ServiceId = (typeof serviceIds)[number];
+
+export interface ServiceTariff {
+  readonly id: ServiceId;
+  readonly title: string;
+  readonly priceFrom: number;
+  readonly currency: "BYN";
+  readonly duration: string;
+  readonly audience: string;
+  readonly includes: readonly string[];
+  readonly featured?: boolean;
+}
+
+export interface ServicesContent {
+  readonly badge: string;
+  readonly title: {
+    readonly prefix: string;
+    readonly accent: string;
+  };
+  readonly description: string;
+  readonly pricePrefix: string;
+  readonly audienceLabel: string;
+  readonly includesLabel: string;
+  readonly cta: string;
+  readonly featuredBadge: string;
+  readonly tariffs: readonly ServiceTariff[];
+}
+
+export const servicesContent = {
+  badge: "[ УСЛУГИ И ЦЕНЫ ]",
+  title: {
+    prefix: "Услуги и ",
+    accent: "прозрачные цены",
+  },
+  description:
+    "Фиксируем стартовую стоимость и сроки до старта. После брифа называем точную смету — без скрытых доплат в процессе работы.",
+  pricePrefix: "от",
+  audienceLabel: "Для кого",
+  includesLabel: "Что входит",
+  cta: "Обсудить задачу",
+  featuredBadge: "Рекомендуем",
+  tariffs: [
+    {
+      id: "landing",
+      title: "Лендинг под ключ",
+      priceFrom: 800,
+      currency: "BYN",
+      duration: "7–14 дней",
+      audience:
+        "Запуск рекламы, презентация конкретной услуги, сбор заявок.",
+      includes: [
+        "Анализ ниши и конкурентов",
+        "Продающая структура блоков",
+        "Уникальный дизайн и адаптив",
+        "Форма заявок в Telegram",
+        "Базовое SEO и подключение Яндекс.Метрики / GA4",
+      ],
+    },
+    {
+      id: "multipage",
+      title: "Многостраничный сайт с SEO",
+      priceFrom: 1800,
+      currency: "BYN",
+      duration: "от 14 дней",
+      audience:
+        "Компании, студии и эксперты, которым нужен полноценный сайт услуг, портфолио и блог.",
+      includes: [
+        "Проектирование структуры страниц",
+        "Каталоги услуг и кейсов",
+        "Раздел блога (MDX)",
+        "Высокая скорость загрузки (PageSpeed 90+)",
+        "Техническое SEO и микроразметка",
+      ],
+      featured: true,
+    },
+    {
+      id: "integrations",
+      title: "Интеграции и доработки",
+      priceFrom: 150,
+      currency: "BYN",
+      duration: "1–5 дней",
+      audience:
+        "Действующие сайты, которым нужно ускорение, новые блоки или автоматизация заявок.",
+      includes: [
+        "Подключение заявок в Telegram-бота",
+        "Простые Telegram-боты для приёма лидов и квизов",
+        "Базовый проброс заявок в CRM по вебхуку",
+        "Вёрстка новых секций и оптимизация скорости",
+      ],
+    },
+  ],
+} as const satisfies ServicesContent;

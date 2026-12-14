@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 
-const inter = Inter({ 
+const inter = Inter({
   subsets: ["latin", "cyrillic"],
   variable: "--font-inter",
 });
 
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-jetbrains",
+});
+
 export const metadata: Metadata = {
-  title: "Nexcore | Сайты и веб-сервисы",
-  description: "Разработка сайтов и веб-сервисов в Минске.",
+  title: "Nexcore | Сайты и веб-сервисы Минск",
+  description:
+    "Разработка продающих сайтов и веб-сервисов под ключ. Официально по договору (НПД).",
 };
 
 export default function RootLayout({
@@ -19,10 +25,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru"> {}
-      <body className={`${inter.variable} antialiased`}>
+    <html lang="ru" className="dark">
+      <body className={`${inter.variable} ${jetbrains.variable} font-sans antialiased`}>
         {children}
-        <Toaster position="top-center" richColors /> {}
+        <Toaster position="top-center" richColors />
       </body>
     </html>
   );

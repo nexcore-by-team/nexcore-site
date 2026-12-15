@@ -23,14 +23,14 @@ export const heroContent = {
     subtitle:
       "Оставьте контакт — свяжемся в Telegram или по телефону, изучим задачу и подготовим расчёт стоимости.",
     nameLabel: "Ваше имя",
-    namePlaceholder: "Алексей",
+    namePlaceholder: "Как к вам обращаться?",
     contactLabel: "Телефон или Telegram",
-    contactPlaceholder: "@username или +375...",
-    serviceLabel: "Какая задача стоит?",
+    contactPlaceholder: "+375 29 123-45-67 или @username",
+    serviceLabel: "Выберите услугу",
     serviceOptions: [
       { value: "landing", label: "Лендинг под ключ" },
       { value: "multipage", label: "Многостраничный сайт" },
-      { value: "redesign", label: "Доработка / Редизайн" },
+      { value: "redesign", label: "Интеграции / Доработка" },
       { value: "other", label: "Другая задача" },
     ],
     submitText: "Получить расчёт",

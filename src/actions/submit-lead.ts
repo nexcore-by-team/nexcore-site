@@ -11,7 +11,7 @@ export type LeadActionState = {
 const SERVICE_LABELS: Record<LeadFormValues["service"], string> = {
   landing: "Лендинг под ключ",
   multipage: "Многостраничный сайт",
-  redesign: "Доработка / Редизайн",
+  redesign: "Интеграции / Доработка",
   other: "Другая задача",
 };
 
@@ -34,13 +34,14 @@ export async function submitLeadAction(
     };
   }
 
-  const { name, contact, service } = parsed.data;
+  const { name, contact, service, comment } = parsed.data;
   const text = [
     "🚀 Новая заявка с сайта NEXCORE",
     "",
     `👤 Имя: ${name}`,
     `📱 Контакт: ${contact}`,
     `🛠 Задача: ${SERVICE_LABELS[service]}`,
+    ...(comment ? [`💬 Детали: ${comment}`] : []),
   ].join("\n");
 
   const token = process.env.TELEGRAM_BOT_TOKEN;

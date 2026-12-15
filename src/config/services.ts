@@ -1,15 +1,19 @@
+import type { LeadFormValues } from "@/schemas/lead.schema";
+
 export const serviceIds = ["landing", "multipage", "integrations"] as const;
 
 export type ServiceId = (typeof serviceIds)[number];
 
 export interface ServiceTariff {
   readonly id: ServiceId;
+  readonly formService: LeadFormValues["service"];
   readonly title: string;
   readonly priceFrom: number;
   readonly currency: "BYN";
   readonly duration: string;
   readonly audience: string;
   readonly includes: readonly string[];
+  readonly cta: string;
   readonly featured?: boolean;
 }
 
@@ -23,7 +27,6 @@ export interface ServicesContent {
   readonly pricePrefix: string;
   readonly audienceLabel: string;
   readonly includesLabel: string;
-  readonly cta: string;
   readonly featuredBadge: string;
   readonly tariffs: readonly ServiceTariff[];
 }
@@ -39,57 +42,62 @@ export const servicesContent = {
   pricePrefix: "от",
   audienceLabel: "Для кого",
   includesLabel: "Что входит",
-  cta: "Обсудить задачу",
   featuredBadge: "Популярный выбор",
   tariffs: [
     {
       id: "landing",
+      formService: "landing",
       title: "Лендинг под ключ",
       priceFrom: 800,
       currency: "BYN",
       duration: "7–14 дней",
       audience:
-        "Запуск рекламы, презентация конкретной услуги, сбор заявок.",
+        "Малый бизнес, мастера и эксперты для быстрого запуска рекламы и заявок.",
       includes: [
         "Анализ ниши и конкурентов",
-        "Продающая структура блоков",
+        "Продающая структура и тексты",
         "Уникальный дизайн и адаптив",
-        "Форма заявок в Telegram",
-        "Базовое SEO и подключение Яндекс.Метрики / GA4",
+        "Заявки в Telegram без спама",
+        "Базовое SEO, Метрика и GA4",
       ],
+      cta: "Заказать лендинг",
     },
     {
       id: "multipage",
+      formService: "multipage",
       title: "Многостраничный сайт с SEO",
       priceFrom: 1800,
       currency: "BYN",
       duration: "от 14 дней",
       audience:
-        "Компании, студии и эксперты, которым нужен полноценный сайт услуг, портфолио и блог.",
+        "Компании, сервисы и специалисты, которым нужен поток клиентов из поиска.",
       includes: [
         "Проектирование структуры страниц",
-        "Каталоги услуг и кейсов",
-        "Раздел блога (MDX)",
-        "Высокая скорость загрузки (PageSpeed 90+)",
+        "Каталоги услуг, кейсов и отзывов",
+        "Раздел блога для SEO-трафика",
+        "Скорость загрузки PageSpeed 90+",
         "Техническое SEO и микроразметка",
       ],
+      cta: "Обсудить проект",
       featured: true,
     },
     {
       id: "integrations",
+      formService: "redesign",
       title: "Интеграции и доработки",
       priceFrom: 150,
       currency: "BYN",
       duration: "1–5 дней",
       audience:
-        "Действующие сайты, которым нужно ускорение, новые блоки или доработка форм обратной связи.",
+        "Владельцы действующих сайтов, которым нужно ускорение или правки.",
       includes: [
-        "Отправка заявок с сайта в Telegram",
-        "Редизайн и вёрстка новых блоков и страниц",
-        "Адаптив под мобильные устройства",
-        "Оптимизация и ускорение загрузки сайта (PageSpeed)",
-        "Доработка и валидация форм обратной связи",
+        "Отправка заявок в Telegram",
+        "Редизайн и вёрстка новых блоков",
+        "Адаптив под мобильные экраны",
+        "Ускорение загрузки PageSpeed",
+        "Доработка и валидация форм",
       ],
+      cta: "Оценить задачу",
     },
   ],
 } as const satisfies ServicesContent;

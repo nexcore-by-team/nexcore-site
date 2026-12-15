@@ -8,9 +8,9 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
   return (
     <article
       className={cn(
-        "relative flex h-full flex-col rounded-2xl border bg-card p-6 sm:p-8 transition-colors hover:border-primary/50",
+        "relative flex h-full flex-col rounded-2xl border bg-card p-6 transition-colors hover:border-primary/50 sm:p-8 lg:p-6 xl:p-8",
         tariff.featured
-          ? "border-primary/50 bg-gradient-to-b from-primary/10 via-card to-card shadow-glow"
+          ? "shadow-glow border-primary/50 bg-gradient-to-b from-primary/10 via-card to-card"
           : "border-border"
       )}
     >
@@ -20,17 +20,20 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
         </span>
       )}
 
-      <h3 className="text-xl font-bold text-foreground lg:min-h-[3.5rem]">
-        {tariff.title}
-      </h3>
+<h3 className="text-xl font-bold tracking-tight text-foreground lg:text-lg xl:text-[19px]">
+  {tariff.title}
+</h3>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 lg:min-h-[4.5rem] lg:content-start xl:min-h-0">
-        <p className="text-3xl font-extrabold tracking-tight text-primary">
+
+      <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-2 xl:gap-x-3">
+        <p className="whitespace-nowrap text-2xl font-extrabold tracking-tight text-primary sm:text-3xl lg:text-[26px] xl:text-3xl">
           {servicesContent.pricePrefix}{" "}
           {tariff.priceFrom.toLocaleString("ru-RU")}{" "}
-          <span className="text-base font-semibold">{tariff.currency}</span>
+          <span className="text-sm font-semibold xl:text-base">
+            {tariff.currency}
+          </span>
         </p>
-        <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted-foreground">
+        <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted-foreground">
           <Clock aria-hidden="true" className="h-3.5 w-3.5 text-primary" />
           {tariff.duration}
         </span>
@@ -65,7 +68,7 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
         </ul>
       </div>
 
-          <div className="mt-auto pt-8">
+      <div className="mt-auto pt-8">
         <ScrollToContactButton
           label={servicesContent.cta}
           highlighted={tariff.featured}
@@ -80,14 +83,14 @@ export function ServicesGrid() {
   const { badge, title, description, tariffs } = servicesContent;
 
   return (
-<section
-  aria-labelledby="services-title"
-  className="border-b border-border bg-background py-16 lg:py-24"
->
+    <section
+      aria-labelledby="services-title"
+      className="border-b border-border bg-background py-16 lg:py-24"
+    >
       <div
-  id="services"
-  className="mx-auto max-w-6xl scroll-mt-16 px-4 sm:px-6 lg:scroll-mt-8"
->
+        id="services"
+        className="mx-auto max-w-6xl scroll-mt-16 px-4 sm:px-6 lg:scroll-mt-8"
+      >
         <div className="mx-auto max-w-2xl text-center">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-muted-foreground sm:text-xs">
             <span className="shadow-dot h-1.5 w-1.5 rounded-full bg-primary" />
@@ -107,7 +110,7 @@ export function ServicesGrid() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mx-auto mt-12 grid max-w-lg grid-cols-1 gap-8 lg:max-w-none lg:grid-cols-3 lg:gap-6">
           {tariffs.map((tariff) => (
             <ServiceCard key={tariff.id} tariff={tariff} />
           ))}

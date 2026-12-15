@@ -25,8 +25,8 @@ export const heroContent = {
     nameLabel: "Ваше имя",
     namePlaceholder: "Как к вам обращаться?",
     contactLabel: "Телефон или Telegram",
-    contactPlaceholder: "@username или +375 (29) 123-45-67",
-    serviceLabel: "Какая задача стоит?",
+    contactPlaceholder: "+375 29 123-45-67 или @username",
+    serviceLabel: "Выберите услугу",
     serviceOptions: [
       { value: "landing", label: "Лендинг под ключ" },
       { value: "multipage", label: "Многостраничный сайт" },

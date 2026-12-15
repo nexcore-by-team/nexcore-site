@@ -92,7 +92,7 @@ export function LeadForm() {
           aria-invalid={Boolean(errors.name)}
           {...register("name")}
           className={cn(
-            "h-11 bg-background text-foreground placeholder:text-muted-foreground",
+            "h-11 bg-background text-foreground placeholder:text-muted-foreground/50",
             errors.name
               ? "border-destructive focus-visible:ring-destructive/40"
               : "border-border focus-visible:ring-ring"
@@ -118,7 +118,7 @@ export function LeadForm() {
           aria-invalid={Boolean(errors.contact)}
           {...register("contact")}
           className={cn(
-            "h-11 bg-background text-foreground placeholder:text-muted-foreground",
+            "h-11 bg-background text-foreground placeholder:text-muted-foreground/50",
             errors.contact
               ? "border-destructive focus-visible:ring-destructive/40"
               : "border-border focus-visible:ring-ring"
@@ -198,11 +198,11 @@ export function LeadForm() {
           <textarea
             id="lead-comment"
             rows={2}
-            placeholder="Например: нужен лендинг для студии ремонта или ссылка на текущий сайт..."
+            placeholder="Коротко опишите задачу или вставьте ссылку на сайт"
             aria-invalid={Boolean(errors.comment)}
             {...register("comment")}
             className={cn(
-              "w-full resize-none rounded-md border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:outline-none",
+              "w-full resize-none rounded-md border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 focus-visible:ring-2 focus-visible:outline-none",
               errors.comment
                 ? "border-destructive focus-visible:ring-destructive/40"
                 : "border-border focus-visible:ring-ring"

@@ -13,6 +13,7 @@ export interface ServiceTariff {
   readonly duration: string;
   readonly audience: string;
   readonly includes: readonly string[];
+  readonly cta: string;
   readonly featured?: boolean;
 }
 
@@ -26,7 +27,6 @@ export interface ServicesContent {
   readonly pricePrefix: string;
   readonly audienceLabel: string;
   readonly includesLabel: string;
-  readonly cta: string;
   readonly featuredBadge: string;
   readonly tariffs: readonly ServiceTariff[];
 }
@@ -42,7 +42,6 @@ export const servicesContent = {
   pricePrefix: "от",
   audienceLabel: "Для кого",
   includesLabel: "Что входит",
-  cta: "Обсудить задачу",
   featuredBadge: "Популярный выбор",
   tariffs: [
     {
@@ -61,6 +60,7 @@ export const servicesContent = {
         "Заявки в Telegram без спама",
         "Базовое SEO, Метрика и GA4",
       ],
+      cta: "Заказать лендинг",
     },
     {
       id: "multipage",
@@ -78,6 +78,7 @@ export const servicesContent = {
         "Скорость загрузки PageSpeed 90+",
         "Техническое SEO и микроразметка",
       ],
+      cta: "Обсудить проект",
       featured: true,
     },
     {
@@ -96,6 +97,7 @@ export const servicesContent = {
         "Ускорение загрузки PageSpeed",
         "Доработка и валидация форм",
       ],
+      cta: "Оценить задачу",
     },
   ],
 } as const satisfies ServicesContent;

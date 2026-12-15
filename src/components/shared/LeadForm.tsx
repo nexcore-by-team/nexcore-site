@@ -137,21 +137,22 @@ export function LeadForm() {
             </span>
           )}
         </div>
-        <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
-          {form.serviceOptions.map((option) => (
-            <label key={option.value} className="cursor-pointer">
-              <input
-                type="radio"
-                value={option.value}
-                {...register("service")}
-                className="peer sr-only"
-              />
-              <span className="block rounded-md border border-border bg-background px-3 py-2.5 text-left text-xs leading-snug text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-foreground">
-                {option.label}
-              </span>
-            </label>
-          ))}
-        </div>
+<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+  {form.serviceOptions.map((option) => (
+    <label key={option.value} className="flex cursor-pointer">
+      <input
+        type="radio"
+        value={option.value}
+        {...register("service")}
+        className="peer sr-only"
+      />
+      <span className="flex h-full w-full items-center rounded-md border border-border bg-background px-3 py-2.5 text-left text-xs leading-snug text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-foreground">
+        {option.label}
+      </span>
+    </label>
+  ))}
+</div>
+
       </div>
 
       {!isCommentVisible ? (

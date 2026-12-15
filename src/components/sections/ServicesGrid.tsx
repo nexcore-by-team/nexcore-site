@@ -69,6 +69,7 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
         <ScrollToContactButton
           label={servicesContent.cta}
           highlighted={tariff.featured}
+          service={tariff.formService}
         />
       </div>
     </article>

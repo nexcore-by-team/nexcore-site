@@ -4,20 +4,28 @@ import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import type { LeadFormValues } from "@/schemas/lead.schema";
 
 interface ScrollToContactButtonProps {
   label: string;
   highlighted?: boolean;
+  service?: LeadFormValues["service"];
 }
 
 export function ScrollToContactButton({
   label,
   highlighted = false,
+  service,
 }: ScrollToContactButtonProps) {
   const handleClick = (): void => {
-    const contact = document.getElementById("contact");
+    if (service) {
+      window.dispatchEvent(
+        new CustomEvent("nexcore:select-service", { detail: service })
+      );
+    }
 
-    contact?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const contact = document.getElementById("contact");
+    contact?.scrollIntoView({ behavior: "smooth", block: "center" });
     window.history.replaceState(null, "", "#contact");
   };
 

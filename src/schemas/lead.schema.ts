@@ -16,7 +16,7 @@ export const leadSchema = z.object({
   contact: z
     .string()
     .trim()
-    .min(4, "Укажите телефон или @username")
+    .min(4, "Укажите контакт")
     .max(100, "Слишком длинный контакт"),
   service: z.enum(serviceTypes, {
     message: "Выберите задачу",

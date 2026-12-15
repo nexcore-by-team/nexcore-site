@@ -1,9 +1,12 @@
+import type { LeadFormValues } from "@/schemas/lead.schema";
+
 export const serviceIds = ["landing", "multipage", "integrations"] as const;
 
 export type ServiceId = (typeof serviceIds)[number];
 
 export interface ServiceTariff {
   readonly id: ServiceId;
+  readonly formService: LeadFormValues["service"];
   readonly title: string;
   readonly priceFrom: number;
   readonly currency: "BYN";
@@ -44,6 +47,7 @@ export const servicesContent = {
   tariffs: [
     {
       id: "landing",
+      formService: "landing",
       title: "Лендинг под ключ",
       priceFrom: 800,
       currency: "BYN",
@@ -60,16 +64,17 @@ export const servicesContent = {
     },
     {
       id: "multipage",
+      formService: "multipage",
       title: "Многостраничный сайт с SEO",
       priceFrom: 1800,
       currency: "BYN",
       duration: "от 14 дней",
       audience:
-        "Компании, студии и эксперты, которым нужен полноценный сайт услуг, портфолио и блог.",
+        "Компании, сервисы и эксперты, которым нужен полноценный сайт услуг, портфолио и блог.",
       includes: [
         "Проектирование структуры страниц",
         "Каталоги услуг и кейсов",
-        "Раздел блога (MDX)",
+        "Удобный раздел блога и новостей",
         "Высокая скорость загрузки (PageSpeed 90+)",
         "Техническое SEO и микроразметка",
       ],
@@ -77,6 +82,7 @@ export const servicesContent = {
     },
     {
       id: "integrations",
+      formService: "redesign",
       title: "Интеграции и доработки",
       priceFrom: 150,
       currency: "BYN",

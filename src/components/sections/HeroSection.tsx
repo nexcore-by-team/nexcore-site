@@ -16,10 +16,7 @@ export function HeroSection() {
   const { badge, title, description, buttons, trustItems, form } = heroContent;
 
   return (
-<section
-  id="contact"
-  className="relative overflow-hidden border-b border-border bg-background py-16 lg:py-24"
->
+    <section className="relative overflow-hidden border-b border-border bg-background py-16 lg:py-24">
       <div className="bg-tech-grid pointer-events-none absolute inset-0 -z-20" />
       <div className="pointer-events-none absolute top-1/4 -left-24 -z-10 h-[420px] w-[420px] rounded-full bg-primary/10 blur-[120px]" />
       <div className="pointer-events-none absolute top-1/3 -right-24 -z-10 h-[420px] w-[420px] rounded-full bg-primary/15 blur-[130px]" />
@@ -82,18 +79,21 @@ export function HeroSection() {
         <div className="mx-auto w-full max-w-xl xl:mx-0 xl:max-w-none">
           <div className="relative">
             <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-primary/25 via-transparent to-transparent blur-xl" />
-<div className="shadow-glow relative rounded-2xl border border-border bg-card p-5 sm:p-6">
-  <div className="mb-5">
-    <h2 className="text-xl font-bold text-foreground sm:text-2xl">
-      {form.title}
-    </h2>
-    <p className="mt-1 text-sm text-muted-foreground">
-      {form.subtitle}
-    </p>
-  </div>
+            <div
+              id="contact"
+              className="shadow-glow relative scroll-mt-24 rounded-2xl border border-border bg-card p-5 sm:p-6"
+            >
+              <div className="mb-5">
+                <h2 className="text-xl font-bold text-foreground sm:text-2xl">
+                  {form.title}
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {form.subtitle}
+                </p>
+              </div>
 
-  <LeadForm />
-</div>
+              <LeadForm />
+            </div>
           </div>
         </div>
       </div>

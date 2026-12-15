@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { useEffect, useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight, Loader2, MessageSquarePlus, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -16,12 +16,14 @@ import { cn } from "@/lib/utils";
 
 export function LeadForm() {
   const { form } = heroContent;
+  const [showComment, setShowComment] = useState(false);
 
   const {
     register,
     handleSubmit,
     reset,
     setValue,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<LeadFormValues>({
     resolver: zodResolver(leadSchema),
@@ -29,8 +31,16 @@ export function LeadForm() {
       name: "",
       contact: "",
       service: "landing",
+      comment: "",
     },
   });
+
+  const selectedService = useWatch({
+    control,
+    name: "service",
+  });
+
+  const isCommentVisible = showComment || selectedService === "other";
 
   useEffect(() => {
     const handleSelectService = (event: Event) => {
@@ -46,11 +56,17 @@ export function LeadForm() {
     };
   }, [setValue]);
 
+  const handleCloseComment = () => {
+    setShowComment(false);
+    setValue("comment", "");
+  };
+
   const onSubmit = async (values: LeadFormValues) => {
     const result = await submitLeadAction(values);
     if (result.success) {
       toast.success(result.message);
       reset();
+      setShowComment(false);
     } else {
       toast.error(result.message);
     }
@@ -137,6 +153,62 @@ export function LeadForm() {
           ))}
         </div>
       </div>
+
+      {!isCommentVisible ? (
+        <button
+          type="button"
+          onClick={() => setShowComment(true)}
+          className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-primary"
+        >
+          <MessageSquarePlus className="h-3.5 w-3.5 text-primary/80" />
+          <span>Добавить комментарий или ссылку на сайт</span>
+        </button>
+      ) : (
+        <div className="animate-in fade-in slide-in-from-top-1 space-y-1.5 duration-200">
+          <div className="flex items-center justify-between gap-2">
+            <Label
+              htmlFor="lead-comment"
+              className="text-xs text-muted-foreground"
+            >
+              Детали задачи или ссылка на сайт{" "}
+              <span className="opacity-60">(необязательно)</span>
+            </Label>
+            <div className="flex items-center gap-2">
+              {errors.comment?.message && (
+                <span
+                  className="text-[11px] leading-4 text-destructive"
+                  role="alert"
+                >
+                  {errors.comment.message}
+                </span>
+              )}
+              {selectedService !== "other" && (
+                <button
+                  type="button"
+                  onClick={handleCloseComment}
+                  aria-label="Скрыть комментарий"
+                  className="cursor-pointer text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+          <textarea
+            id="lead-comment"
+            rows={2}
+            placeholder="Например: нужен лендинг для студии ремонта или ссылка на текущий сайт..."
+            aria-invalid={Boolean(errors.comment)}
+            {...register("comment")}
+            className={cn(
+              "w-full resize-none rounded-md border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:outline-none",
+              errors.comment
+                ? "border-destructive focus-visible:ring-destructive/40"
+                : "border-border focus-visible:ring-ring"
+            )}
+          />
+        </div>
+      )}
 
       <div className="pt-1">
         <Button

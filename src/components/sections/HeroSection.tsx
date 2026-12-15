@@ -21,7 +21,7 @@ export function HeroSection() {
       <div className="pointer-events-none absolute top-1/4 -left-24 -z-10 h-[420px] w-[420px] rounded-full bg-primary/10 blur-[120px]" />
       <div className="pointer-events-none absolute top-1/3 -right-24 -z-10 h-[420px] w-[420px] rounded-full bg-primary/15 blur-[130px]" />
 
-      <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 sm:px-6 xl:grid-cols-[1.1fr_0.9fr] xl:gap-16">
+      <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 xl:gap-16">
         <div>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-muted-foreground backdrop-blur sm:text-xs">
             <span className="shadow-dot h-1.5 w-1.5 rounded-full bg-primary" />
@@ -76,7 +76,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-xl xl:mx-0 xl:max-w-none">
+        <div className="mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none">
           <div className="relative">
             <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-primary/25 via-transparent to-transparent blur-xl" />
             <div

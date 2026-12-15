@@ -21,6 +21,11 @@ export const leadSchema = z.object({
   service: z.enum(serviceTypes, {
     message: "Выберите задачу",
   }),
+  comment: z
+    .string()
+    .trim()
+    .max(500, "Максимум 500 символов")
+    .optional(),
 });
 
 export type LeadFormValues = z.infer<typeof leadSchema>;

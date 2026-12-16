@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, Send, X } from 'lucide-react';
-
+import { Menu, Send, X } from "lucide-react";
 import { siteConfig } from '@/config/site';
 import { NavLink } from './NavLink';
 import { ScrollToSectionButton } from './ScrollToSectionButton';
+import { InstagramIcon } from "@/components/shared/icons/InstagramIcon";
+
 
 export function MobileNav() {
   const pathname = usePathname();
@@ -86,6 +87,17 @@ export function MobileNav() {
               >
                 <Send className="text-primary h-4 w-4" />
                 {siteConfig.links.telegramLabel}
+              </Link>
+
+              <Link
+                href={siteConfig.links.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={close}
+                className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors"
+              >
+                <InstagramIcon className="text-primary h-4 w-4" />
+                {siteConfig.links.instagramLabel}
               </Link>
 
               <div className="sm:hidden">

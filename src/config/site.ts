@@ -7,7 +7,8 @@ export const siteConfig = {
   links: {
     telegram: "https://t.me/nexcoreby",
     telegramLabel: "Написать в Telegram",
-    instagram: "https://instagram.com/nexcore.by",
+    instagram: "https://www.instagram.com/nexcore.by/",
+    instagramLabel: "Instagram",
     email: "hello.nexcoreby@gmail.com",
   },
   cta: {

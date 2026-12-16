@@ -23,7 +23,7 @@ export function HeroSection() {
 
       <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 xl:gap-16">
         <div>
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-muted-foreground backdrop-blur sm:text-xs">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-muted-foreground sm:text-xs">
             <span className="shadow-dot h-1.5 w-1.5 rounded-full bg-primary" />
             {badge}
           </div>

@@ -43,14 +43,14 @@ export function CtaSection() {
             block="center"
             variant="default"
             size="lg"
-            className="w-full sm:w-auto"
+            className="w-full sm:w-auto sm:min-w-[216px]"
           />
 
           <Button
             asChild
             size="lg"
             variant="outline"
-            className="border-border bg-card/60 text-foreground hover:border-primary hover:bg-primary/20 dark:border-border dark:bg-card/60 dark:hover:border-primary dark:hover:bg-primary/20 w-full cursor-pointer transition-colors duration-200 hover:text-white sm:w-auto dark:hover:text-white"
+            className="w-full cursor-pointer border-border bg-card/60 text-foreground transition-colors duration-200 hover:border-primary hover:bg-primary/20 hover:text-white dark:border-border dark:bg-card/60 dark:hover:border-primary dark:hover:bg-primary/20 dark:hover:text-white sm:w-auto sm:min-w-[216px]"
           >
             <Link
               href={siteConfig.links.telegram}

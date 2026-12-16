@@ -26,6 +26,9 @@ export const leadSchema = z.object({
     .trim()
     .max(500, "Максимум 500 символов")
     .optional(),
+  consent: z.boolean().refine((value) => value === true, {
+    message: "Подтвердите согласие с политикой",
+  }),
 });
 
 export type LeadFormValues = z.infer<typeof leadSchema>;

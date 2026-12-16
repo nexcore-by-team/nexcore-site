@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <main className="mx-auto max-w-3xl px-4 pt-22 pb-16 sm:px-6">
       <Link
         href="/"
         className="text-muted-foreground hover:text-primary mb-8 inline-flex items-center gap-2 text-sm font-medium transition-colors"
@@ -75,10 +75,10 @@ export default function PrivacyPage() {
             3. Условия и сроки обработки
           </h2>
           <ul className="list-disc space-y-1 pl-5">
-            <li>
-              Обработка осуществляется с согласия пользователя, выраженного
-              путём отправки формы на сайте.
-            </li>
+          <li>
+  Обработка осуществляется с согласия пользователя, выраженного
+  путём установки соответствующего чекбокса при отправке формы на сайте.
+</li>
             <li>
               Для оперативного уведомления оператора данные заявки передаются
               через защищённый API мессенджера Telegram. Данные не продаются и

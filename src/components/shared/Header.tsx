@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Send } from 'lucide-react';
 import { siteConfig } from '@/config/site';
@@ -6,28 +5,13 @@ import { NavLink } from './NavLink';
 import { MobileNav } from './MobileNav';
 import { ScrollToSectionButton } from './ScrollToSectionButton';
 import { InstagramIcon } from '@/components/shared/icons/InstagramIcon';
+import { LogoLink } from './LogoLink';
 
 export function Header() {
   return (
     <header className="border-border/80 bg-background/80 sticky top-0 z-50 border-b backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link
-          href="/"
-          aria-label="NEXCORE — на главную"
-          className="flex shrink-0 items-center gap-2.5"
-        >
-          <Image
-            src="/logo.png"
-            alt="NEXCORE"
-            width={36}
-            height={36}
-            priority
-            className="h-9 w-9 rounded-xl object-cover"
-          />
-          <span className="text-foreground text-lg font-extrabold tracking-tight">
-            {siteConfig.name}
-          </span>
-        </Link>
+        <LogoLink />
 
         <nav
           aria-label="Основная навигация"

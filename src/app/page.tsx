@@ -1,6 +1,6 @@
 import { HeroSection } from '@/components/sections/HeroSection';
 import { ServicesGrid } from '@/components/sections/ServicesGrid';
-import { AdvantagesSection } from '@/components/sections/AdvantagesSection';
+import { BenefitsSection } from '@/components/sections/BenefitsSection';
 import { CtaSection } from '@/components/sections/CtaSection';
 
 export default function Home() {
@@ -8,7 +8,7 @@ export default function Home() {
     <main className="bg-background min-h-screen">
       <HeroSection />
       <ServicesGrid />
-      <AdvantagesSection />
+      <BenefitsSection />
       <CtaSection />
     </main>
   );

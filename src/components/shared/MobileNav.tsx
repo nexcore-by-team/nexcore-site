@@ -1,0 +1,107 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Menu, Send, X } from 'lucide-react';
+
+import { siteConfig } from '@/config/site';
+import { NavLink } from './NavLink';
+import { ScrollToSectionButton } from './ScrollToSectionButton';
+
+export function MobileNav() {
+  const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Сбрасываем меню при смене маршрута без useEffect
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setOpen(false);
+  }
+
+  const close = (): void => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+
+    const onPointerDown = (event: PointerEvent): void => {
+      if (!containerRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={containerRef} className="lg:hidden">
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
+        aria-expanded={open}
+        aria-controls="mobile-menu"
+        className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border transition-colors hover:text-white"
+      >
+        {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+      </button>
+
+      {open && (
+        <div
+          id="mobile-menu"
+          className="border-border bg-background/95 absolute inset-x-0 top-full z-50 border-b backdrop-blur-md"
+        >
+          <nav
+            aria-label="Мобильная навигация"
+            className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6"
+          >
+            {siteConfig.navItems.map((item) => (
+              <NavLink
+                key={item.href}
+                href={item.href}
+                label={item.label}
+                onClick={close}
+                className="text-foreground hover:bg-card block rounded-lg px-3 py-2.5 text-base"
+              />
+            ))}
+
+            <div className="border-border/60 mt-3 flex flex-col gap-2 border-t pt-3">
+              <Link
+                href={siteConfig.links.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={close}
+                className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors"
+              >
+                <Send className="text-primary h-4 w-4" />
+                {siteConfig.links.telegramLabel}
+              </Link>
+
+              <ScrollToSectionButton
+                label={siteConfig.cta.label}
+                targetId={siteConfig.cta.targetId}
+                block="center"
+                variant="default"
+                size="lg"
+                className="w-full"
+                onClick={close}
+              />
+            </div>
+          </nav>
+        </div>
+      )}
+    </div>
+  );
+}

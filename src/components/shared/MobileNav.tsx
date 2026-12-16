@@ -67,38 +67,40 @@ export function MobileNav() {
             aria-label="Мобильная навигация"
             className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6"
           >
-            {siteConfig.navItems.map((item) => (
+                        {siteConfig.navItems.map((item) => (
               <NavLink
                 key={item.href}
                 href={item.href}
                 label={item.label}
                 onClick={close}
-                className="text-foreground hover:bg-card block rounded-lg px-3 py-2.5 text-base"
+                className="text-foreground hover:bg-card block rounded-lg px-3 py-2.5 text-sm font-medium"
               />
             ))}
 
             <div className="border-border/60 mt-3 flex flex-col gap-2 border-t pt-3">
-              <Link
-                href={siteConfig.links.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={close}
-                className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors"
-              >
-                <Send className="text-primary h-4 w-4" />
-                {siteConfig.links.telegramLabel}
-              </Link>
+              <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
+                <Link
+                  href={siteConfig.links.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={close}
+                  className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors"
+                >
+                  <Send className="text-primary h-4 w-4" />
+                  {siteConfig.links.telegramShort}
+                </Link>
 
-              <Link
-                href={siteConfig.links.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={close}
-                className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors"
-              >
-                <InstagramIcon className="text-primary h-4 w-4" />
-                {siteConfig.links.instagramLabel}
-              </Link>
+                <Link
+                  href={siteConfig.links.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={close}
+                  className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors"
+                >
+                  <InstagramIcon className="text-primary h-4 w-4" />
+                  {siteConfig.links.instagramShort}
+                </Link>
+              </div>
 
               <div className="sm:hidden">
                 <ScrollToSectionButton

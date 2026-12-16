@@ -7,8 +7,10 @@ export const siteConfig = {
   links: {
     telegram: "https://t.me/nexcoreby",
     telegramLabel: "Написать в Telegram",
+    telegramShort: "Telegram",
     instagram: "https://www.instagram.com/nexcore.by/",
-    instagramLabel: "Instagram",
+    instagramLabel: "NEXCORE в Instagram",
+    instagramShort: "Instagram",
     email: "hello.nexcoreby@gmail.com",
   },
   cta: {
@@ -17,12 +19,12 @@ export const siteConfig = {
   },
   navItems: [
     { label: "Услуги и цены", href: "/#services" },
-    { label: "Оставить заявку", href: "/#contact" },
-    // Добавить после готовности секций:
+    // Добавить по мере готовности разделов:
     // { label: "Кейсы", href: "/#cases" },
     // { label: "Этапы работы", href: "/#process" },
-    // { label: "FAQ", href: "/#faq" },
+    // { label: "О нас", href: "/about" },
     // { label: "Блог", href: "/blog" },
+    // { label: "FAQ", href: "/#faq" },
   ],
   legal: {
     owner: "Шахов Алексей Юрьевич",

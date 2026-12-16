@@ -15,7 +15,6 @@ export function MobileNav() {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Сбрасываем меню при смене маршрута без useEffect
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
     setOpen(false);
@@ -61,7 +60,7 @@ export function MobileNav() {
       {open && (
         <div
           id="mobile-menu"
-          className="border-border bg-background/95 absolute inset-x-0 top-full z-50 border-b backdrop-blur-md"
+          className="border-border bg-background absolute inset-x-0 top-full z-50 border-b shadow-2xl"
         >
           <nav
             aria-label="Мобильная навигация"
@@ -89,15 +88,17 @@ export function MobileNav() {
                 {siteConfig.links.telegramLabel}
               </Link>
 
-              <ScrollToSectionButton
-                label={siteConfig.cta.label}
-                targetId={siteConfig.cta.targetId}
-                block="center"
-                variant="default"
-                size="lg"
-                className="w-full"
-                onClick={close}
-              />
+              <div className="sm:hidden">
+                <ScrollToSectionButton
+                  label={siteConfig.cta.label}
+                  targetId={siteConfig.cta.targetId}
+                  block="center"
+                  variant="default"
+                  size="lg"
+                  className="w-full"
+                  onClick={close}
+                />
+              </div>
             </div>
           </nav>
         </div>

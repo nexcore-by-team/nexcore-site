@@ -87,7 +87,7 @@ export function ServicesGrid() {
   return (
     <section
       aria-labelledby="services-title"
-      className="border-border bg-background border-b py-16 lg:py-24"
+      className="bg-background py-16 lg:py-24"
     >
       <div
         id="services"

@@ -13,7 +13,7 @@ export function CtaSection() {
   return (
     <section
       aria-labelledby="cta-title"
-      className="border-border bg-background relative overflow-hidden border-b py-16 lg:py-24"
+      className="bg-background relative overflow-hidden py-16 lg:py-24"
     >
       <div className="bg-tech-grid pointer-events-none absolute inset-0 -z-20" />
       <div className="bg-primary/10 pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[130px]" />

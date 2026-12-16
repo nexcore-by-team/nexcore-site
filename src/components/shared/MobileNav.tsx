@@ -3,12 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, Send, X } from "lucide-react";
+import { Menu, Send, X } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { NavLink } from './NavLink';
 import { ScrollToSectionButton } from './ScrollToSectionButton';
-import { InstagramIcon } from "@/components/shared/icons/InstagramIcon";
-
+import { InstagramIcon } from '@/components/shared/icons/InstagramIcon';
 
 export function MobileNav() {
   const pathname = usePathname();
@@ -67,7 +66,7 @@ export function MobileNav() {
             aria-label="Мобильная навигация"
             className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6"
           >
-                        {siteConfig.navItems.map((item) => (
+            {siteConfig.navItems.map((item) => (
               <NavLink
                 key={item.href}
                 href={item.href}

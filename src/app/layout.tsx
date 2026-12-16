@@ -1,23 +1,24 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
-import { Toaster } from "@/components/ui/sonner";
-import { Header } from "@/components/shared/Header";
+import type { Metadata } from 'next';
+import { Inter, JetBrains_Mono } from 'next/font/google';
+import './globals.css';
+import { Toaster } from '@/components/ui/sonner';
+import { Header } from '@/components/shared/Header';
+import { Footer } from '@/components/shared/Footer';
 
 const inter = Inter({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-inter",
+  subsets: ['latin', 'cyrillic'],
+  variable: '--font-inter',
 });
 
 const jetbrains = JetBrains_Mono({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-jetbrains",
+  subsets: ['latin', 'cyrillic'],
+  variable: '--font-jetbrains',
 });
 
 export const metadata: Metadata = {
-  title: "Nexcore | Сайты и веб-сервисы Минск",
+  title: 'Nexcore | Сайты и веб-сервисы Минск',
   description:
-    "Разработка продающих сайтов и веб-сервисов под ключ. Официально по договору (НПД).",
+    'Разработка продающих сайтов и веб-сервисов под ключ. Официально по договору (НПД).',
 };
 
 export default function RootLayout({
@@ -27,9 +28,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru" className="dark motion-safe:scroll-smooth">
-      <body className={`${inter.variable} ${jetbrains.variable} font-sans antialiased`}>
+      <body
+        className={`${inter.variable} ${jetbrains.variable} font-sans antialiased`}
+      >
         <Header />
         {children}
+        <Footer />
         <Toaster position="top-center" richColors />
       </body>
     </html>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Send } from 'lucide-react';
 
 import { ScrollToSectionButton } from '@/components/shared/ScrollToSectionButton';
+import { Button } from '@/components/ui/button';
 import { ctaContent } from '@/config/cta';
 import { siteConfig } from '@/config/site';
 
@@ -45,15 +46,21 @@ export function CtaSection() {
             className="w-full sm:w-auto"
           />
 
-          <Link
-            href={siteConfig.links.telegram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-primary inline-flex items-center gap-2 text-sm font-medium transition-colors"
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="border-border bg-card/60 text-foreground hover:border-primary hover:bg-primary/20 dark:border-border dark:bg-card/60 dark:hover:border-primary dark:hover:bg-primary/20 w-full cursor-pointer transition-colors duration-200 hover:text-white sm:w-auto dark:hover:text-white"
           >
-            <Send className="h-4 w-4" />
-            {telegramLabel}
-          </Link>
+            <Link
+              href={siteConfig.links.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Send className="mr-2 h-4 w-4" />
+              {telegramLabel}
+            </Link>
+          </Button>
         </div>
 
         <ul className="text-muted-foreground mx-auto mt-8 flex max-w-xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, Send, X } from 'lucide-react';
+
 import { siteConfig } from '@/config/site';
 import { NavLink } from './NavLink';
 import { ScrollToSectionButton } from './ScrollToSectionButton';
@@ -41,6 +42,17 @@ export function MobileNav() {
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
     };
   }, [open]);
 

@@ -3,7 +3,7 @@ export const siteConfig = {
   domain: 'nexcore.by',
   url: 'https://nexcore.by',
   description:
-    'Разработка продающих сайтов и веб-сервисов под ключ в Минске и СНГ',
+    'Разработка продающих сайтов и веб-сервисов под ключ',
   links: {
     telegram: 'https://t.me/nexcoreby',
     telegramLabel: 'Написать в Telegram',

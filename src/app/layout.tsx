@@ -16,7 +16,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'NEXCORE — разработка сайтов и веб-сервисов в Минске',
+  title: 'NEXCORE — разработка сайтов и веб-сервисов | Web & SEO',
   description:
     'Разработка продающих сайтов и веб-сервисов под ключ. Официально по договору (НПД).',
 };

@@ -13,7 +13,7 @@ export function CtaSection() {
   return (
     <section
       aria-labelledby="cta-title"
-      className="border-border bg-background relative overflow-hidden border-b py-16 lg:py-24"
+      className="bg-background relative overflow-hidden py-16 lg:py-24"
     >
       <div className="bg-tech-grid pointer-events-none absolute inset-0 -z-20" />
       <div className="bg-primary/10 pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[130px]" />
@@ -50,7 +50,7 @@ export function CtaSection() {
             asChild
             size="lg"
             variant="outline"
-            className="w-full cursor-pointer border-border bg-card/60 text-foreground transition-colors duration-200 hover:border-primary hover:bg-primary/20 hover:text-white dark:border-border dark:bg-card/60 dark:hover:border-primary dark:hover:bg-primary/20 dark:hover:text-white sm:w-auto sm:min-w-[216px]"
+            className="border-border bg-card/60 text-foreground hover:border-primary hover:bg-primary/20 dark:border-border dark:bg-card/60 dark:hover:border-primary dark:hover:bg-primary/20 w-full cursor-pointer transition-colors duration-200 hover:text-white sm:w-auto sm:min-w-[216px] dark:hover:text-white"
           >
             <Link
               href={siteConfig.links.telegram}

@@ -3,28 +3,31 @@ import { Check, Clock } from 'lucide-react';
 import { ScrollToContactButton } from '@/components/shared/ScrollToContactButton';
 import { servicesContent, type ServiceTariff } from '@/config/services';
 import { cn } from '@/lib/utils';
+import { SpotlightOverlay } from '@/components/shared/SpotlightOverlay';
 
 function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
   return (
     <article
       className={cn(
-        'bg-card hover:border-primary/50 relative flex h-full flex-col rounded-2xl border p-6 transition-colors sm:p-8 lg:p-6 xl:p-8',
+        'group bg-card hover:border-primary/50 relative flex h-full flex-col rounded-2xl border p-6 transition-colors sm:p-8 lg:p-6 xl:p-8',
         tariff.featured
           ? 'shadow-glow border-primary/50 from-primary/10 via-card to-card bg-gradient-to-b'
           : 'border-border',
       )}
     >
+      <SpotlightOverlay intensity={tariff.featured ? 0.06 : 0.1} />
+
       {tariff.featured && (
-        <span className="border-primary/50 bg-background text-primary absolute -top-3 left-6 rounded-full border px-3 py-1 font-mono text-[11px] tracking-wide">
+        <span className="border-primary/50 bg-background text-primary absolute -top-3 left-6 z-10 rounded-full border px-3 py-1 font-mono text-[11px] tracking-wide">
           {servicesContent.featuredBadge}
         </span>
       )}
 
-      <h3 className="text-foreground text-xl font-bold tracking-tight lg:text-lg xl:text-[19px]">
+      <h3 className="text-foreground relative text-xl font-bold tracking-tight lg:text-lg xl:text-[19px]">
         {tariff.title}
       </h3>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-2 xl:gap-x-3">
+      <div className="relative mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-2 xl:gap-x-3">
         <p className="text-primary text-2xl font-extrabold tracking-tight whitespace-nowrap sm:text-3xl lg:text-[26px] xl:text-3xl">
           {servicesContent.pricePrefix}{' '}
           {tariff.priceFrom.toLocaleString('ru-RU')}{' '}
@@ -38,7 +41,7 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
         </span>
       </div>
 
-      <div className="mt-6">
+      <div className="relative mt-6">
         <p className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
           {servicesContent.audienceLabel}
         </p>
@@ -47,7 +50,7 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
         </p>
       </div>
 
-      <div className="mt-6 flex-1">
+      <div className="relative mt-6 flex-1">
         <p className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
           {servicesContent.includesLabel}
         </p>
@@ -67,7 +70,7 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
         </ul>
       </div>
 
-      <div className="mt-auto pt-8">
+      <div className="relative mt-auto pt-8">
         <ScrollToContactButton
           label={tariff.cta}
           highlighted={tariff.featured}
@@ -84,7 +87,7 @@ export function ServicesGrid() {
   return (
     <section
       aria-labelledby="services-title"
-      className="border-border bg-background border-b py-16 lg:py-24"
+      className="bg-background py-16 lg:py-24"
     >
       <div
         id="services"

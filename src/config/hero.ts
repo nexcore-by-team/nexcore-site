@@ -1,5 +1,5 @@
 export const heroContent = {
-  badge: '[ РАЗРАБОТКА ПОД КЛЮЧ • МИНСК И СНГ ]',
+  badge: '[ РАЗРАБОТКА ПОД КЛЮЧ • WEB & SEO ]',
   title: {
     prefix: 'NEXCORE — создаём ',
     accent1: 'сайты',

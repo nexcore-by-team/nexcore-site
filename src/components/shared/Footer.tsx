@@ -70,7 +70,7 @@ export function Footer() {
         <div className="border-border text-muted-foreground mt-10 border-t pt-6 text-xs leading-relaxed">
           <p>
             © {new Date().getFullYear()} {siteConfig.name} ({siteConfig.domain}
-            ). Авторская веб-разработка.
+            ) • Авторская веб-разработка • Минск, Беларусь.
           </p>
           <p className="mt-1">
             Исполнитель: {legal.owner}, {legal.status}. УНП: {legal.unp}.

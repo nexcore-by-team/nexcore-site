@@ -1,28 +1,28 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #0A0A0A;
-  --foreground: #FAFAFA;
-  --card: #12151C;
-  --card-foreground: #FFFFFF;
-  --popover: #12151C;
-  --popover-foreground: #FFFFFF;
-  --primary: #00F0FF;
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #12151c;
+  --card-foreground: #ffffff;
+  --popover: #12151c;
+  --popover-foreground: #ffffff;
+  --primary: #00f0ff;
   --primary-foreground: #000000;
-  --secondary: #1F2430;
-  --secondary-foreground: #FAFAFA;
-  --muted: #161A23;
-  --muted-foreground: #9CA3AF;
-  --accent: #00B8D4;
+  --secondary: #1f2430;
+  --secondary-foreground: #fafafa;
+  --muted: #161a23;
+  --muted-foreground: #9ca3af;
+  --accent: #00b8d4;
   --accent-foreground: #000000;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #1F2430;
-  --input: #1F2430;
-  --ring: #00F0FF;
+  --border: #1f2430;
+  --input: #1f2430;
+  --ring: #00f0ff;
   --radius: 0.75rem;
 }
 
@@ -76,4 +76,62 @@ body {
 
 .shadow-dot {
   box-shadow: 0 0 10px var(--primary);
+}
+@keyframes cta-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  60%,
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: translateX(-120%);
+  animation: cta-shimmer 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-shimmer::after {
+    animation: none;
+    display: none;
+  }
+}
+
+@keyframes form-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-form-shake {
+    animation: form-shake 0.35s ease-in-out;
+  }
 }

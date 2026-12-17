@@ -19,6 +19,7 @@ export const siteConfig = {
   },
   navItems: [
     { label: 'Услуги и цены', href: '/#services' },
+    { label: "Преимущества", href: "/#benefits" },
     // Добавить по мере готовности разделов:
     // { label: "Кейсы", href: "/#cases" },
     // { label: "Этапы работы", href: "/#process" },

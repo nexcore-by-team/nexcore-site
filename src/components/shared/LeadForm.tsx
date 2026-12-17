@@ -14,6 +14,7 @@ import { heroContent } from '@/config/hero';
 import { leadSchema, type LeadFormValues } from '@/schemas/lead.schema';
 import { submitLeadAction } from '@/actions/submit-lead';
 import { cn } from '@/lib/utils';
+import { ShakeOnError } from './ShakeOnError';
 
 export function LeadForm() {
   const { form } = heroContent;
@@ -25,7 +26,7 @@ export function LeadForm() {
     reset,
     setValue,
     control,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, submitCount },
   } = useForm<LeadFormValues>({
     resolver: zodResolver(leadSchema),
     defaultValues: {
@@ -76,7 +77,11 @@ export function LeadForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-      <div className="space-y-1.5">
+      <ShakeOnError
+        hasError={Boolean(errors.name)}
+        trigger={submitCount}
+        className="space-y-1.5"
+      >
         <div className="flex items-baseline justify-between gap-2">
           <Label htmlFor="lead-name" className="text-foreground/90 text-sm">
             {form.nameLabel}
@@ -103,9 +108,13 @@ export function LeadForm() {
               : 'border-border focus-visible:ring-ring',
           )}
         />
-      </div>
+      </ShakeOnError>
 
-      <div className="space-y-1.5">
+      <ShakeOnError
+        hasError={Boolean(errors.contact)}
+        trigger={submitCount}
+        className="space-y-1.5"
+      >
         <div className="flex items-baseline justify-between gap-2">
           <Label htmlFor="lead-contact" className="text-foreground/90 text-sm">
             {form.contactLabel}
@@ -132,9 +141,13 @@ export function LeadForm() {
               : 'border-border focus-visible:ring-ring',
           )}
         />
-      </div>
+      </ShakeOnError>
 
-      <div className="space-y-2">
+      <ShakeOnError
+        hasError={Boolean(errors.service)}
+        trigger={submitCount}
+        className="space-y-2"
+      >
         <div className="flex items-baseline justify-between gap-2">
           <span className="text-foreground/90 text-sm font-medium">
             {form.serviceLabel}
@@ -163,7 +176,7 @@ export function LeadForm() {
             </label>
           ))}
         </div>
-      </div>
+      </ShakeOnError>
 
       {!isCommentVisible ? (
         <button
@@ -221,7 +234,11 @@ export function LeadForm() {
         </div>
       )}
 
-      <div className="space-y-1">
+      <ShakeOnError
+        hasError={Boolean(errors.consent)}
+        trigger={submitCount}
+        className="space-y-1"
+      >
         <div className="flex items-start gap-2">
           <span className="relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center">
             <input
@@ -265,7 +282,7 @@ export function LeadForm() {
         <p className="text-destructive min-h-4 text-[11px] leading-4">
           {errors.consent?.message ?? ''}
         </p>
-      </div>
+      </ShakeOnError>
 
       <Button
         type="submit"

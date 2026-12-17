@@ -19,13 +19,13 @@ export const siteConfig = {
   },
   navItems: [
     { label: 'Услуги и цены', href: '/#services' },
-    { label: "Преимущества", href: "/#benefits" },
+    { label: 'Преимущества', href: '/#benefits' },
+    { label: 'Этапы', href: '/#process' },
+    { label: 'FAQ', href: '/#faq' },
     // Добавить по мере готовности разделов:
-    // { label: "Кейсы", href: "/#cases" },
-    // { label: "Этапы работы", href: "/#process" },
-    // { label: "О нас", href: "/about" },
-    // { label: "Блог", href: "/blog" },
-    // { label: "FAQ", href: "/#faq" },
+    // { label: 'Кейсы', href: '/#cases' },
+    // { label: 'О нас', href: '/about' },
+    // { label: 'Блог', href: '/blog' },
   ],
   legal: {
     owner: 'Шахов Алексей Юрьевич',

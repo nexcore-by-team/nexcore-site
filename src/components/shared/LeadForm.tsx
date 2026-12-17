@@ -270,7 +270,7 @@ export function LeadForm() {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="bg-primary text-primary-foreground hover:bg-accent h-11 w-full cursor-pointer text-base font-bold disabled:cursor-not-allowed cta-shimmer"
+        className="bg-primary text-primary-foreground hover:bg-accent cta-shimmer h-11 w-full cursor-pointer text-base font-bold disabled:cursor-not-allowed"
       >
         {isSubmitting ? (
           <>

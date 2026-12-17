@@ -14,13 +14,7 @@ const benefitIcons = {
   users: MessagesSquare,
 } as const satisfies Record<BenefitIcon, typeof Code2>;
 
-function BenefitCard({
-  item,
-  index,
-}: {
-  item: BenefitItem;
-  index: number;
-}) {
+function BenefitCard({ item, index }: { item: BenefitItem; index: number }) {
   const Icon = benefitIcons[item.icon];
   const number = String(index + 1).padStart(2, '0');
 

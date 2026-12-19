@@ -48,5 +48,13 @@ export const heroContent = {
     submitText: 'Получить расчёт',
     submittingText: 'Отправляю...',
     footnote: 'Отвечаем лично в мессенджере • Без спама и навязчивых звонков',
+    success: {
+      title: 'Заявка отправлена',
+      description:
+        'Спасибо! Мы получили вашу заявку и свяжемся с вами в Telegram или по телефону в ближайшее время.',
+      leadIdLabel: 'Номер заявки:',
+      againLabel: 'Отправить ещё одну',
+      telegramLabel: 'Написать в Telegram',
+    },
   },
 } as const;

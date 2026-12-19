@@ -83,16 +83,7 @@ export function HeroSection() {
               id="contact"
               className="shadow-glow border-border bg-card relative scroll-mt-24 rounded-2xl border p-5 sm:p-6"
             >
-              <div className="mb-5">
-                <h2 className="text-foreground text-xl font-bold sm:text-2xl">
-                  {form.title}
-                </h2>
-                <p className="text-muted-foreground mt-1 text-sm">
-                  {form.subtitle}
-                </p>
-              </div>
-
-              <LeadForm />
+              <LeadForm title={form.title} subtitle={form.subtitle} />
             </div>
           </div>
         </div>

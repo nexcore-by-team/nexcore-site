@@ -135,3 +135,68 @@ body {
     animation: form-shake 0.35s ease-in-out;
   }
 }
+
+@keyframes success-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes success-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes plane-fly {
+  0% {
+    opacity: 0;
+    transform: translate(-6px, 6px) rotate(-12deg);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(16px, -16px) rotate(12deg);
+  }
+}
+
+.success-glow {
+  filter: drop-shadow(
+    0 0 16px color-mix(in oklab, var(--primary) 45%, transparent)
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .success-in {
+    animation: success-in 0.4s ease-out both;
+  }
+
+  .success-pop {
+    animation: success-pop 0.45s ease-out both;
+  }
+
+  .plane-fly {
+    animation: plane-fly 1.2s ease-out 0.2s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plane-fly {
+    display: none;
+  }
+}

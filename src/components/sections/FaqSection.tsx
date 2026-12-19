@@ -42,7 +42,7 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="bg-background scroll-mt-20 py-16 lg:scroll-mt-24 lg:py-24"
+      className="bg-background scroll-mt-20 py-16 lg:scroll-mt-0 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">

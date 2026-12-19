@@ -22,6 +22,20 @@ interface LeadFormProps {
   subtitle: string;
 }
 
+function scrollToContact(): void {
+  const contact = document.getElementById('contact');
+  if (!contact) return;
+
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  contact.scrollIntoView({
+    behavior: prefersReduced ? 'auto' : 'smooth',
+    block: 'start',
+  });
+}
+
 export function LeadForm({ title, subtitle }: LeadFormProps) {
   const { form } = heroContent;
   const [showComment, setShowComment] = useState(false);
@@ -66,6 +80,11 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
     };
   }, [setValue]);
 
+  useEffect(() => {
+    if (!success) return;
+    scrollToContact();
+  }, [success]);
+
   const handleCloseComment = () => {
     setShowComment(false);
     setValue('comment', '');
@@ -95,10 +114,14 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
     reset();
     setShowComment(false);
     setSuccess(null);
+
+    requestAnimationFrame(() => {
+      scrollToContact();
+    });
   };
 
   if (success) {
-return <LeadSuccess leadId={success.leadId} onReset={handleReset} />;
+    return <LeadSuccess leadId={success.leadId} onReset={handleReset} />;
   }
 
   return (

@@ -6,6 +6,7 @@ import { MobileNav } from './MobileNav';
 import { ScrollToSectionButton } from './ScrollToSectionButton';
 import { InstagramIcon } from '@/components/shared/icons/InstagramIcon';
 import { LogoLink } from './LogoLink';
+import { ThemeToggle } from './ThemeToggle';
 
 export function Header() {
   return (
@@ -15,20 +16,20 @@ export function Header() {
 
         <nav
           aria-label="Основная навигация"
-          className="hidden flex-1 items-center justify-center gap-7 lg:flex"
+          className="hidden flex-1 items-center justify-center gap-5 lg:flex xl:gap-7"
         >
           {siteConfig.navItems.map((item) => (
             <NavLink key={item.href} href={item.href} label={item.label} />
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 sm:gap-2.5">
           <Link
             href={siteConfig.links.telegram}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={siteConfig.links.telegramLabel}
-            className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors hover:text-white"
+            className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 hover:text-primary inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors"
           >
             <Send className="h-4 w-4" />
           </Link>
@@ -38,10 +39,12 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={siteConfig.links.instagramLabel}
-            className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 hidden h-10 w-10 items-center justify-center rounded-lg border transition-colors hover:text-white min-[380px]:inline-flex"
+            className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 hover:text-primary hidden h-10 w-10 items-center justify-center rounded-lg border transition-colors min-[380px]:inline-flex"
           >
             <InstagramIcon className="h-4 w-4" />
           </Link>
+
+          <ThemeToggle />
 
           <div className="hidden sm:block">
             <ScrollToSectionButton

@@ -46,7 +46,7 @@ export function ScrollToSectionButton({
         "cursor-pointer transition-colors duration-200",
         variant === "default"
           ? "bg-primary font-bold text-primary-foreground hover:bg-accent"
-          : "border-border bg-card/60 text-foreground hover:border-primary hover:bg-primary/20 hover:text-white dark:border-border dark:bg-card/60 dark:hover:border-primary dark:hover:bg-primary/20 dark:hover:text-white",
+          : "border-border bg-card/60 text-foreground hover:border-primary hover:bg-primary/20 hover:text-primary",
         className ?? "w-full sm:w-auto"
       )}
     >

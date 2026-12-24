@@ -64,7 +64,7 @@ export function MobileNav() {
         aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border transition-colors hover:text-white"
+        className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 hover:text-primary inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border transition-colors"
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>

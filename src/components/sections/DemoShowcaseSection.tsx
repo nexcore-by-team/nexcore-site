@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { CheckCircle2, ExternalLink } from 'lucide-react';
 
 import { SpotlightOverlay } from '@/components/shared/SpotlightOverlay';
+import { ContactLink } from '@/components/shared/ContactLink';
 import { Button } from '@/components/ui/button';
 import {
   DEMO_SHOWCASE_ITEMS,
@@ -63,12 +64,9 @@ function DemoCard({ item }: { item: DemoShowcaseItem }) {
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
-          <Link
-            href="/#contact"
-            className="text-muted-foreground hover:text-primary inline-flex h-10 items-center text-sm font-medium whitespace-nowrap underline-offset-4 transition-colors hover:underline"
-          >
+          <ContactLink className="text-muted-foreground hover:text-primary inline-flex h-10 items-center text-sm font-medium whitespace-nowrap underline-offset-4 transition-colors hover:underline">
             Заказать похожий
-          </Link>
+          </ContactLink>
         </div>
       </div>
     </article>
@@ -80,7 +78,7 @@ export function DemoShowcaseSection() {
     <section
       id="demos"
       aria-labelledby="demo-showcase-title"
-      className="bg-background relative overflow-hidden py-16 lg:py-24"
+      className="bg-background relative scroll-mt-24 overflow-hidden py-16 lg:py-24"
     >
       <div className="bg-tech-grid pointer-events-none absolute inset-0 -z-20" />
       <div className="bg-primary/10 pointer-events-none absolute top-0 left-1/2 -z-10 h-[360px] w-[560px] -translate-x-1/2 rounded-full blur-[130px]" />

@@ -1,5 +1,6 @@
 import { Header } from '@/components/shared/Header';
 import { Footer } from '@/components/shared/Footer';
+import { ThemeProvider } from '@/components/shared/ThemeProvider';
 
 export default function MarketingLayout({
   children,
@@ -7,10 +8,12 @@ export default function MarketingLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="dark bg-background text-foreground flex min-h-screen flex-col">
-      <Header />
-      <div className="flex-1">{children}</div>
-      <Footer />
-    </div>
+    <ThemeProvider>
+      <div className="bg-background text-foreground flex min-h-screen flex-col">
+        <Header />
+        <div className="flex-1">{children}</div>
+        <Footer />
+      </div>
+    </ThemeProvider>
   );
 }

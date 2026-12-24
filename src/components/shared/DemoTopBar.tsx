@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 
+import { ContactLink } from '@/components/shared/ContactLink';
+
 interface DemoTopBarProps {
   projectTitle: string;
   nicheLabel: string;
@@ -50,13 +52,10 @@ export function DemoTopBar({
           )}
         </div>
 
-        <Link
-          href="/#contact"
-          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-cyan-400 px-2.5 py-1 font-semibold whitespace-nowrap text-zinc-950 transition-colors hover:bg-cyan-300 sm:px-3"
-        >
+        <ContactLink className="inline-flex shrink-0 items-center gap-1 rounded-full bg-cyan-400 px-2.5 py-1 font-semibold whitespace-nowrap text-zinc-950 transition-colors hover:bg-cyan-300 sm:px-3">
           <span>Заказать такой сайт</span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
+        </ContactLink>
       </div>
     </div>
   );

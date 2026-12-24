@@ -25,7 +25,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className="motion-safe:scroll-smooth">
+    <html
+      lang="ru"
+      className="motion-safe:scroll-smooth"
+      suppressHydrationWarning
+    >
       <body
         className={`${inter.variable} ${jetbrains.variable} font-sans antialiased`}
       >

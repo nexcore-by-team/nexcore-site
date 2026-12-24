@@ -46,7 +46,7 @@ export function LeadSuccess({ leadId, onReset }: LeadSuccessProps) {
           size="lg"
           variant="outline"
           onClick={onReset}
-          className="border-border bg-card/60 text-foreground hover:border-primary hover:bg-primary/20 dark:border-border dark:bg-card/60 dark:hover:border-primary dark:hover:bg-primary/20 w-full cursor-pointer transition-colors duration-200 hover:text-white sm:w-auto dark:hover:text-white"
+          className="border-border bg-card/60 text-foreground hover:border-primary hover:bg-primary/20 hover:text-primary w-full cursor-pointer transition-colors duration-200 sm:w-auto"
         >
           {success.againLabel}
         </Button>

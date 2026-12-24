@@ -76,14 +76,16 @@ function DemoCard({ item }: { item: DemoShowcaseItem }) {
 export function DemoShowcaseSection() {
   return (
     <section
-      id="demos"
       aria-labelledby="demo-showcase-title"
-      className="bg-background relative scroll-mt-24 overflow-hidden py-16 lg:py-24"
+      className="bg-background relative overflow-hidden py-16 lg:py-24"
     >
       <div className="bg-tech-grid pointer-events-none absolute inset-0 -z-20" />
       <div className="bg-primary/10 pointer-events-none absolute top-0 left-1/2 -z-10 h-[360px] w-[560px] -translate-x-1/2 rounded-full blur-[130px]" />
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div
+        id="demos"
+        className="mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6 lg:scroll-mt-24"
+      >
         <div className="mx-auto max-w-3xl text-center">
           <div className="border-border bg-card/90 text-muted-foreground mb-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-wide sm:text-xs">
             <span className="shadow-dot bg-primary h-1.5 w-1.5 rounded-full" />

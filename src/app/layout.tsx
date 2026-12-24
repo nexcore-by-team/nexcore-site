@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/sonner';
-import { Header } from '@/components/shared/Header';
-import { Footer } from '@/components/shared/Footer';
 
 const inter = Inter({
   subsets: ['latin', 'cyrillic'],
@@ -27,13 +25,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className="dark motion-safe:scroll-smooth">
+    <html lang="ru" className="motion-safe:scroll-smooth">
       <body
         className={`${inter.variable} ${jetbrains.variable} font-sans antialiased`}
       >
-        <Header />
         {children}
-        <Footer />
         <Toaster position="top-center" richColors />
       </body>
     </html>

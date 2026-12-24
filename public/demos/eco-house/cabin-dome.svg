@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="domeTitle domeDesc">
+  <title id="domeTitle">Геокупол «Купол над Нарочью» на берегу ночного озера</title>
+  <desc id="domeDesc">Светящийся геодезический купол под звёздным небом с отражением в воде</desc>
+  <defs>
+    <linearGradient id="domeSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#061216"/>
+      <stop offset="0.55" stop-color="#0e2529"/>
+      <stop offset="1" stop-color="#22423d"/>
+    </linearGradient>
+    <linearGradient id="domeGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0c9"/>
+      <stop offset="0.55" stop-color="#f3b25f"/>
+      <stop offset="1" stop-color="#d1763a"/>
+    </linearGradient>
+    <linearGradient id="domeLake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#163330"/>
+      <stop offset="1" stop-color="#061211"/>
+    </linearGradient>
+    <linearGradient id="domeReflect" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc678" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffc678" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="domeBlur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="domeSoft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <clipPath id="domeClip">
+      <path d="M246 432 A154 154 0 0 1 554 432 Z"/>
+    </clipPath>
+    <g id="domePine">
+      <path d="M0 -180 L30 -118 L17 -118 L44 -58 L25 -58 L56 0 L-56 0 L-25 -58 L-44 -58 L-17 -118 L-30 -118 Z"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#domeSky)"/>
+  <ellipse cx="520" cy="150" rx="330" ry="60" fill="#9fc6c0" opacity="0.09" filter="url(#domeBlur)" transform="rotate(-24 520 150)"/>
+  <g fill="#f4ead7">
+    <circle cx="72" cy="62" r="1.8" opacity="0.85"/>
+    <circle cx="148" cy="118" r="1.2" opacity="0.7"/>
+    <circle cx="216" cy="54" r="1.5" opacity="0.8"/>
+    <circle cx="306" cy="92" r="1.1" opacity="0.65"/>
+    <circle cx="388" cy="46" r="1.7" opacity="0.85"/>
+    <circle cx="470" cy="112" r="1.2" opacity="0.7"/>
+    <circle cx="548" cy="58" r="1.6" opacity="0.8"/>
+    <circle cx="626" cy="96" r="1.1" opacity="0.65"/>
+    <circle cx="706" cy="52" r="1.9" opacity="0.85"/>
+    <circle cx="752" cy="142" r="1.2" opacity="0.7"/>
+    <circle cx="102" cy="176" r="1.1" opacity="0.6"/>
+    <circle cx="674" cy="188" r="1.3" opacity="0.65"/>
+  </g>
+  <circle cx="664" cy="86" r="22" fill="#f8ecd5" opacity="0.9"/>
+  <circle cx="674" cy="80" r="20" fill="#0d2226"/>
+
+  <path d="M0 398 C120 380 220 388 320 394 C450 380 600 384 800 396 L800 424 L0 424 Z" fill="#0c1f1c"/>
+  <path d="M0 408 L18 382 L34 404 L54 374 L72 402 L92 380 L112 406 L134 376 L154 404 L176 382 L196 406 L218 378 L238 404 L260 382 L280 406 L302 376 L322 404 L344 382 L364 406 L386 378 L406 404 L428 382 L448 406 L470 376 L490 404 L512 382 L532 406 L554 378 L574 404 L596 382 L616 406 L638 376 L658 404 L680 382 L700 406 L722 378 L742 404 L764 382 L800 396 L800 424 L0 424 Z" fill="#081815"/>
+  <rect x="0" y="420" width="800" height="180" fill="url(#domeLake)"/>
+
+  <ellipse cx="400" cy="510" rx="130" ry="52" fill="#ffc678" opacity="0.3" filter="url(#domeBlur)"/>
+  <path d="M300 496 L500 496 L470 590 L330 590 Z" fill="url(#domeReflect)" filter="url(#domeSoft)"/>
+  <g stroke="#ffd394" stroke-linecap="round" opacity="0.4">
+    <line x1="332" y1="512" x2="468" y2="512" stroke-width="3"/>
+    <line x1="348" y1="532" x2="452" y2="532" stroke-width="2"/>
+    <line x1="362" y1="552" x2="438" y2="552" stroke-width="2" opacity="0.7"/>
+    <line x1="120" y1="470" x2="230" y2="470" stroke-width="2" opacity="0.25"/>
+    <line x1="562" y1="462" x2="684" y2="462" stroke-width="2" opacity="0.25"/>
+    <line x1="606" y1="500" x2="700" y2="500" stroke-width="2" opacity="0.18"/>
+  </g>
+
+  <path d="M240 436 C250 420 330 414 400 414 C470 414 550 420 560 436 L600 448 L200 448 Z" fill="#0a1a16"/>
+  <ellipse cx="400" cy="390" rx="190" ry="150" fill="#ffb96e" opacity="0.24" filter="url(#domeBlur)"/>
+  <g clip-path="url(#domeClip)">
+    <rect x="240" y="272" width="320" height="164" fill="url(#domeGlow)"/>
+    <g fill="none" stroke="#172d26" stroke-width="4" stroke-linecap="round">
+      <path d="M246 432 Q400 348 554 432"/>
+      <path d="M266 372 Q400 296 534 372"/>
+      <path d="M310 316 Q400 262 490 316"/>
+      <path d="M400 278 Q330 368 340 432"/>
+      <path d="M400 278 Q470 368 460 432"/>
+      <path d="M400 278 L400 432"/>
+      <path d="M322 344 L478 344"/>
+      <path d="M282 388 L518 388"/>
+      <path d="M330 432 L470 344"/>
+      <path d="M470 432 L330 344"/>
+      <path d="M284 388 L400 344 L516 388"/>
+      <path d="M284 388 L400 432 L516 388"/>
+    </g>
+    <rect x="374" y="386" width="52" height="46" rx="4" fill="#12231d"/>
+    <circle cx="415" cy="410" r="3" fill="#ffcf8f"/>
+  </g>
+  <path d="M246 432 A154 154 0 0 1 554 432" fill="none" stroke="#0c1c17" stroke-width="7" stroke-linecap="round"/>
+  <rect x="238" y="430" width="324" height="12" rx="4" fill="#0b1a16"/>
+  <rect x="330" y="442" width="140" height="8" rx="3" fill="#081411"/>
+
+  <g fill="#06110f">
+    <use href="#domePine" transform="translate(66 520) scale(1.65)"/>
+    <use href="#domePine" transform="translate(156 510) scale(1.15)" fill="#091915"/>
+    <use href="#domePine" transform="translate(736 524) scale(1.7)"/>
+    <use href="#domePine" transform="translate(652 508) scale(1.1)" fill="#091915"/>
+    <use href="#domePine" transform="translate(204 476) scale(0.75)" fill="#0b1e19"/>
+    <use href="#domePine" transform="translate(606 474) scale(0.75)" fill="#0b1e19"/>
+  </g>
+</svg>

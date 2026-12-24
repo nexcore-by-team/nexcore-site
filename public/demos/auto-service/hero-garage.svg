@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="agHeroTitle agHeroDesc">
+  <title id="agHeroTitle">Подъёмник с автомобилем и схема колеса APEX GARAGE</title>
+  <desc id="agHeroDesc">Техническая иллюстрация: автомобиль на двухстоечном подъёмнике, схема колеса R18 со спицами, диагностический планшет и разметка сервисного бокса в графитово-оранжевой палитре</desc>
+  <defs>
+    <linearGradient id="agHeroBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171A1E"/>
+      <stop offset="0.55" stop-color="#111315"/>
+      <stop offset="1" stop-color="#0C0E10"/>
+    </linearGradient>
+    <radialGradient id="agHeroGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F97316" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="agHeroGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#262A30" stroke-width="1"/>
+    </pattern>
+    <pattern id="agHeroHazard" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="16" height="32" fill="#F97316"/>
+      <rect x="16" width="16" height="32" fill="#111315"/>
+    </pattern>
+    <linearGradient id="agHeroCar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A4048"/>
+      <stop offset="0.45" stop-color="#23272C"/>
+      <stop offset="1" stop-color="#15181C"/>
+    </linearGradient>
+    <linearGradient id="agHeroLift" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1F2328"/>
+      <stop offset="0.5" stop-color="#3A4048"/>
+      <stop offset="1" stop-color="#1F2328"/>
+    </linearGradient>
+    <linearGradient id="agHeroGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3B4A56"/>
+      <stop offset="1" stop-color="#161B20"/>
+    </linearGradient>
+    <g id="agHeroWheel">
+      <circle r="52" fill="#0B0D0F" stroke="#F3F4F6" stroke-width="2.5"/>
+      <circle r="42" fill="#0D0F11" stroke="#4B5563" stroke-width="3"/>
+      <circle r="27" fill="#1A1D21" stroke="#D1D5DB" stroke-width="3"/>
+      <g stroke="#D1D5DB" stroke-width="5" stroke-linecap="round">
+        <line x1="0" y1="-6" x2="0" y2="-22"/>
+        <line x1="0" y1="-6" x2="0" y2="-22" transform="rotate(72)"/>
+        <line x1="0" y1="-6" x2="0" y2="-22" transform="rotate(144)"/>
+        <line x1="0" y1="-6" x2="0" y2="-22" transform="rotate(216)"/>
+        <line x1="0" y1="-6" x2="0" y2="-22" transform="rotate(288)"/>
+      </g>
+      <circle r="7" fill="#F97316"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#agHeroBg)"/>
+  <rect width="1200" height="900" fill="url(#agHeroGrid)" opacity="0.55"/>
+  <circle cx="930" cy="240" r="380" fill="url(#agHeroGlow)"/>
+  <circle cx="180" cy="690" r="300" fill="url(#agHeroGlow)" opacity="0.4"/>
+  <g fill="none" stroke="#262A30" stroke-width="1.5">
+    <circle cx="960" cy="190" r="174" stroke-dasharray="4 12"/>
+    <circle cx="960" cy="190" r="148"/>
+    <path d="M744 190H1176M960 18V362"/>
+    <path d="M64 292H210M64 312H150M64 332H184"/>
+  </g>
+
+  <g font-family="'JetBrains Mono', ui-monospace, monospace">
+    <rect x="64" y="58" width="164" height="30" rx="2" fill="#F97316"/>
+    <text x="76" y="78" fill="#111315" font-size="13" font-weight="700" letter-spacing="2">SERVICE BAY 01</text>
+    <text x="64" y="128" fill="#F3F4F6" font-size="30" font-weight="800" letter-spacing="4">APEX GARAGE</text>
+    <text x="64" y="156" fill="#9CA3AF" font-size="13" letter-spacing="2.4">PRECISION AUTO SERVICE · MINSK</text>
+  </g>
+
+  <g transform="translate(960 190)">
+    <circle r="134" fill="none" stroke="#F97316" stroke-width="1.5" stroke-dasharray="3 9" opacity="0.85"/>
+    <circle r="122" fill="#0D0F11" stroke="#F3F4F6" stroke-width="2.5"/>
+    <circle r="104" fill="none" stroke="#3A4048" stroke-width="18"/>
+    <circle r="104" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="6 8" opacity="0.6"/>
+    <circle r="86" fill="#15181C" stroke="#F97316" stroke-width="3"/>
+    <circle r="68" fill="none" stroke="#4B5563" stroke-width="8"/>
+    <path d="M52 -62 A82 82 0 0 1 82 -12" fill="none" stroke="#F97316" stroke-width="13" stroke-linecap="round"/>
+    <g stroke="#D1D5DB" stroke-width="11" stroke-linecap="round">
+      <line x1="0" y1="-16" x2="0" y2="-78"/>
+      <line x1="0" y1="-16" x2="0" y2="-78" transform="rotate(72)"/>
+      <line x1="0" y1="-16" x2="0" y2="-78" transform="rotate(144)"/>
+      <line x1="0" y1="-16" x2="0" y2="-78" transform="rotate(216)"/>
+      <line x1="0" y1="-16" x2="0" y2="-78" transform="rotate(288)"/>
+    </g>
+    <circle r="24" fill="#1A1D21" stroke="#F3F4F6" stroke-width="3"/>
+    <circle r="9" fill="#F97316"/>
+    <rect x="-4" y="-144" width="8" height="16" rx="2" fill="#F97316"/>
+    <rect x="-4" y="128" width="8" height="16" rx="2" fill="#F97316"/>
+  </g>
+  <text x="880" y="420" text-anchor="end" fill="#9CA3AF" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" letter-spacing="2.6">R18 · 5×112 · ET45 · 3D ALIGN</text>
+
+  <g>
+    <rect x="270" y="330" width="26" height="440" rx="4" fill="url(#agHeroLift)" stroke="#3A4048" stroke-width="2"/>
+    <rect x="904" y="330" width="26" height="440" rx="4" fill="url(#agHeroLift)" stroke="#3A4048" stroke-width="2"/>
+    <rect x="270" y="330" width="660" height="22" rx="4" fill="#1A1D21" stroke="#3A4048" stroke-width="2"/>
+    <rect x="245" y="762" width="76" height="18" rx="4" fill="#262A30" stroke="#6B7280" stroke-width="2"/>
+    <rect x="879" y="762" width="76" height="18" rx="4" fill="#262A30" stroke="#6B7280" stroke-width="2"/>
+    <rect x="276" y="368" width="14" height="44" rx="3" fill="#F97316"/>
+    <rect x="910" y="368" width="14" height="44" rx="3" fill="#F97316"/>
+    <path d="M292 760V354M908 760V354" stroke="#111315" stroke-width="4" opacity="0.55"/>
+    <rect x="296" y="642" width="156" height="14" rx="4" fill="#3A4048" stroke="#6B7280" stroke-width="1.5"/>
+    <rect x="750" y="642" width="156" height="14" rx="4" fill="#3A4048" stroke="#6B7280" stroke-width="1.5"/>
+  </g>
+  <ellipse cx="600" cy="786" rx="280" ry="10" fill="#000000" opacity="0.35"/>
+  <line x1="48" y1="782" x2="1152" y2="782" stroke="#3A4048" stroke-width="2"/>
+
+  <g>
+    <path d="M360 596 L368 552 C374 532 392 520 418 516 L512 502 L552 470 C566 460 588 456 616 458 L654 464 L722 506 L818 522 C840 526 854 542 856 562 L858 596 L802 602 L514 602 L368 602 Z" fill="url(#agHeroCar)" stroke="#F3F4F6" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M540 502 L572 472 L606 466 L606 500 Z" fill="url(#agHeroGlass)" stroke="#9CA3AF" stroke-width="1.5"/>
+    <path d="M620 468 L652 470 L704 502 L620 502 Z" fill="url(#agHeroGlass)" stroke="#9CA3AF" stroke-width="1.5"/>
+    <path d="M612 470V592M690 504V592" fill="none" stroke="#6B7280" stroke-width="1.5" opacity="0.7"/>
+    <rect x="628" y="532" width="18" height="4" rx="2" fill="#9CA3AF"/>
+    <rect x="700" y="534" width="18" height="4" rx="2" fill="#9CA3AF"/>
+    <path d="M836 536 L856 546 V564 L832 558 Z" fill="#F97316"/>
+    <rect x="364" y="538" width="20" height="13" rx="2" fill="#F97316" opacity="0.8"/>
+    <path d="M382 590 H824" stroke="#F97316" stroke-width="2.5" opacity="0.85"/>
+    <use href="#agHeroWheel" transform="translate(456 592)"/>
+    <use href="#agHeroWheel" transform="translate(744 592)"/>
+  </g>
+
+  <g transform="translate(66 480)">
+    <rect width="160" height="104" rx="8" fill="#15181C" stroke="#3A4048" stroke-width="2"/>
+    <rect x="10" y="10" width="140" height="18" rx="3" fill="#F97316"/>
+    <text x="18" y="23" fill="#111315" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" font-weight="700" letter-spacing="1.2">ECU · LIVE DATA</text>
+    <path d="M14 66 L34 66 L42 48 L50 78 L60 38 L70 72 L80 56 L96 56 L106 66 L124 66 L134 52 L146 60" fill="none" stroke="#F3F4F6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="14" y1="92" x2="146" y2="92" stroke="#262A30" stroke-width="2"/>
+    <rect x="14" y="88" width="56" height="6" rx="3" fill="#F97316" opacity="0.8"/>
+  </g>
+  <path d="M226 526 C282 526 288 474 338 500" fill="none" stroke="#F97316" stroke-width="2" stroke-dasharray="5 6" opacity="0.85"/>
+  <circle cx="338" cy="500" r="4" fill="#F97316"/>
+
+  <g fill="none" stroke="#F97316" stroke-width="3">
+    <path d="M1136 64V36H1108"/>
+    <path d="M64 838V866H92"/>
+    <path d="M1136 838V866H1108"/>
+  </g>
+  <rect x="0" y="876" width="1200" height="24" fill="url(#agHeroHazard)"/>
+</svg>

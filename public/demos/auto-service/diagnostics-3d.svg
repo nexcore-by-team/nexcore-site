@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" role="img" aria-labelledby="agDiagTitle agDiagDesc">
+  <title id="agDiagTitle">3D развал-схождение и компьютерная диагностика</title>
+  <desc id="agDiagDesc">Техническая иллюстрация мишеней 3D-стенда Hunter, центральной измерительной шкалы и планшета диагностики ЭБУ с графиком сигналов и показателями датчиков</desc>
+  <defs>
+    <linearGradient id="dgBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171A1E"/>
+      <stop offset="0.55" stop-color="#111315"/>
+      <stop offset="1" stop-color="#0C0E10"/>
+    </linearGradient>
+    <radialGradient id="dgGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F97316" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dgGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#262A30" stroke-width="1"/>
+    </pattern>
+    <pattern id="dgHazard" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="14" height="28" fill="#F97316"/>
+      <rect x="14" width="14" height="28" fill="#111315"/>
+    </pattern>
+    <g id="dgTarget">
+      <circle r="40" fill="#121518" stroke="#9CA3AF" stroke-width="2"/>
+      <circle r="30" fill="none" stroke="#3A4048" stroke-width="6"/>
+      <circle r="24" fill="none" stroke="#F97316" stroke-width="4" stroke-dasharray="18 10"/>
+      <path d="M-46 0H46M0 -46V46" stroke="#6B7280" stroke-width="1.5"/>
+      <circle r="6" fill="#F97316"/>
+    </g>
+  </defs>
+
+  <rect width="1000" height="700" fill="url(#dgBg)"/>
+  <rect width="1000" height="700" fill="url(#dgGrid)" opacity="0.5"/>
+  <circle cx="260" cy="360" r="310" fill="url(#dgGlow)"/>
+  <g fill="none" stroke="#262A30" stroke-width="1.5">
+    <path d="M48 126H510M48 604H510"/>
+    <path d="M510 104V612" stroke-dasharray="4 8"/>
+  </g>
+
+  <g font-family="'JetBrains Mono', ui-monospace, monospace">
+    <rect x="48" y="40" width="188" height="28" rx="2" fill="#F97316"/>
+    <text x="60" y="59" fill="#111315" font-size="12" font-weight="700" letter-spacing="1.8">HUNTER 3D · OBD-II</text>
+    <text x="48" y="100" fill="#F3F4F6" font-size="24" font-weight="800" letter-spacing="3">ALIGNMENT BAY</text>
+  </g>
+
+  <g stroke="#3A4048" stroke-width="1.5" stroke-dasharray="5 7" fill="none">
+    <path d="M128 190 L210 292M414 190 L334 292M128 534 L210 432M414 534 L334 432"/>
+    <path d="M128 190H414M128 534H414"/>
+  </g>
+  <use href="#dgTarget" transform="translate(128 190)"/>
+  <use href="#dgTarget" transform="translate(414 190)"/>
+  <use href="#dgTarget" transform="translate(128 534)"/>
+  <use href="#dgTarget" transform="translate(414 534)"/>
+
+  <g transform="translate(272 362)">
+    <circle r="136" fill="none" stroke="#F97316" stroke-width="1.5" stroke-dasharray="3 10" opacity="0.8"/>
+    <circle r="118" fill="#0E1114" stroke="#262A30" stroke-width="14"/>
+    <circle r="118" fill="none" stroke="#3A4048" stroke-width="1.5"/>
+    <circle r="98" fill="none" stroke="#F97316" stroke-width="4" stroke-dasharray="74 22" stroke-linecap="round"/>
+    <circle r="76" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="8 6"/>
+    <circle r="42" fill="#15181C" stroke="#F3F4F6" stroke-width="2.5"/>
+    <path d="M-152 0H152M0 -152V152" stroke="#6B7280" stroke-width="1.5"/>
+    <path d="M-16 -42 A44 44 0 0 1 16 -42" fill="none" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
+    <circle r="10" fill="#F97316"/>
+    <g fill="#F97316">
+      <rect x="-3" y="-160" width="6" height="16" rx="2"/>
+      <rect x="-3" y="144" width="6" height="16" rx="2"/>
+      <rect x="-160" y="-3" width="16" height="6" rx="2"/>
+      <rect x="144" y="-3" width="16" height="6" rx="2"/>
+    </g>
+  </g>
+  <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" letter-spacing="1.4" fill="#9CA3AF">
+    <text x="76" y="624">CAMBER −0°12′</text>
+    <text x="232" y="624" fill="#F97316">TOE +0°04′</text>
+    <text x="366" y="624">CASTER +4°18′</text>
+  </g>
+
+  <g>
+    <rect x="530" y="118" width="412" height="458" rx="24" fill="#0B0D0F" stroke="#3A4048" stroke-width="3"/>
+    <rect x="548" y="138" width="376" height="396" rx="12" fill="#0F1215" stroke="#262A30" stroke-width="2"/>
+    <g font-family="'JetBrains Mono', ui-monospace, monospace">
+      <circle cx="570" cy="160" r="4" fill="#F97316"/>
+      <text x="584" y="164" fill="#F3F4F6" font-size="11" font-weight="700" letter-spacing="1.6">ECU DIAGNOSTICS</text>
+      <text x="906" y="164" text-anchor="end" fill="#F97316" font-size="10" font-weight="700" letter-spacing="1.4">LIVE</text>
+      <line x1="566" y1="176" x2="906" y2="176" stroke="#262A30" stroke-width="1.5"/>
+
+      <rect x="566" y="190" width="340" height="118" rx="6" fill="#121518" stroke="#262A30" stroke-width="1.5"/>
+      <g stroke="#262A30" stroke-width="1">
+        <line x1="566" y1="220" x2="906" y2="220"/>
+        <line x1="566" y1="250" x2="906" y2="250"/>
+        <line x1="566" y1="280" x2="906" y2="280"/>
+      </g>
+      <path d="M578 272 H602 L612 244 L624 280 L638 214 L652 278 L666 254 L684 254 L696 266 L716 258 L730 266 L752 266 L764 236 L778 284 L792 226 L806 272 L822 254 L842 262 L858 246 L878 260 H894" fill="none" stroke="#F97316" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="578" y="204" fill="#6B7280" font-size="9" letter-spacing="1.2">IGNITION · O2 · KNOCK</text>
+
+      <g>
+        <rect x="566" y="324" width="106" height="62" rx="6" fill="#121518" stroke="#262A30" stroke-width="1.5"/>
+        <text x="578" y="344" fill="#9CA3AF" font-size="9" letter-spacing="1.2">O2 SENSOR</text>
+        <text x="578" y="368" fill="#F3F4F6" font-size="16" font-weight="800">0.48 V</text>
+        <rect x="566" y="378" width="78" height="3" rx="1.5" fill="#F97316"/>
+        <rect x="652" y="324" width="106" height="62" rx="6" fill="#121518" stroke="#262A30" stroke-width="1.5"/>
+        <text x="664" y="344" fill="#9CA3AF" font-size="9" letter-spacing="1.2">ABS</text>
+        <text x="664" y="368" fill="#F3F4F6" font-size="16" font-weight="800">OK</text>
+        <rect x="664" y="378" width="42" height="3" rx="1.5" fill="#F97316"/>
+        <rect x="768" y="324" width="138" height="62" rx="6" fill="#121518" stroke="#262A30" stroke-width="1.5"/>
+        <text x="780" y="344" fill="#9CA3AF" font-size="9" letter-spacing="1.2">DTC ERRORS</text>
+        <text x="780" y="368" fill="#F3F4F6" font-size="16" font-weight="800">0 / 14</text>
+        <rect x="780" y="378" width="96" height="3" rx="1.5" fill="#262A30"/>
+        <rect x="780" y="378" width="8" height="3" rx="1.5" fill="#F97316"/>
+      </g>
+
+      <g font-size="9" letter-spacing="1.1" fill="#9CA3AF">
+        <text x="566" y="414">FUEL TRIM</text>
+        <rect x="644" y="408" width="206" height="6" rx="3" fill="#1E2328"/>
+        <rect x="644" y="408" width="142" height="6" rx="3" fill="#F97316"/>
+        <text x="906" y="414" text-anchor="end" fill="#F3F4F6">+3.2%</text>
+
+        <text x="566" y="442">COOLANT</text>
+        <rect x="644" y="436" width="206" height="6" rx="3" fill="#1E2328"/>
+        <rect x="644" y="436" width="168" height="6" rx="3" fill="#9CA3AF"/>
+        <text x="906" y="442" text-anchor="end" fill="#F3F4F6">86 °C</text>
+
+        <text x="566" y="470">BATTERY</text>
+        <rect x="644" y="464" width="206" height="6" rx="3" fill="#1E2328"/>
+        <rect x="644" y="464" width="188" height="6" rx="3" fill="#F97316"/>
+        <text x="906" y="470" text-anchor="end" fill="#F3F4F6">14.2 V</text>
+
+        <text x="566" y="510" fill="#F97316" font-size="10" font-weight="700" letter-spacing="1.4">SYSTEM SCAN COMPLETE · 14 MODULES</text>
+      </g>
+    </g>
+  </g>
+
+  <path d="M548 574 C520 632 446 646 386 628 C350 618 334 600 318 608" fill="none" stroke="#3A4048" stroke-width="7" stroke-linecap="round"/>
+  <path d="M318 608 L294 600" fill="none" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+  <g fill="none" stroke="#F97316" stroke-width="2.5">
+    <path d="M926 88V64H902"/>
+    <path d="M64 632V656H88"/>
+  </g>
+  <g font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="end">
+    <text x="952" y="640" fill="#9CA3AF" font-size="10" letter-spacing="1.4">±0.01° PROTOCOL</text>
+    <text x="952" y="656" fill="#F97316" font-size="10" letter-spacing="1.4" font-weight="700">BEFORE / AFTER</text>
+  </g>
+  <rect x="0" y="674" width="1000" height="26" fill="url(#dgHazard)"/>
+</svg>

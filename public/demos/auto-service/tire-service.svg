@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" role="img" aria-labelledby="agTireTitle agTireDesc">
+  <title id="agTireTitle">Шиномонтажный участок и балансировка колеса</title>
+  <desc id="agTireDesc">Техническая иллюстрация колеса с протектором, оранжевым суппортом и спицами, панель балансировочного сканирования и динамометрический ключ на графитовом фоне</desc>
+  <defs>
+    <linearGradient id="tsBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171A1E"/>
+      <stop offset="0.55" stop-color="#111315"/>
+      <stop offset="1" stop-color="#0C0E10"/>
+    </linearGradient>
+    <radialGradient id="tsGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F97316" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="tsGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#262A30" stroke-width="1"/>
+    </pattern>
+    <pattern id="tsHazard" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="14" height="28" fill="#F97316"/>
+      <rect x="14" width="14" height="28" fill="#111315"/>
+    </pattern>
+    <linearGradient id="tsRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B3036"/>
+      <stop offset="1" stop-color="#121518"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="700" fill="url(#tsBg)"/>
+  <rect width="1000" height="700" fill="url(#tsGrid)" opacity="0.5"/>
+  <circle cx="310" cy="352" r="310" fill="url(#tsGlow)"/>
+  <g fill="none" stroke="#262A30" stroke-width="1.5">
+    <path d="M596 128H952M596 550H952"/>
+    <path d="M48 120V620"/>
+  </g>
+
+  <g font-family="'JetBrains Mono', ui-monospace, monospace">
+    <rect x="48" y="40" width="152" height="28" rx="2" fill="#F97316"/>
+    <text x="60" y="59" fill="#111315" font-size="12" font-weight="700" letter-spacing="2">TIRE BAY · 4×</text>
+    <text x="48" y="100" fill="#F3F4F6" font-size="24" font-weight="800" letter-spacing="3">BALANCE · R13–R22</text>
+  </g>
+
+  <g transform="translate(304 382)">
+    <circle r="252" fill="none" stroke="#F97316" stroke-width="2" stroke-dasharray="6 12" opacity="0.65"/>
+    <path d="M-238 84 A252 252 0 0 1 -90 -236" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-102 -228 L-86 -234 L-96 -249" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle r="230" fill="#0D0F11" stroke="#3A4048" stroke-width="4"/>
+    <circle r="220" fill="none" stroke="#4B5563" stroke-width="15" stroke-dasharray="18 8"/>
+    <circle r="196" fill="#15181C" stroke="#262A30" stroke-width="6"/>
+    <circle r="184" fill="none" stroke="#F3F4F6" stroke-width="2" opacity="0.35"/>
+    <circle r="160" fill="url(#tsRim)" stroke="#D1D5DB" stroke-width="3"/>
+    <circle r="146" fill="none" stroke="#F97316" stroke-width="3" stroke-dasharray="56 36"/>
+    <circle r="126" fill="none" stroke="#4B5563" stroke-width="10"/>
+    <circle r="108" fill="none" stroke="#6B7280" stroke-width="2" stroke-dasharray="12 8"/>
+    <path d="M78 -132 A156 156 0 0 1 144 -58" fill="none" stroke="#F97316" stroke-width="20" stroke-linecap="round"/>
+    <path d="M88 -120 A138 138 0 0 1 132 -64" fill="none" stroke="#111315" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#D1D5DB">
+      <path d="M0 -34 L15 -136 L5 -150 L-5 -150 L-15 -136 Z"/>
+      <path d="M0 -34 L15 -136 L5 -150 L-5 -150 L-15 -136 Z" transform="rotate(72)"/>
+      <path d="M0 -34 L15 -136 L5 -150 L-5 -150 L-15 -136 Z" transform="rotate(144)"/>
+      <path d="M0 -34 L15 -136 L5 -150 L-5 -150 L-15 -136 Z" transform="rotate(216)"/>
+      <path d="M0 -34 L15 -136 L5 -150 L-5 -150 L-15 -136 Z" transform="rotate(288)"/>
+    </g>
+    <g fill="#F97316">
+      <rect x="-3" y="-148" width="6" height="20" rx="2"/>
+      <rect x="-3" y="-148" width="6" height="20" rx="2" transform="rotate(72)"/>
+      <rect x="-3" y="-148" width="6" height="20" rx="2" transform="rotate(144)"/>
+      <rect x="-3" y="-148" width="6" height="20" rx="2" transform="rotate(216)"/>
+      <rect x="-3" y="-148" width="6" height="20" rx="2" transform="rotate(288)"/>
+    </g>
+    <circle r="46" fill="#1A1D21" stroke="#F3F4F6" stroke-width="4"/>
+    <circle r="28" fill="none" stroke="#F97316" stroke-width="3"/>
+    <circle r="12" fill="#F97316"/>
+  </g>
+  <text x="304" y="656" text-anchor="middle" fill="#9CA3AF" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2.2">DYNAMIC BALANCE · 0.0 G</text>
+
+  <g font-family="'JetBrains Mono', ui-monospace, monospace">
+    <rect x="596" y="128" width="356" height="170" rx="10" fill="#15181C" stroke="#262A30" stroke-width="2"/>
+    <text x="616" y="156" fill="#F97316" font-size="12" font-weight="700" letter-spacing="1.8">BALANCE SCAN</text>
+    <text x="932" y="156" text-anchor="end" fill="#9CA3AF" font-size="11" letter-spacing="1.4">HOFMANN</text>
+    <line x1="616" y1="168" x2="932" y2="168" stroke="#262A30" stroke-width="1.5"/>
+    <g stroke="#262A30" stroke-width="1">
+      <line x1="616" y1="200" x2="766" y2="200"/>
+      <line x1="616" y1="230" x2="766" y2="230"/>
+      <line x1="616" y1="260" x2="766" y2="260"/>
+    </g>
+    <path d="M616 232 H644 L654 212 L664 250 L676 196 L690 262 L702 218 L714 238 L726 224 L740 232 H766" fill="none" stroke="#F97316" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="786" y="216" fill="#9CA3AF" font-size="10" letter-spacing="1.4">INNER</text>
+    <text x="786" y="250" fill="#9CA3AF" font-size="10" letter-spacing="1.4">OUTER</text>
+    <text x="786" y="236" fill="#F3F4F6" font-size="20" font-weight="800" letter-spacing="1">0.0 g</text>
+    <text x="786" y="282" fill="#9CA3AF" font-size="10" letter-spacing="1.2">TOLERANCE ±5 g</text>
+    <text x="616" y="282" fill="#9CA3AF" font-size="10" letter-spacing="1.2">RPM 480 · RUN 02</text>
+  </g>
+
+  <g font-family="'JetBrains Mono', ui-monospace, monospace">
+    <rect x="596" y="322" width="356" height="228" rx="10" fill="#15181C" stroke="#262A30" stroke-width="2"/>
+    <text x="616" y="352" fill="#F97316" font-size="12" font-weight="700" letter-spacing="1.8">TORQUE SPEC</text>
+    <text x="932" y="352" text-anchor="end" fill="#F3F4F6" font-size="16" font-weight="800" letter-spacing="1">120 N·m</text>
+    <line x1="616" y1="366" x2="932" y2="366" stroke="#262A30" stroke-width="1.5"/>
+    <g transform="translate(628 492) rotate(-22)">
+      <rect x="0" y="-13" width="176" height="26" rx="13" fill="#1F2328" stroke="#D1D5DB" stroke-width="3"/>
+      <rect x="18" y="-5" width="112" height="10" rx="5" fill="#262A30"/>
+      <rect x="42" y="-5" width="10" height="10" fill="#F97316"/>
+      <rect x="66" y="-5" width="10" height="10" fill="#F97316"/>
+      <rect x="90" y="-5" width="10" height="10" fill="#F97316"/>
+      <path d="M170 -14 L204 -26 L204 26 L170 14 Z" fill="#262A30" stroke="#D1D5DB" stroke-width="3"/>
+      <circle cx="220" cy="0" r="34" fill="#1A1D21" stroke="#F3F4F6" stroke-width="3"/>
+      <circle cx="220" cy="0" r="17" fill="#111315" stroke="#F97316" stroke-width="4"/>
+      <rect x="210" y="-6" width="20" height="12" rx="3" fill="#9CA3AF"/>
+    </g>
+    <text x="616" y="534" fill="#9CA3AF" font-size="10" letter-spacing="1.2">1/2" DRIVE · CALIBRATED 2026</text>
+  </g>
+
+  <g transform="translate(924 88)" fill="none" stroke="#F97316" stroke-width="2" opacity="0.8">
+    <circle r="14"/>
+    <path d="M-22 0H22M0 -22V22"/>
+  </g>
+  <rect x="0" y="674" width="1000" height="26" fill="url(#tsHazard)"/>
+</svg>

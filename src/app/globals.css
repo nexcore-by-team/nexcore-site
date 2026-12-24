@@ -1,31 +1,40 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
-
 @custom-variant dark (&:is(.dark *));
-
 :root {
-  --background: #f6f8fb;
-  --foreground: #0b1220;
+  --background: #fafafa;
+  --foreground: #09090b;
   --card: #ffffff;
-  --card-foreground: #0b1220;
+  --card-foreground: #09090b;
   --popover: #ffffff;
-  --popover-foreground: #0b1220;
-  --primary: #0e7490;
+  --popover-foreground: #09090b;
+  --primary: #18181b;
   --primary-foreground: #ffffff;
-  --secondary: #e8eef5;
-  --secondary-foreground: #0b1220;
-  --muted: #eef2f7;
-  --muted-foreground: #475569;
-  --accent: #155e75;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --accent: #2563eb;
   --accent-foreground: #ffffff;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #d7e0ea;
-  --input: #d7e0ea;
-  --ring: #0e7490;
+  --border: #d4d4d8;
+  --input: #d4d4d8;
+  --ring: #2563eb;
   --radius: 0.75rem;
 }
-
+/* Light-only tokens; dark falls back to its existing cyan palette. */
+:root:not(.dark) {
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --brand-soft: #eff6ff;
+  --primary-hover: #27272a;
+  --cta-hover: #27272a;
+  --secondary-hover: #e4e4e7;
+  --muted-hover: #e4e4e7;
+  --subtle-foreground: #a1a1aa;
+  --spotlight-rgb: 9 9 11;
+}
 .dark {
   --background: #0a0a0a;
   --foreground: #fafafa;
@@ -47,7 +56,6 @@
   --input: #1f2430;
   --ring: #00f0ff;
 }
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -68,163 +76,74 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand: var(--brand, var(--primary));
+  --color-brand-hover: var(--brand-hover, var(--primary));
+  --color-brand-soft: var(--brand-soft, color-mix(in oklab, var(--primary) 10%, transparent));
+  --color-primary-hover: var(--primary-hover, color-mix(in oklab, var(--primary) 80%, transparent));
+  --color-cta-hover: var(--cta-hover, var(--accent));
+  --color-secondary-hover: var(--secondary-hover, color-mix(in oklch, var(--secondary), var(--foreground) 5%));
+  --color-muted-hover: var(--muted-hover, var(--muted));
+  --color-subtle-foreground: var(--subtle-foreground, var(--muted-foreground));
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
 }
-
-* {
-  border-color: var(--border);
-}
-
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
-}
-
+* { border-color: var(--border); }
+body { background-color: var(--background); color: var(--foreground); font-family: var(--font-sans), system-ui, sans-serif; }
 .bg-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(11, 18, 32, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 18, 32, 0.06) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(9, 9, 11, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(9, 9, 11, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
 }
-
 .dark .bg-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
-
-.shadow-glow {
-  box-shadow: 0 0 50px color-mix(in oklab, var(--primary) 12%, transparent);
-}
-
-.shadow-dot {
-  box-shadow: 0 0 10px var(--primary);
-}
-@keyframes cta-shimmer {
-  0% {
-    transform: translateX(-120%);
-  }
-  60%,
-  100% {
-    transform: translateX(220%);
-  }
-}
-
-.cta-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
+.shadow-glow { box-shadow: 0 0 50px rgba(9, 9, 11, 0.04); }
+.dark .shadow-glow { box-shadow: 0 0 50px color-mix(in oklab, var(--primary) 12%, transparent); }
+.shadow-dot { box-shadow: 0 0 8px rgba(9, 9, 11, 0.04); }
+.dark .shadow-dot { box-shadow: 0 0 10px var(--primary); }
+.success-glow { filter: drop-shadow(0 0 12px rgba(9, 9, 11, 0.04)); }
+.dark .success-glow { filter: drop-shadow(0 0 16px color-mix(in oklab, var(--primary) 45%, transparent)); }
+:root:not(.dark) .shadow-card { box-shadow: 0 1px 3px rgba(9, 9, 11, 0.05), 0 8px 24px rgba(9, 9, 11, 0.04); }
+:root:not(.dark) .hero-glow { background: radial-gradient(60% 50% at 75% 25%, rgba(37, 99, 235, 0.07), transparent 70%); }
+/* Light form refinements for existing LeadForm utility classes. */
+:root:not(.dark) #contact input:not([type='radio']), :root:not(.dark) #contact textarea { background-color: var(--card); }
+:root:not(.dark) #contact ::placeholder { color: var(--subtle-foreground); }
+:root:not(.dark) #contact label > input.peer + span { background-color: var(--secondary); }
+:root:not(.dark) #contact label > input.peer + span:hover { border-color: color-mix(in oklab, var(--brand) 40%, transparent); background-color: var(--secondary-hover); }
+:root:not(.dark) #contact label > input.peer:checked + span { border-color: var(--brand); background-color: var(--brand-soft); }
+:root:not(.dark) #contact input[type='checkbox']:checked { border-color: var(--brand); background-color: var(--brand); }
+:root:not(.dark) #contact .text-primary\/80 { color: color-mix(in oklab, var(--brand) 80%, transparent); }
+:root:not(.dark) #contact .hover\:text-primary:hover { color: var(--brand-hover); }
+:root:not(.dark) #contact .hover\:bg-accent:hover { background-color: var(--cta-hover); }
+@keyframes cta-shimmer { 0% { transform: translateX(-120%); } 60%, 100% { transform: translateX(220%); } }
+.cta-shimmer { position: relative; overflow: hidden; }
 .cta-shimmer::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 40%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.35),
-    transparent
-  );
-  transform: translateX(-120%);
-  animation: cta-shimmer 6s ease-in-out infinite;
-  pointer-events: none;
+  content: ''; position: absolute; inset: 0; width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-120%); animation: cta-shimmer 6s ease-in-out infinite; pointer-events: none;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .cta-shimmer::after {
-    animation: none;
-    display: none;
-  }
-}
-
-@keyframes form-shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  20%,
-  60% {
-    transform: translateX(-4px);
-  }
-  40%,
-  80% {
-    transform: translateX(4px);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .animate-form-shake {
-    animation: form-shake 0.35s ease-in-out;
-  }
-}
-
+@media (prefers-reduced-motion: reduce) { .cta-shimmer::after { animation: none; display: none; } }
+@keyframes form-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: no-preference) { .animate-form-shake { animation: form-shake 0.35s ease-in-out; } }
 @keyframes success-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes success-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.7);
-  }
-  60% {
-    transform: scale(1.06);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+  0% { opacity: 0; transform: scale(0.7); }
+  60% { transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
 }
-
 @keyframes plane-fly {
-  0% {
-    opacity: 0;
-    transform: translate(-6px, 6px) rotate(-12deg);
-  }
-  35% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(16px, -16px) rotate(12deg);
-  }
+  0% { opacity: 0; transform: translate(-6px, 6px) rotate(-12deg); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(16px, -16px) rotate(12deg); }
 }
-
-.success-glow {
-  filter: drop-shadow(
-    0 0 16px color-mix(in oklab, var(--primary) 45%, transparent)
-  );
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .success-in {
-    animation: success-in 0.4s ease-out both;
-  }
-
-  .success-pop {
-    animation: success-pop 0.45s ease-out both;
-  }
-
-  .plane-fly {
-    animation: plane-fly 1.2s ease-out 0.2s both;
-  }
+  .success-in { animation: success-in 0.4s ease-out both; }
+  .success-pop { animation: success-pop 0.45s ease-out both; }
+  .plane-fly { animation: plane-fly 1.2s ease-out 0.2s both; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .plane-fly {
-    display: none;
-  }
-}
+@media (prefers-reduced-motion: reduce) { .plane-fly { display: none; } }

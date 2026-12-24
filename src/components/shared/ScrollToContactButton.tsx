@@ -37,8 +37,8 @@ export function ScrollToContactButton({
       className={cn(
         "h-11 w-full cursor-pointer text-base font-bold transition-colors duration-200",
         highlighted
-          ? "bg-primary text-primary-foreground hover:bg-accent"
-          : "border-border bg-background/40 text-foreground hover:border-primary/60 hover:bg-primary/10 hover:text-primary"
+          ? "bg-primary text-primary-foreground hover:bg-cta-hover"
+          : "border-border bg-background/40 text-foreground hover:border-brand/60 hover:bg-brand-soft hover:text-brand-hover"
       )}
     >
       {label}

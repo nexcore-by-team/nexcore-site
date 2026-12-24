@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <main className="mx-auto max-w-3xl px-4 pt-22 pb-16 sm:px-6">
       <Link
         href="/"
-        className="text-muted-foreground hover:text-primary mb-8 inline-flex items-center gap-2 text-sm font-medium transition-colors"
+        className="text-muted-foreground hover:text-brand-hover mb-8 inline-flex items-center gap-2 text-sm font-medium transition-colors"
       >
         <ArrowLeft className="h-4 w-4" />
         На главную
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
             <strong>Шахов Алексей Юрьевич</strong> (УНП: AC2352491, e-mail:{' '}
             <a
               href="mailto:hello.nexcoreby@gmail.com"
-              className="text-foreground underline transition-colors hover:text-primary"
+              className="text-foreground underline transition-colors hover:text-brand-hover"
             >
               hello.nexcoreby@gmail.com
             </a>
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
             уточнения или удаления, направив обращение на электронную почту{' '}
             <a
               href="mailto:hello.nexcoreby@gmail.com"
-              className="text-foreground underline transition-colors hover:text-primary"
+              className="text-foreground underline transition-colors hover:text-brand-hover"
             >
               hello.nexcoreby@gmail.com
             </a>{' '}
@@ -110,7 +110,7 @@ export default function PrivacyPage() {
               href={"https://t.me/nexcoreby"}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground underline transition-colors hover:text-primary"
+              className="text-foreground underline transition-colors hover:text-brand-hover"
             >
               @nexcoreby
             </a>

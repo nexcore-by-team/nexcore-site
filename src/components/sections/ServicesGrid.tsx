@@ -9,16 +9,16 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
   return (
     <article
       className={cn(
-        'group bg-card hover:border-primary/50 relative flex h-full flex-col rounded-2xl border p-6 transition-colors sm:p-8 lg:p-6 xl:p-8',
+        'group bg-card hover:border-brand/50 relative flex h-full flex-col rounded-2xl border p-6 transition-colors sm:p-8 lg:p-6 xl:p-8',
         tariff.featured
-          ? 'shadow-glow border-primary/50 from-primary/10 via-card to-card bg-gradient-to-b'
+          ? 'shadow-glow border-brand from-brand/10 via-card to-card bg-gradient-to-b dark:border-primary/50'
           : 'border-border',
       )}
     >
       <SpotlightOverlay intensity={tariff.featured ? 0.06 : 0.1} />
 
       {tariff.featured && (
-        <span className="border-primary/50 bg-background text-primary absolute -top-3 left-6 z-10 rounded-full border px-3 py-1 font-mono text-[11px] tracking-wide">
+        <span className="border-brand/50 bg-brand-soft text-brand dark:bg-background absolute -top-3 left-6 z-10 rounded-full border px-3 py-1 font-mono text-[11px] tracking-wide">
           {servicesContent.featuredBadge}
         </span>
       )}
@@ -28,15 +28,15 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
       </h3>
 
       <div className="relative mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-2 xl:gap-x-3">
-        <p className="text-primary text-2xl font-extrabold tracking-tight whitespace-nowrap sm:text-3xl lg:text-[26px] xl:text-3xl">
+        <p className="text-brand text-2xl font-extrabold tracking-tight whitespace-nowrap sm:text-3xl lg:text-[26px] xl:text-3xl">
           {servicesContent.pricePrefix}{' '}
           {tariff.priceFrom.toLocaleString('ru-RU')}{' '}
           <span className="text-sm font-semibold xl:text-base">
             {tariff.currency}
           </span>
         </p>
-        <span className="border-border bg-background text-muted-foreground inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs whitespace-nowrap">
-          <Clock aria-hidden="true" className="text-primary h-3.5 w-3.5" />
+        <span className="border-border bg-muted text-muted-foreground dark:bg-background inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs whitespace-nowrap">
+          <Clock aria-hidden="true" className="text-brand h-3.5 w-3.5" />
           {tariff.duration}
         </span>
       </div>
@@ -62,7 +62,7 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
             >
               <Check
                 aria-hidden="true"
-                className="text-primary mt-0.5 h-4 w-4 shrink-0"
+                className="text-brand mt-0.5 h-4 w-4 shrink-0"
               />
               <span>{item}</span>
             </li>
@@ -95,7 +95,7 @@ export function ServicesGrid() {
       >
         <div className="mx-auto max-w-2xl text-center">
           <div className="border-border bg-card/80 text-muted-foreground mb-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-wide sm:text-xs">
-            <span className="shadow-dot bg-primary h-1.5 w-1.5 rounded-full" />
+            <span className="shadow-dot bg-brand h-1.5 w-1.5 rounded-full" />
             {badge}
           </div>
 
@@ -104,7 +104,7 @@ export function ServicesGrid() {
             className="text-foreground text-3xl font-extrabold tracking-tight sm:text-4xl"
           >
             {title.prefix}
-            <span className="text-primary">{title.accent}</span>
+            <span className="text-brand">{title.accent}</span>
           </h2>
 
           <p className="text-muted-foreground mt-4 text-base leading-relaxed">

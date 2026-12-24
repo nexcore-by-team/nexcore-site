@@ -16,11 +16,11 @@ export function CtaSection() {
       className="bg-background relative overflow-hidden py-16 lg:py-24"
     >
       <div className="bg-tech-grid pointer-events-none absolute inset-0 -z-20" />
-      <div className="bg-primary/10 pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[130px]" />
+      <div className="bg-brand/10 pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[130px]" />
 
       <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
         <div className="border-border bg-card/90 text-muted-foreground mb-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-wide sm:text-xs">
-          <span className="shadow-dot bg-primary h-1.5 w-1.5 rounded-full" />
+          <span className="shadow-dot bg-brand h-1.5 w-1.5 rounded-full" />
           {badge}
         </div>
 
@@ -29,7 +29,7 @@ export function CtaSection() {
           className="text-foreground text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl"
         >
           {title.prefix}
-          <span className="text-primary">{title.accent}</span>
+          <span className="text-brand">{title.accent}</span>
         </h2>
 
         <p className="text-muted-foreground mx-auto mt-5 max-w-xl text-base leading-relaxed sm:text-lg">
@@ -50,7 +50,7 @@ export function CtaSection() {
             asChild
             size="lg"
             variant="outline"
-            className="border-border bg-card/60 text-foreground hover:border-primary hover:bg-primary/20 hover:text-primary w-full cursor-pointer transition-colors duration-200 sm:w-auto sm:min-w-[216px]"
+            className="border-border bg-card/60 text-foreground hover:border-brand hover:bg-brand-soft hover:text-brand-hover dark:hover:bg-primary/20 w-full cursor-pointer transition-colors duration-200 sm:w-auto sm:min-w-[216px]"
           >
             <Link
               href={siteConfig.links.telegram}
@@ -66,7 +66,7 @@ export function CtaSection() {
         <ul className="text-muted-foreground mx-auto mt-8 flex max-w-xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
           {points.map((point) => (
             <li key={point} className="flex items-center gap-2">
-              <span className="bg-primary h-1.5 w-1.5 rounded-full" />
+              <span className="bg-brand h-1.5 w-1.5 rounded-full" />
               {point}
             </li>
           ))}

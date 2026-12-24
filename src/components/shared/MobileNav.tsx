@@ -64,7 +64,7 @@ export function MobileNav() {
         aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 hover:text-primary inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border transition-colors"
+        className="border-border bg-card/60 text-foreground hover:border-brand/60 hover:bg-brand-soft hover:text-brand-hover inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border transition-colors"
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
@@ -84,7 +84,7 @@ export function MobileNav() {
                 href={item.href}
                 label={item.label}
                 onClick={close}
-                className="text-foreground hover:bg-card block rounded-lg px-3 py-2.5 text-sm font-medium"
+                className="text-foreground hover:bg-muted-hover dark:hover:bg-card block rounded-lg px-3 py-2.5 text-sm font-medium"
               />
             ))}
 
@@ -95,9 +95,9 @@ export function MobileNav() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={close}
-                  className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors"
+                  className="border-border bg-card/60 text-foreground hover:border-brand/60 hover:bg-brand-soft inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors"
                 >
-                  <Send className="text-primary h-4 w-4" />
+                  <Send className="text-brand h-4 w-4" />
                   {siteConfig.links.telegramShort}
                 </Link>
 
@@ -106,9 +106,9 @@ export function MobileNav() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={close}
-                  className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors"
+                  className="border-border bg-card/60 text-foreground hover:border-brand/60 hover:bg-brand-soft inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors"
                 >
-                  <InstagramIcon className="text-primary h-4 w-4" />
+                  <InstagramIcon className="text-brand h-4 w-4" />
                   {siteConfig.links.instagramShort}
                 </Link>
               </div>

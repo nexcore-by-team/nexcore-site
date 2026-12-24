@@ -21,9 +21,9 @@ export function LeadSuccess({ leadId, onReset }: LeadSuccessProps) {
       aria-live="polite"
       className="success-in flex flex-col items-center py-2 text-center"
     >
-      <div className="success-pop success-glow border-primary/50 bg-primary/10 relative mb-4 flex h-16 w-16 items-center justify-center rounded-full border">
-        <Check className="text-primary h-8 w-8" strokeWidth={2.5} />
-        <Send className="plane-fly text-primary absolute -top-2 -right-2 h-5 w-5" />
+      <div className="success-pop success-glow border-brand/50 bg-brand-soft relative mb-4 flex h-16 w-16 items-center justify-center rounded-full border">
+        <Check className="text-brand h-8 w-8" strokeWidth={2.5} />
+        <Send className="plane-fly text-brand absolute -top-2 -right-2 h-5 w-5" />
       </div>
 
       <h2 className="text-foreground text-xl font-bold sm:text-2xl">
@@ -36,7 +36,7 @@ export function LeadSuccess({ leadId, onReset }: LeadSuccessProps) {
 
       {leadId && (
         <p className="text-muted-foreground mt-3 font-mono text-xs">
-          {success.leadIdLabel} <span className="text-primary">{leadId}</span>
+          {success.leadIdLabel} <span className="text-brand">{leadId}</span>
         </p>
       )}
 
@@ -46,7 +46,7 @@ export function LeadSuccess({ leadId, onReset }: LeadSuccessProps) {
           size="lg"
           variant="outline"
           onClick={onReset}
-          className="border-border bg-card/60 text-foreground hover:border-primary hover:bg-primary/20 hover:text-primary w-full cursor-pointer transition-colors duration-200 sm:w-auto"
+          className="border-border bg-card/60 text-foreground hover:border-brand hover:bg-brand-soft hover:text-brand-hover dark:hover:bg-primary/20 w-full cursor-pointer transition-colors duration-200 sm:w-auto"
         >
           {success.againLabel}
         </Button>

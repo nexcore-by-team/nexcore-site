@@ -21,6 +21,17 @@ export function findBeautyMaster(masterId: string): BeautyMaster | undefined {
   return BEAUTY_MASTERS.find((master) => master.id === masterId);
 }
 
+export function getBeautyMastersForService(
+  serviceId: string | undefined,
+): readonly BeautyMaster[] {
+  const service = findBeautyService(serviceId ?? '');
+  if (!service) return [];
+
+  return BEAUTY_MASTERS.filter((master) =>
+    master.specialtyCategories.includes(service.category),
+  );
+}
+
 export function getBeautyCategoryLabel(category: BeautyServiceCategory): string {
   return (
     BEAUTY_CATEGORIES.find((item) => item.id === category)?.label ?? category

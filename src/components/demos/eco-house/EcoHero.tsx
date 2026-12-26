@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { ArrowRight, CalendarCheck, Leaf } from 'lucide-react';
 
-import { ECO_HERO, ECO_SITE } from '@/config/demos/eco-house';
+import { ECO_HERO } from '@/config/demos/eco-house';
 
 export function EcoHero() {
   const {
@@ -16,80 +16,78 @@ export function EcoHero() {
   } = ECO_HERO;
 
   return (
-    <section className="relative overflow-hidden">
-      <div className="bg-accent/10 pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full blur-3xl" />
-      <div className="bg-primary/10 pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full blur-3xl" />
+    <section className="relative isolate flex min-h-[82vh] overflow-hidden bg-[#0F221B]">
+      <Image
+        src="/demos/eco-house/hero-cabin.svg"
+        alt={imageAlt}
+        fill
+        priority
+        unoptimized
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-tr from-[#0F221B]/90 via-[#1E3A2F]/70 to-[#1E3A2F]/40"
+      />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-        <div>
-          <p className="border-border bg-muted text-muted-foreground inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium tracking-wide">
-            <Leaf className="text-primary h-3.5 w-3.5" aria-hidden="true" />
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col justify-end px-4 pt-24 pb-8 sm:px-6 sm:pt-32 sm:pb-12">
+        <div className="max-w-3xl">
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#FAF8F5] backdrop-blur-md">
+            <Leaf className="h-3.5 w-3.5 text-[#F1D5C6]" aria-hidden="true" />
             {badge}
           </p>
 
-          <h1 className="text-foreground mt-6 text-4xl leading-[1.06] font-bold tracking-tight sm:text-5xl lg:text-[3.4rem]">
-            {title} <span className="text-primary">{titleAccent}</span>
+          <h1 className="mt-5 text-4xl leading-[1.02] font-bold tracking-tight text-[#FAF8F5] sm:text-6xl lg:text-7xl">
+            {title}
+            <span className="mt-2 block text-[#F1D5C6]">{titleAccent}</span>
           </h1>
 
-          <p className="text-muted-foreground mt-6 max-w-xl text-base leading-relaxed sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#FAF8F5]/85 sm:text-lg">
             {subtitle}
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href="#booking"
-              className="bg-accent text-accent-foreground hover:bg-accent/90 inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-colors"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#9C4A2B] px-6 text-base font-semibold text-[#FAF8F5] shadow-lg shadow-black/20 transition-colors hover:bg-[#873D23] focus-visible:ring-2 focus-visible:ring-[#FAF8F5]/70 focus-visible:outline-none"
             >
               <CalendarCheck className="h-4 w-4" aria-hidden="true" />
               {primaryCta}
             </a>
             <a
               href="#cabins"
-              className="border-border bg-background text-foreground hover:border-primary inline-flex h-12 items-center justify-center gap-2 rounded-full border px-6 text-base font-semibold transition-colors"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 text-base font-semibold text-[#FAF8F5] backdrop-blur-md transition-colors hover:border-white/40 hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-[#FAF8F5]/70 focus-visible:outline-none"
             >
               {secondaryCta}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
+        </div>
 
-          <div className="border-border mt-10 grid gap-5 border-t pt-8 sm:grid-cols-3">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <p className="text-primary text-2xl font-bold tracking-tight sm:text-3xl">
+        <ul
+          aria-label="Ключевые факты о месте"
+          className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-white/15 bg-white/15 backdrop-blur-xl sm:grid-cols-3"
+        >
+          {stats.map((stat) => (
+            <li
+              key={stat.label}
+              className="bg-[#0F221B]/70 px-5 py-4 sm:px-6 sm:py-5"
+            >
+              <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                <span className="font-mono text-2xl leading-none font-bold tracking-tight text-[#FAF8F5] sm:text-3xl">
                   {stat.value}
-                </p>
-                <p className="text-foreground mt-1 text-sm font-semibold">
+                </span>
+                <span className="text-sm font-semibold text-[#FAF8F5]">
                   {stat.label}
-                </p>
-                <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
-                  {stat.note}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="relative">
-          <div className="border-border bg-muted shadow-primary/10 relative aspect-[4/3] overflow-hidden rounded-[2rem] border shadow-xl">
-            <Image
-              src="/demos/eco-house/hero-cabin.svg"
-              alt={imageAlt}
-              width={1200}
-              height={900}
-              priority
-              unoptimized
-              className="h-full w-full object-cover"
-            />
-          </div>
-          <div className="border-border bg-background/95 absolute -bottom-4 left-4 rounded-2xl border px-4 py-3 shadow-lg backdrop-blur sm:left-6">
-            <p className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
-              Локация
-            </p>
-            <p className="text-foreground mt-0.5 text-sm font-semibold">
-              {ECO_SITE.location}
-            </p>
-          </div>
-        </div>
+                </span>
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#FAF8F5]/85">
+                {stat.note}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

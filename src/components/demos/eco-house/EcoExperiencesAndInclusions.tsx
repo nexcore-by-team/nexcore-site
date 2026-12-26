@@ -1,17 +1,19 @@
 import {
+  BedDouble,
+  Coffee,
   Flame,
-  Quote,
-  Star,
   Telescope,
   TreePine,
   Waves,
+  Wifi,
   type LucideIcon,
 } from 'lucide-react';
 
 import {
   ECO_EXPERIENCES,
-  ECO_REVIEWS,
+  ECO_INCLUSIONS,
   type EcoExperienceIcon,
+  type EcoInclusionIcon,
 } from '@/config/demos/eco-house';
 
 const experienceIcons: Record<EcoExperienceIcon, LucideIcon> = {
@@ -21,7 +23,14 @@ const experienceIcons: Record<EcoExperienceIcon, LucideIcon> = {
   Flame,
 };
 
-export function EcoAmenitiesAndReviews() {
+const inclusionIcons: Record<EcoInclusionIcon, LucideIcon> = {
+  BedDouble,
+  Coffee,
+  Flame,
+  Wifi,
+};
+
+export function EcoExperiencesAndInclusions() {
   return (
     <>
       <section
@@ -69,51 +78,45 @@ export function EcoAmenitiesAndReviews() {
         </div>
       </section>
 
-      <section id="reviews" className="bg-muted scroll-mt-28 py-16 sm:py-24">
+      <section id="included" className="bg-muted scroll-mt-28 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <p className="text-accent text-xs font-semibold tracking-[0.18em] uppercase">
-              Отзывы гостей
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-accent text-xs font-semibold tracking-[0.18em] uppercase">
+                Включено в проживание
+              </p>
+              <h2 className="text-foreground mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+                Что включено в каждый заезд
+              </h2>
+            </div>
+            <p className="text-muted-foreground max-w-md text-sm leading-relaxed">
+              Базовые удобства уже входят в стоимость домика — без скрытых
+              доплат и мелкого шрифта.
             </p>
-            <h2 className="text-foreground mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-              Что говорят те, кто уже выдохнул
-            </h2>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {ECO_REVIEWS.map((review) => (
-              <figure
-                key={review.id}
-                className="border-border bg-background flex flex-col rounded-3xl border p-6 shadow-sm"
-              >
-                <Quote className="text-accent h-6 w-6" aria-hidden="true" />
-                <blockquote className="text-foreground mt-4 flex-1 text-sm leading-relaxed">
-                  «{review.text}»
-                </blockquote>
-                <figcaption className="border-border mt-5 border-t pt-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-foreground text-sm font-semibold">
-                      {review.author}
-                    </span>
-                    <span
-                      className="flex items-center gap-0.5"
-                      aria-label="Оценка 5 из 5"
-                    >
-                      {Array.from({ length: 5 }, (_, index) => (
-                        <Star
-                          key={index}
-                          className="fill-accent text-accent h-3.5 w-3.5"
-                          aria-hidden="true"
-                        />
-                      ))}
-                    </span>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {ECO_INCLUSIONS.map((item) => {
+              const Icon = inclusionIcons[item.icon];
+              return (
+                <article
+                  key={item.id}
+                  className="border-border bg-background flex items-start gap-4 rounded-3xl border p-5 shadow-sm sm:p-6"
+                >
+                  <span className="bg-primary text-primary-foreground flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="text-foreground text-lg leading-snug font-bold">
+                      {item.title}
+                    </h3>
+                    <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
-                  <p className="text-muted-foreground mt-1 text-xs">
-                    {review.cabin} · {review.date}
-                  </p>
-                </figcaption>
-              </figure>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

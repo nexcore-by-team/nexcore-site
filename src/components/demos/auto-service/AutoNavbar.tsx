@@ -31,13 +31,13 @@ export function AutoNavbar() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-          <a
-            href={AUTO_SITE.emergencyPhoneHref}
-            className="text-foreground hover:text-primary hidden items-center gap-2 text-sm font-semibold whitespace-nowrap transition-colors md:inline-flex"
-          >
-            <Phone className="text-primary h-4 w-4" aria-hidden="true" />
+          <span className="text-foreground hidden items-center gap-1.5 text-sm font-semibold whitespace-nowrap md:inline-flex lg:hidden xl:inline-flex">
+            <Phone className="text-primary h-4 w-4 shrink-0" aria-hidden="true" />
             {AUTO_SITE.emergencyPhone}
-          </a>
+            <span className="text-muted-foreground text-[10px] font-normal">
+              (демо-контакт)
+            </span>
+          </span>
           <a
             href="#calculator"
             className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-10 items-center rounded-sm px-3 text-[11px] font-bold tracking-wide uppercase transition-colors sm:px-5 sm:text-sm"

@@ -2,17 +2,17 @@ import { Check } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 
-const STEPS = ['Услуга', 'Мастер и время', 'Контакты'];
+const STEPS = ['Мастер и время', 'Контакты'];
 
 interface BeautyStepIndicatorProps {
-  currentStep: 1 | 2 | 3;
+  currentStep: 1 | 2;
 }
 
 export function BeautyStepIndicator({ currentStep }: BeautyStepIndicatorProps) {
   return (
     <ol aria-label="Шаги онлайн-записи" className="flex items-center gap-2 sm:gap-3">
       {STEPS.map((label, index) => {
-        const stepNumber = (index + 1) as 1 | 2 | 3;
+        const stepNumber = (index + 1) as 1 | 2;
         const active = stepNumber === currentStep;
         const done = stepNumber < currentStep;
 

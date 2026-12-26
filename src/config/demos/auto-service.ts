@@ -6,8 +6,9 @@ export type {
   AutoHero,
   AutoMetric,
   AutoNavLink,
-  AutoReview,
   AutoSite,
+  AutoStandard,
+  AutoStandardIcon,
   AutoVehicleType,
   AutoVehicleTypeId,
   AutoVisualCallout,
@@ -30,5 +31,5 @@ export {
 } from './auto-service/auto-service.directions';
 export {
   AUTO_FAQ,
-  AUTO_REVIEWS,
+  AUTO_STANDARDS,
 } from './auto-service/auto-service.content';

@@ -6,7 +6,7 @@ import { AutoNavbar } from '@/components/demos/auto-service/AutoNavbar';
 import { AutoHero } from '@/components/demos/auto-service/AutoHero';
 import { AutoServicesGrid } from '@/components/demos/auto-service/AutoServicesGrid';
 import { AutoServiceCalculator } from '@/components/demos/auto-service/AutoServiceCalculator';
-import { AutoBranchesAndReviews } from '@/components/demos/auto-service/AutoBranchesAndReviews';
+import { AutoBranchesAndStandards } from '@/components/demos/auto-service/AutoBranchesAndStandards';
 import { AutoFaqAndFooter } from '@/components/demos/auto-service/AutoFaqAndFooter';
 
 export function generateMetadata(): Metadata {
@@ -56,7 +56,7 @@ export default function AutoServiceDemoPage() {
         <AutoHero />
         <AutoServicesGrid />
         <AutoServiceCalculator />
-        <AutoBranchesAndReviews />
+        <AutoBranchesAndStandards />
         <AutoFaqAndFooter />
       </main>
     </div>

@@ -32,13 +32,13 @@ export function AutoFooter() {
             <p className="text-muted-foreground font-mono text-[10px] tracking-[0.2em] uppercase">
               Диспетчерская 24/7
             </p>
-            <a
-              href={AUTO_SITE.emergencyPhoneHref}
-              className="text-foreground hover:text-primary mt-2 inline-flex items-center gap-2 font-mono text-base font-bold transition-colors"
-            >
-              <Phone className="text-primary h-4 w-4" aria-hidden="true" />
+            <span className="text-foreground mt-2 inline-flex flex-wrap items-center gap-2 font-mono text-base font-bold">
+              <Phone className="text-primary h-4 w-4 shrink-0" aria-hidden="true" />
               {AUTO_SITE.emergencyPhone}
-            </a>
+              <span className="text-muted-foreground font-sans text-[11px] font-normal">
+                (демо-контакт)
+              </span>
+            </span>
             <p className="text-muted-foreground mt-1 text-xs">
               {AUTO_SITE.emergencyLabel}
             </p>

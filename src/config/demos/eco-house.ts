@@ -6,8 +6,9 @@ export type {
   EcoExperienceIcon,
   EcoFaqItem,
   EcoHero,
+  EcoInclusion,
+  EcoInclusionIcon,
   EcoNavLink,
-  EcoReview,
   EcoSite,
   EcoStat,
 } from './eco-house.types';
@@ -16,6 +17,6 @@ export { ECO_SITE, ECO_HERO } from './eco-house.site';
 export { ECO_CABINS, ECO_ADDONS } from './eco-house.cabins';
 export {
   ECO_EXPERIENCES,
-  ECO_REVIEWS,
+  ECO_INCLUSIONS,
   ECO_FAQ,
 } from './eco-house.experiences';

@@ -36,14 +36,17 @@ export function BeautyFooter() {
               <Clock className="mt-0.5 h-4 w-4 shrink-0 opacity-70" aria-hidden="true" />
               <span>{BEAUTY_SITE.hours}</span>
             </li>
-            <li className="flex items-center gap-2.5">
-              <Phone className="h-4 w-4 shrink-0 opacity-70" aria-hidden="true" />
-              <a
-                href={BEAUTY_SITE.phoneHref}
-                className="hover:text-primary-foreground/80 underline-offset-4 transition-colors hover:underline"
-              >
-                {BEAUTY_SITE.phone}
-              </a>
+            <li className="flex items-start gap-2.5">
+              <Phone
+                className="mt-0.5 h-4 w-4 shrink-0 opacity-70"
+                aria-hidden="true"
+              />
+              <span>
+                {BEAUTY_SITE.phone}{' '}
+                <span className="text-primary-foreground/50 text-xs">
+                  (демо-контакт)
+                </span>
+              </span>
             </li>
             <li className="flex items-center gap-2.5">
               <Sparkles className="h-4 w-4 shrink-0 opacity-70" aria-hidden="true" />

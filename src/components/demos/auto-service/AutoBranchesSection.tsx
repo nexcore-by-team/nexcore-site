@@ -75,13 +75,13 @@ export function AutoBranchesSection() {
                 </dl>
 
                 <div className="border-border mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-5">
-                  <a
-                    href={AUTO_SITE.emergencyPhoneHref}
-                    className="text-foreground hover:text-primary inline-flex items-center gap-2 text-sm font-semibold transition-colors"
-                  >
-                    <Phone className="text-primary h-4 w-4" aria-hidden="true" />
+                  <span className="text-foreground inline-flex flex-wrap items-center gap-2 text-sm font-semibold">
+                    <Phone className="text-primary h-4 w-4 shrink-0" aria-hidden="true" />
                     {AUTO_SITE.emergencyPhone}
-                  </a>
+                    <span className="text-muted-foreground font-mono text-[10px] font-normal">
+                      (демо-контакт)
+                    </span>
+                  </span>
                   <a
                     href="#calculator"
                     className="text-primary hover:text-foreground inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors"

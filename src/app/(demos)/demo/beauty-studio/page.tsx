@@ -6,7 +6,7 @@ import { BeautyNavbar } from '@/components/demos/beauty-studio/BeautyNavbar';
 import { BeautyHero } from '@/components/demos/beauty-studio/BeautyHero';
 import { BeautyServicesAndBooking } from '@/components/demos/beauty-studio/BeautyServicesAndBooking';
 import { BeautyMastersSection } from '@/components/demos/beauty-studio/BeautyMastersSection';
-import { BeautyReviewsAndFaq } from '@/components/demos/beauty-studio/BeautyReviewsAndFaq';
+import { BeautyStandardsAndFaq } from '@/components/demos/beauty-studio/BeautyStandardsAndFaq';
 
 export function generateMetadata(): Metadata {
   const title = 'LUMIÈRE — студия красоты и эстетики в Минске | Демо-лендинг NEXCORE';
@@ -55,7 +55,7 @@ export default function BeautyStudioDemoPage() {
         <BeautyHero />
         <BeautyServicesAndBooking />
         <BeautyMastersSection />
-        <BeautyReviewsAndFaq />
+        <BeautyStandardsAndFaq />
       </main>
     </div>
   );

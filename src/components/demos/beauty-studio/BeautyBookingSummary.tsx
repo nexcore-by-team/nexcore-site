@@ -22,7 +22,7 @@ export function BeautyBookingSummary() {
     : null;
 
   return (
-    <aside className="bg-primary text-primary-foreground sticky top-32 rounded-3xl p-6 shadow-xl">
+    <aside className="bg-primary text-primary-foreground rounded-3xl p-6 shadow-xl">
       <p className="text-primary-foreground/60 text-xs font-semibold tracking-[0.18em] uppercase">
         Ваша запись
       </p>

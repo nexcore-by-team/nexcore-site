@@ -17,6 +17,7 @@ interface EcoBookingFieldsProps {
   register: UseFormRegister<EcoBookingFormValues>;
   control: Control<EcoBookingFormValues>;
   errors: FieldErrors<EcoBookingFormValues>;
+  onCabinChange: (cabinId: string) => void;
 }
 
 function FieldError({ message }: { message?: string }) {
@@ -33,7 +34,14 @@ function fieldLabel(htmlFor: string, text: string, optional?: string) {
   );
 }
 
-export function EcoBookingFields({ register, control, errors }: EcoBookingFieldsProps) {
+export function EcoBookingFields({
+  register,
+  control,
+  errors,
+  onCabinChange,
+}: EcoBookingFieldsProps) {
+  const cabinRegistration = register('cabinId');
+
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
@@ -41,7 +49,11 @@ export function EcoBookingFields({ register, control, errors }: EcoBookingFields
           {fieldLabel('booking-cabin', 'Домик')}
           <select
             id="booking-cabin"
-            {...register('cabinId')}
+            {...cabinRegistration}
+            onChange={(event) => {
+              cabinRegistration.onChange(event);
+              onCabinChange(event.target.value);
+            }}
             aria-invalid={Boolean(errors.cabinId)}
             className={fieldClass}
           >

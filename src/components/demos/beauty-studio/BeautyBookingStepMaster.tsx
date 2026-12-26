@@ -1,10 +1,9 @@
 'use client';
 
 import { useFormContext, useWatch } from 'react-hook-form';
-import { Star } from 'lucide-react';
 
-import { BEAUTY_MASTERS, BEAUTY_TIME_SLOTS } from '@/config/demos/beauty-studio';
-import { findBeautyService } from '@/lib/demos/beauty-pricing';
+import { BEAUTY_TIME_SLOTS } from '@/config/demos/beauty-studio';
+import { getBeautyMastersForService } from '@/lib/demos/beauty-pricing';
 import { cn } from '@/lib/utils';
 import type { BeautyBookingFormValues } from '@/schemas/demos/beauty-booking.schema';
 
@@ -18,28 +17,23 @@ export function BeautyBookingStepMaster() {
     formState: { errors },
   } = useFormContext<BeautyBookingFormValues>();
   const serviceId = useWatch({ control, name: 'serviceId' });
-  const service = findBeautyService(serviceId ?? '');
+  const masters = getBeautyMastersForService(serviceId ?? '');
 
   return (
     <div className="space-y-6">
       <div>
         <h3 className="text-foreground font-serif text-xl font-medium">
-          Мастер и время
+          Мастер, дата и время
         </h3>
         <p className="text-muted-foreground mt-1.5 text-sm">
-          Показываем всех мастеров студии, а специалистов по выбранной услуге
-          отмечаем отдельно.
+          Показываем только мастеров, которые работают с выбранной услугой.
         </p>
 
         <fieldset className="mt-4">
           <legend className="text-foreground text-sm font-medium">Мастер</legend>
-          <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
-            {BEAUTY_MASTERS.map((master) => {
-              const matches = service
-                ? master.specialtyCategories.includes(service.category)
-                : false;
-
-              return (
+          {masters.length > 0 ? (
+            <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
+              {masters.map((master) => (
                 <label key={master.id} className="block h-full cursor-pointer">
                   <input
                     type="radio"
@@ -50,29 +44,27 @@ export function BeautyBookingStepMaster() {
                   <span
                     className={cn(
                       'border-border bg-background hover:border-accent/70 peer-checked:border-accent peer-checked:bg-muted peer-focus-visible:ring-ring/40 flex h-full flex-col rounded-2xl border p-4 transition-colors peer-focus-visible:ring-2',
-                      matches && 'border-accent/50 bg-muted/50',
                     )}
                   >
-                    {matches && (
-                      <span className="text-accent mb-2 text-[10px] font-semibold tracking-wide uppercase">
-                        Для этой услуги
-                      </span>
-                    )}
                     <span className="text-foreground text-sm font-semibold">
                       {master.name}
                     </span>
                     <span className="text-muted-foreground mt-1 text-xs leading-snug">
                       {master.role}
                     </span>
-                    <span className="text-muted-foreground mt-2 flex items-center gap-1 text-xs">
-                      <Star className="fill-accent text-accent h-3 w-3" aria-hidden="true" />
-                      {master.rating.toFixed(1)} · {master.experience}
+                    <span className="text-muted-foreground mt-3 text-xs">
+                      Опыт: {master.experience}
                     </span>
                   </span>
                 </label>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-muted-foreground mt-2.5 text-sm">
+              Для этой услуги пока нет доступных мастеров — выберите другую
+              услугу в меню.
+            </p>
+          )}
           {errors.masterId?.message && (
             <p role="alert" className="text-destructive mt-2 text-xs">
               {errors.masterId.message}

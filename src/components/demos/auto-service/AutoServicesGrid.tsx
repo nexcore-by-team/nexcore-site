@@ -31,7 +31,7 @@ export function AutoServicesGrid() {
             <p className="text-primary font-mono text-[11px] font-semibold tracking-[0.22em] uppercase">
               Сервисные направления
             </p>
-            <h2 className="text-foreground mt-3 text-3xl font-black tracking-tight uppercase sm:text-4xl lg:text-5xl">
+            <h2 className="text-foreground mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
               Четыре цеха — один заказ-наряд
             </h2>
           </div>

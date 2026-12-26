@@ -10,7 +10,6 @@ export const BEAUTY_SITE: BeautySite = {
   address: 'г. Минск, ул. Киселёва, 18',
   hours: 'Ежедневно 09:00 – 21:00',
   phone: '+375 (29) 123-45-67',
-  phoneHref: 'tel:+375291234567',
   instagramHandle: '@lumiere.minsk',
   instagramUrl: 'https://instagram.com/lumiere.minsk',
   description:
@@ -18,7 +17,7 @@ export const BEAUTY_SITE: BeautySite = {
   nav: [
     { label: 'Услуги', href: '#services' },
     { label: 'Мастера', href: '#masters' },
-    { label: 'Отзывы', href: '#reviews' },
+    { label: 'Стандарты', href: '#standards' },
     { label: 'Вопросы', href: '#faq' },
   ],
   bookingCta: 'Записаться',
@@ -34,11 +33,20 @@ export const BEAUTY_HERO: BeautyHero = {
   secondaryCta: 'Смотреть прайс',
   imageAlt:
     'Светлый интерьер студии красоты LUMIÈRE: зеркало в форме арки, кресло мастера и ваза с сухоцветами',
+  detailImage: '/demos/beauty-studio/master-anna.svg',
+  detailImageAlt:
+    'Редакционная иллюстрация с портретом топ-стилиста LUMIÈRE в тёплой палитре студии',
   metrics: [
-    { value: '4.9 ★', label: 'рейтинг на Яндекс Картах' },
+    { value: 'от 6 лет', label: 'опыт каждого мастера' },
     { value: 'Davines & Kérastase', label: 'премиум-косметика' },
     { value: '100%', label: 'стерильность по СанПиН' },
   ],
+  philosophy: {
+    title: 'Философия LUMIÈRE',
+    quote:
+      'Красота — это не громко. Это внимание к себе, тишина и детали, которые остаются с вами.',
+    caption: 'Камерная студия в центре Минска — без спешки и лишних процедур',
+  },
 };
 
 export const BEAUTY_CATEGORIES: readonly BeautyCategory[] = [

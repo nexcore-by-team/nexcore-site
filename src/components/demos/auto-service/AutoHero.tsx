@@ -28,9 +28,9 @@ export function AutoHero() {
             {badge}
           </p>
 
-          <h1 className="text-foreground mt-6 text-4xl leading-[0.98] font-black tracking-tight uppercase sm:text-6xl lg:text-[4.15rem]">
+          <h1 className="text-foreground mt-6 text-4xl leading-[1.04] font-extrabold tracking-tight sm:text-6xl lg:text-[4rem]">
             {title}
-            <span className="text-primary mt-2 block text-[0.82em] leading-[1.03]">
+            <span className="text-primary mt-2 block text-[0.82em] leading-[1.08]">
               {titleAccent}
             </span>
           </h1>
@@ -42,28 +42,28 @@ export function AutoHero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href="#calculator"
-              className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-12 items-center justify-center gap-2 rounded-sm px-6 text-sm font-bold tracking-wide uppercase transition-colors"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-12 items-center justify-center gap-2 rounded-sm px-6 text-sm font-semibold transition-colors"
             >
               <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
               {primaryCta}
             </a>
             <a
               href="#services"
-              className="border-border bg-secondary/60 text-foreground hover:border-primary inline-flex h-12 items-center justify-center gap-2 rounded-sm border px-6 text-sm font-bold tracking-wide uppercase transition-colors"
+              className="border-border bg-secondary/60 text-foreground hover:border-primary inline-flex h-12 items-center justify-center gap-2 rounded-sm border px-6 text-sm font-semibold transition-colors"
             >
               {secondaryCta}
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
           </div>
 
-          <div className="text-muted-foreground mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
-            <a
-              href={AUTO_SITE.emergencyPhoneHref}
-              className="text-foreground hover:text-primary inline-flex items-center gap-2 font-semibold transition-colors"
-            >
+          <div className="text-muted-foreground mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
+            <span className="text-foreground inline-flex items-center gap-2 font-semibold">
               <Phone className="text-primary h-3.5 w-3.5" aria-hidden="true" />
               {AUTO_SITE.emergencyPhone}
-            </a>
+            </span>
+            <span className="text-muted-foreground/80 font-mono text-[10px] tracking-[0.1em] uppercase">
+              (демо-контакт)
+            </span>
             <span className="font-mono tracking-[0.12em] uppercase">
               {AUTO_SITE.emergencyLabel}
             </span>

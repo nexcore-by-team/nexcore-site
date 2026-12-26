@@ -24,7 +24,6 @@ export interface AutoSite {
   tagline: string;
   emergencyLabel: string;
   emergencyPhone: string;
-  emergencyPhoneHref: string;
   description: string;
   demoNotice: string;
   nav: readonly AutoNavLink[];
@@ -93,14 +92,13 @@ export interface AutoVisualCallout {
   stats: readonly AutoMetric[];
 }
 
-export interface AutoReview {
+export type AutoStandardIcon = 'Wrench' | 'Camera' | 'FileCheck2';
+
+export interface AutoStandard {
   id: string;
-  author: string;
-  car: string;
-  date: string;
-  service: string;
-  rating: number;
-  text: string;
+  icon: AutoStandardIcon;
+  title: string;
+  description: string;
 }
 
 export interface AutoFaqItem {

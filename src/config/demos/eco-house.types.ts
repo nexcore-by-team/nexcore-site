@@ -13,7 +13,6 @@ export interface EcoSite {
   brand: string;
   tagline: string;
   phone: string;
-  phoneHref: string;
   location: string;
   nav: readonly EcoNavLink[];
   bookingCta: string;
@@ -66,12 +65,13 @@ export interface EcoExperience {
   description: string;
 }
 
-export interface EcoReview {
+export type EcoInclusionIcon = 'BedDouble' | 'Coffee' | 'Flame' | 'Wifi';
+
+export interface EcoInclusion {
   id: string;
-  author: string;
-  date: string;
-  cabin: string;
-  text: string;
+  icon: EcoInclusionIcon;
+  title: string;
+  description: string;
 }
 
 export interface EcoFaqItem {

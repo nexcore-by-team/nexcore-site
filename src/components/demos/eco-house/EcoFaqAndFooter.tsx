@@ -72,17 +72,17 @@ export function EcoFaqAndFooter() {
                 />
                 <span>{ECO_SITE.footer.address}</span>
               </li>
-              <li className="flex items-center gap-2.5">
+              <li className="flex items-start gap-2.5">
                 <Phone
-                  className="h-4 w-4 shrink-0 opacity-70"
+                  className="mt-0.5 h-4 w-4 shrink-0 opacity-70"
                   aria-hidden="true"
                 />
-                <a
-                  href={ECO_SITE.phoneHref}
-                  className="hover:text-primary-foreground/80 underline-offset-4 transition-colors hover:underline"
-                >
-                  {ECO_SITE.phone}
-                </a>
+                <span>
+                  {ECO_SITE.phone}{' '}
+                  <span className="text-primary-foreground/50 text-xs">
+                    (демо-контакт)
+                  </span>
+                </span>
               </li>
             </ul>
             <p className="text-primary-foreground/60 mt-4 text-xs">

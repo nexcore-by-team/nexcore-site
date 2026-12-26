@@ -4,12 +4,11 @@ export const ECO_SITE: EcoSite = {
   brand: 'Хвоя & Тишь',
   tagline: 'Эко-ретрит в сосновом лесу на берегу озера Нарочь',
   phone: '+375 (29) 555-18-40',
-  phoneHref: 'tel:+375295551840',
   location: 'оз. Нарочь, 140 км от Минска',
   nav: [
     { label: 'Домики', href: '#cabins' },
     { label: 'Впечатления', href: '#experiences' },
-    { label: 'Отзывы', href: '#reviews' },
+    { label: 'Включено', href: '#included' },
     { label: 'Вопросы', href: '#faq' },
   ],
   bookingCta: 'Забронировать',
@@ -27,8 +26,8 @@ export const ECO_HERO: EcoHero = {
   titleAccent: 'домики, где время замедляется',
   subtitle:
     'Уединённые A-frame, барнхаусы и купол в 12 гектарах соснового леса. Тёплый свет в окнах, дрова в камине и озеро в пяти минутах пешком — без суеты, соседей и лишних дел.',
-  primaryCta: 'Забронировать домик',
-  secondaryCta: 'Смотреть домики',
+  primaryCta: 'Подобрать домик и даты',
+  secondaryCta: 'Смотреть дома',
   imageAlt:
     'A-frame домик со светящимися окнами в сосновом лесу на берегу озера Нарочь',
   stats: [

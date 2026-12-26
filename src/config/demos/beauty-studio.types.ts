@@ -28,7 +28,6 @@ export interface BeautySite {
   address: string;
   hours: string;
   phone: string;
-  phoneHref: string;
   instagramHandle: string;
   instagramUrl: string;
   description: string;
@@ -44,7 +43,14 @@ export interface BeautyHero {
   primaryCta: string;
   secondaryCta: string;
   imageAlt: string;
+  detailImage: string;
+  detailImageAlt: string;
   metrics: readonly BeautyMetric[];
+  philosophy: {
+    title: string;
+    quote: string;
+    caption: string;
+  };
 }
 
 export interface BeautyService {
@@ -63,16 +69,16 @@ export interface BeautyMaster {
   role: string;
   experience: string;
   specialtyCategories: readonly BeautyServiceCategory[];
-  rating: number;
   image: string;
 }
 
-export interface BeautyReview {
+export type BeautyStandardIcon = 'ShieldCheck' | 'FlaskConical' | 'MessageCircle';
+
+export interface BeautyStandard {
   id: string;
-  author: string;
-  date: string;
-  service: string;
-  text: string;
+  icon: BeautyStandardIcon;
+  title: string;
+  description: string;
 }
 
 export interface BeautyFaqItem {

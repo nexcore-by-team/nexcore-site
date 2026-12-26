@@ -31,13 +31,13 @@ export function EcoNavbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <a
-            href={ECO_SITE.phoneHref}
-            className="text-muted-foreground hover:text-primary hidden items-center gap-2 text-sm font-medium transition-colors lg:flex"
-          >
+          <span className="text-muted-foreground hidden items-center gap-2 text-sm font-medium lg:inline-flex">
             <Phone className="h-4 w-4" aria-hidden="true" />
             {ECO_SITE.phone}
-          </a>
+            <span className="text-muted-foreground/60 text-[11px]">
+              (демо-контакт)
+            </span>
+          </span>
           <a
             href="#booking"
             className="bg-accent text-accent-foreground hover:bg-accent/90 inline-flex h-10 items-center rounded-full px-4 text-sm font-semibold transition-colors"

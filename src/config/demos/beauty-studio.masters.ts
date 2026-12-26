@@ -7,7 +7,6 @@ export const BEAUTY_MASTERS: readonly BeautyMaster[] = [
     role: 'Топ-стилист и колорист',
     experience: '9 лет практики',
     specialtyCategories: ['hair'],
-    rating: 4.9,
     image: '/demos/beauty-studio/master-anna.svg',
   },
   {
@@ -16,7 +15,6 @@ export const BEAUTY_MASTERS: readonly BeautyMaster[] = [
     role: 'Мастер ногтевого сервиса',
     experience: '7 лет практики',
     specialtyCategories: ['nails'],
-    rating: 5.0,
     image: '/demos/beauty-studio/master-elena.svg',
   },
   {
@@ -25,7 +23,6 @@ export const BEAUTY_MASTERS: readonly BeautyMaster[] = [
     role: 'Косметолог-эстетист',
     experience: '6 лет практики',
     specialtyCategories: ['cosmetology', 'brows'],
-    rating: 4.9,
     image: '/demos/beauty-studio/master-sofia.svg',
   },
 ];

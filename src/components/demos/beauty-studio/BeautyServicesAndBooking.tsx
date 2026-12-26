@@ -14,63 +14,62 @@ export function BeautyServicesAndBooking() {
   const handleSelectService = (serviceId: string) => {
     setSelectedServiceId(serviceId);
 
-    const booking = document.getElementById('booking');
-    if (!booking) return;
+    if (window.matchMedia('(min-width: 1024px)').matches) return;
 
-    const prefersReduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
+    requestAnimationFrame(() => {
+      const booking = document.getElementById('booking');
+      if (!booking) return;
 
-    booking.scrollIntoView({
-      behavior: prefersReduced ? 'auto' : 'smooth',
-      block: 'start',
+      const prefersReduced = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches;
+
+      booking.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'start',
+      });
     });
   };
 
   return (
-    <>
-      <section id="services" className="bg-background scroll-mt-28 py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section
+      id="services"
+      className="bg-background scroll-mt-28 py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-accent text-xs font-semibold tracking-[0.18em] uppercase">
               Услуги и прайс
             </p>
             <h2 className="text-foreground mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-              Продуманный уход без лишних процедур
+              Выберите услугу — запись соберётся сама
             </h2>
-            <p className="text-muted-foreground mt-4 text-base leading-relaxed">
-              Прозрачные цены и честная длительность визита. Выберите услугу —
-              она сразу подставится в форму онлайн-записи ниже.
-            </p>
           </div>
-          <div className="mt-10">
+          <p className="text-muted-foreground max-w-sm text-sm leading-relaxed">
+            Честные цены и длительность визита. Нажмите на услугу — она сразу
+            появится в карточке записи, а мастера отфильтруются по категории.
+          </p>
+        </div>
+
+        <div className="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          <div id="service-menu" className="scroll-mt-28 lg:col-span-7">
             <BeautyServiceList
               selectedServiceId={selectedServiceId}
               onSelectService={handleSelectService}
             />
           </div>
-        </div>
-      </section>
 
-      <section id="booking" className="bg-muted scroll-mt-28 py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <p className="text-accent text-xs font-semibold tracking-[0.18em] uppercase">
-              Онлайн-запись
-            </p>
-            <h2 className="text-foreground mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-              Забронируйте время в пару кликов
-            </h2>
-            <p className="text-muted-foreground mt-4 text-base leading-relaxed">
-              Выберите услугу, мастера и удобный слот — мы свяжемся с вами в
-              течение 15 минут, чтобы подтвердить визит.
-            </p>
-          </div>
-          <div className="mt-10">
-            <BeautyBookingWidget selectedServiceId={selectedServiceId} />
+          <div id="booking" className="scroll-mt-28 lg:col-span-5">
+            <div className="lg:sticky lg:top-32">
+              <BeautyBookingWidget
+                key={selectedServiceId}
+                selectedServiceId={selectedServiceId}
+              />
+            </div>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

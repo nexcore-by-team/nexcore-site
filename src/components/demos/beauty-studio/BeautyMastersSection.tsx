@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { Star } from 'lucide-react';
 
 import { BEAUTY_MASTERS } from '@/config/demos/beauty-studio';
 import { getBeautyCategoryLabel } from '@/lib/demos/beauty-pricing';
@@ -36,20 +35,12 @@ export function BeautyMastersSection() {
                 />
               </div>
               <div className="mt-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-foreground font-serif text-xl font-medium">
-                      {master.name}
-                    </h3>
-                    <p className="text-accent mt-1 text-sm font-medium">
-                      {master.role}
-                    </p>
-                  </div>
-                  <span className="text-foreground inline-flex shrink-0 items-center gap-1 text-sm font-semibold">
-                    <Star className="fill-accent text-accent h-3.5 w-3.5" aria-hidden="true" />
-                    {master.rating.toFixed(1)}
-                  </span>
-                </div>
+                <h3 className="text-foreground font-serif text-xl font-medium">
+                  {master.name}
+                </h3>
+                <p className="text-accent mt-1 text-sm font-medium">
+                  {master.role}
+                </p>
                 <p className="text-muted-foreground mt-2 text-sm">
                   {master.experience}
                 </p>

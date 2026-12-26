@@ -1,59 +1,66 @@
-import { Plus, Quote, Star } from 'lucide-react';
+import {
+  FlaskConical,
+  MessageCircle,
+  Plus,
+  ShieldCheck,
+  type LucideIcon,
+} from 'lucide-react';
 
-import { BEAUTY_FAQ, BEAUTY_REVIEWS } from '@/config/demos/beauty-studio';
+import {
+  BEAUTY_FAQ,
+  BEAUTY_STANDARDS,
+  type BeautyStandardIcon,
+} from '@/config/demos/beauty-studio';
 import { buildBeautyJsonLd } from '@/lib/demos/beauty-jsonld';
 import { BeautyFooter } from './BeautyFooter';
 
-export function BeautyReviewsAndFaq() {
+const standardIcons: Record<BeautyStandardIcon, LucideIcon> = {
+  ShieldCheck,
+  FlaskConical,
+  MessageCircle,
+};
+
+export function BeautyStandardsAndFaq() {
   const jsonLd = JSON.stringify(buildBeautyJsonLd()).replace(/</g, '\\u003c');
 
   return (
     <>
-      <section id="reviews" className="bg-muted scroll-mt-28 py-16 sm:py-24">
+      <section id="standards" className="bg-muted scroll-mt-28 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <p className="text-accent text-xs font-semibold tracking-[0.18em] uppercase">
-              Отзывы гостей
+              Как мы работаем
             </p>
             <h2 className="text-foreground mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-              Слова, которые хочется сохранить
+              Стандарты сервиса LUMIÈRE
             </h2>
+            <p className="text-muted-foreground mt-4 text-base leading-relaxed">
+              Три правила, по которым строится каждый визит — от обработки
+              инструментов до финального ухода.
+            </p>
           </div>
 
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {BEAUTY_REVIEWS.map((review) => (
-              <figure
-                key={review.id}
-                className="border-border bg-background flex flex-col rounded-3xl border p-6 shadow-sm"
-              >
-                <div className="flex items-center justify-between">
-                  <Quote className="text-accent h-5 w-5" aria-hidden="true" />
-                  <span
-                    className="flex items-center gap-0.5"
-                    aria-label="Оценка 5 из 5"
-                  >
-                    {Array.from({ length: 5 }, (_, index) => (
-                      <Star
-                        key={index}
-                        className="fill-accent text-accent h-3.5 w-3.5"
-                        aria-hidden="true"
-                      />
-                    ))}
+            {BEAUTY_STANDARDS.map((standard) => {
+              const Icon = standardIcons[standard.icon];
+
+              return (
+                <article
+                  key={standard.id}
+                  className="border-border bg-background flex flex-col rounded-3xl border p-6 shadow-sm"
+                >
+                  <span className="bg-primary text-primary-foreground flex h-11 w-11 items-center justify-center rounded-2xl">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                </div>
-                <blockquote className="text-foreground mt-4 flex-1 text-sm leading-relaxed">
-                  «{review.text}»
-                </blockquote>
-                <figcaption className="border-border mt-5 border-t pt-4">
-                  <p className="text-foreground text-sm font-semibold">
-                    {review.author}
+                  <h3 className="text-foreground mt-5 font-serif text-xl leading-snug font-medium">
+                    {standard.title}
+                  </h3>
+                  <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
+                    {standard.description}
                   </p>
-                  <p className="text-muted-foreground mt-1 text-xs">
-                    {review.service} · {review.date}
-                  </p>
-                </figcaption>
-              </figure>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

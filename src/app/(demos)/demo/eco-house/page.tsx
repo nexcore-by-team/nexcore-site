@@ -4,9 +4,8 @@ import type { CSSProperties } from 'react';
 import { DemoTopBar } from '@/components/shared/DemoTopBar';
 import { EcoNavbar } from '@/components/demos/eco-house/EcoNavbar';
 import { EcoHero } from '@/components/demos/eco-house/EcoHero';
-import { EcoCabinsSection } from '@/components/demos/eco-house/EcoCabinsSection';
-import { EcoBookingCalculator } from '@/components/demos/eco-house/EcoBookingCalculator';
-import { EcoAmenitiesAndReviews } from '@/components/demos/eco-house/EcoAmenitiesAndReviews';
+import { EcoCabinsAndBooking } from '@/components/demos/eco-house/EcoCabinsAndBooking';
+import { EcoExperiencesAndInclusions } from '@/components/demos/eco-house/EcoExperiencesAndInclusions';
 import { EcoFaqAndFooter } from '@/components/demos/eco-house/EcoFaqAndFooter';
 import { buildEcoJsonLd } from '@/lib/demos/eco-jsonld';
 
@@ -57,9 +56,8 @@ export default function EcoHouseDemoPage() {
       <EcoNavbar />
       <main>
         <EcoHero />
-        <EcoCabinsSection />
-        <EcoBookingCalculator />
-        <EcoAmenitiesAndReviews />
+        <EcoCabinsAndBooking />
+        <EcoExperiencesAndInclusions />
         <EcoFaqAndFooter />
       </main>
       <script

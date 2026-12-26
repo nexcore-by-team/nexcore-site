@@ -42,7 +42,7 @@ export const servicesContent = {
   pricePrefix: "от",
   audienceLabel: "Для кого",
   includesLabel: "Что входит",
-  featuredBadge: "Популярный выбор",
+  featuredBadge: "Для растущего бизнеса",
   tariffs: [
     {
       id: "landing",

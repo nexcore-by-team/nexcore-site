@@ -47,7 +47,7 @@ export function FaqSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <div className="border-border bg-card/90 text-muted-foreground mb-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-wide sm:text-xs lg:mb-5">
-            <span className="shadow-dot bg-primary h-1.5 w-1.5 rounded-full" />
+            <span className="shadow-dot bg-brand h-1.5 w-1.5 rounded-full" />
             {badge}
           </div>
 
@@ -56,7 +56,7 @@ export function FaqSection() {
             className="text-foreground text-3xl font-extrabold tracking-tight sm:text-4xl"
           >
             {title.prefix}
-            <span className="text-primary">{title.accent}</span>
+            <span className="text-brand">{title.accent}</span>
           </h2>
 
           <p className="text-muted-foreground mt-4 text-base leading-relaxed">
@@ -74,9 +74,9 @@ export function FaqSection() {
             <AccordionItem
               key={item.id}
               value={item.id}
-              className="border-border bg-card hover:border-primary/50 data-[state=open]:border-primary/50 rounded-2xl border px-5 transition-colors sm:px-6"
+              className="border-border bg-card hover:border-brand/50 data-[state=open]:border-brand/50 rounded-2xl border px-5 transition-colors sm:px-6"
             >
-              <AccordionTrigger className="text-foreground hover:text-primary **:data-[slot=accordion-trigger-icon]:text-primary! py-5 text-base font-semibold hover:no-underline sm:text-lg">
+              <AccordionTrigger className="text-foreground hover:text-brand-hover **:data-[slot=accordion-trigger-icon]:text-brand! py-5 text-base font-semibold hover:no-underline sm:text-lg">
                 {item.question}
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground pb-5 text-sm leading-relaxed sm:text-base">

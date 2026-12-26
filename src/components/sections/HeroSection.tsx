@@ -18,22 +18,22 @@ export function HeroSection() {
   return (
     <section className="bg-background relative overflow-hidden py-16 lg:py-24">
       <div className="bg-tech-grid pointer-events-none absolute inset-0 -z-20" />
-      <div className="bg-primary/10 pointer-events-none absolute top-1/4 -left-24 -z-10 h-[420px] w-[420px] rounded-full blur-[120px]" />
-      <div className="bg-primary/15 pointer-events-none absolute top-1/3 -right-24 -z-10 h-[420px] w-[420px] rounded-full blur-[130px]" />
+      <div className="bg-brand/10 pointer-events-none absolute top-1/4 -left-24 -z-10 h-[420px] w-[420px] rounded-full blur-[120px]" />
+      <div className="bg-brand/15 pointer-events-none absolute top-1/3 -right-24 -z-10 h-[420px] w-[420px] rounded-full blur-[130px]" />
 
       <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 xl:gap-16">
         <div>
           <div className="border-border bg-card/90 text-muted-foreground mb-6 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-wide sm:text-xs">
-            <span className="shadow-dot bg-primary h-1.5 w-1.5 rounded-full" />
+            <span className="shadow-dot bg-brand h-1.5 w-1.5 rounded-full" />
             {badge}
           </div>
 
           <h1 className="text-foreground text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
             {title.prefix}
-            <span className="text-primary">{title.accent1}</span>
+            <span className="text-brand">{title.accent1}</span>
             {title.middle}
             {title.beforeAccent2}
-            <span className="text-primary">{title.accent2}</span>
+            <span className="text-brand">{title.accent2}</span>
           </h1>
 
           <p className="text-muted-foreground mt-6 max-w-xl text-base leading-relaxed sm:text-lg">
@@ -50,7 +50,7 @@ export function HeroSection() {
               asChild
               size="lg"
               variant="outline"
-              className="border-border bg-card/60 text-foreground hover:border-primary hover:bg-primary/20 dark:border-border dark:bg-card/60 dark:hover:border-primary dark:hover:bg-primary/20 w-full cursor-pointer transition-colors duration-200 hover:text-white sm:w-auto dark:hover:text-white"
+              className="border-border bg-card/60 text-foreground hover:border-brand hover:bg-brand-soft hover:text-brand-hover dark:hover:bg-primary/20 w-full cursor-pointer transition-colors duration-200 sm:w-auto"
             >
               <Link
                 href="https://t.me/nexcoreby"
@@ -68,7 +68,7 @@ export function HeroSection() {
               const Icon = trustIcons[item.icon];
               return (
                 <div key={item.text} className="flex items-center gap-2">
-                  <Icon className="text-primary h-4 w-4 shrink-0" />
+                  <Icon className="text-brand h-4 w-4 shrink-0" />
                   <span>{item.text}</span>
                 </div>
               );
@@ -78,10 +78,11 @@ export function HeroSection() {
 
         <div className="mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none">
           <div className="relative">
-            <div className="from-primary/25 absolute -inset-1 rounded-2xl bg-gradient-to-br via-transparent to-transparent blur-xl" />
+            <div className="from-brand/20 dark:from-primary/25 absolute -inset-1 rounded-2xl bg-gradient-to-br via-transparent to-transparent blur-xl" />
+            <div className="hero-glow pointer-events-none absolute top-1/4 right-1/4 h-[360px] w-[480px] rounded-full blur-[80px] -z-10 dark:hidden" />
             <div
               id="contact"
-              className="shadow-glow border-border bg-card relative scroll-mt-24 rounded-2xl border p-5 sm:p-6"
+              className="shadow-glow shadow-card border-border bg-card relative scroll-mt-24 rounded-2xl border p-5 sm:p-6"
             >
               <LeadForm title={form.title} subtitle={form.subtitle} />
             </div>

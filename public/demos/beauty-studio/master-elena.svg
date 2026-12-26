@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-labelledby="elenaTitle elenaDesc">
+  <title id="elenaTitle">Портрет Елены Морозовой, мастера ногтевого сервиса</title>
+  <desc id="elenaDesc">Редакционная иллюстрация изящной руки с ухоженным миндальным маникюром в тёплых розово-коричневых тонах</desc>
+  <defs>
+    <linearGradient id="elBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF5F1"/>
+      <stop offset="1" stop-color="#F1E2DA"/>
+    </linearGradient>
+    <linearGradient id="elArch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EFDAD1"/>
+      <stop offset="1" stop-color="#E1C6BA"/>
+    </linearGradient>
+    <linearGradient id="elSkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0D2C2"/>
+      <stop offset="1" stop-color="#D6A692"/>
+    </linearGradient>
+    <linearGradient id="elNail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9917C"/>
+      <stop offset="1" stop-color="#8E5243"/>
+    </linearGradient>
+    <linearGradient id="elSleeve" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#332925"/>
+      <stop offset="1" stop-color="#231D1B"/>
+    </linearGradient>
+    <radialGradient id="elGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E7C3B4" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#E7C3B4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#elBg)"/>
+  <circle cx="620" cy="230" r="240" fill="url(#elGlow)"/>
+  <circle cx="170" cy="770" r="210" fill="url(#elGlow)" opacity="0.7"/>
+  <path d="M170 900 L170 430 A230 230 0 0 1 630 430 L630 900 Z" fill="url(#elArch)" stroke="#C99A88" stroke-width="2"/>
+  <path d="M198 874 L198 430 A202 202 0 0 1 602 430 L602 874" fill="none" stroke="#E4CBC0" stroke-width="2"/>
+  <circle cx="128" cy="186" r="48" fill="none" stroke="#D9B3A2" stroke-width="2"/>
+  <g stroke="#B87A68" stroke-width="2" stroke-linecap="round" opacity="0.75">
+    <path d="M666 320 L666 350 M651 335 L681 335"/>
+    <path d="M116 520 L116 542 M105 531 L127 531"/>
+    <path d="M652 706 L652 722 M644 714 L660 714"/>
+  </g>
+
+  <g>
+    <path d="M352 1000 L366 856 L474 856 L496 1000 Z" fill="url(#elSleeve)"/>
+    <path d="M322 846 C322 800 324 748 332 700 C336 652 360 612 388 610 C422 608 464 620 486 660 C510 704 514 770 500 826 L478 860 Z" fill="url(#elSkin)"/>
+  </g>
+
+  <g transform="translate(334 676) rotate(-56)">
+    <rect x="-27" y="-160" width="54" height="190" rx="27" fill="url(#elSkin)"/>
+    <ellipse cx="0" cy="-124" rx="18" ry="30" fill="url(#elNail)"/>
+    <path d="M-8 -140 C-4 -150 4 -150 8 -140" fill="none" stroke="#F6E1D6" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <g transform="translate(342 650) rotate(-17)">
+    <rect x="-26" y="-210" width="52" height="250" rx="26" fill="url(#elSkin)"/>
+    <ellipse cx="0" cy="-172" rx="17" ry="31" fill="url(#elNail)"/>
+    <path d="M-7 -188 C-3 -198 3 -198 7 -188" fill="none" stroke="#F6E1D6" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <g transform="translate(398 636) rotate(-4)">
+    <rect x="-27" y="-244" width="54" height="284" rx="27" fill="url(#elSkin)"/>
+    <ellipse cx="0" cy="-205" rx="18" ry="32" fill="url(#elNail)"/>
+    <path d="M-8 -222 C-4 -232 4 -232 8 -222" fill="none" stroke="#F6E1D6" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <g transform="translate(452 650) rotate(9)">
+    <rect x="-25" y="-212" width="50" height="252" rx="25" fill="url(#elSkin)"/>
+    <ellipse cx="0" cy="-174" rx="17" ry="31" fill="url(#elNail)"/>
+    <path d="M-7 -190 C-3 -200 3 -200 7 -190" fill="none" stroke="#F6E1D6" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <g transform="translate(498 690) rotate(23)">
+    <rect x="-23" y="-164" width="46" height="198" rx="23" fill="url(#elSkin)"/>
+    <ellipse cx="0" cy="-132" rx="16" ry="27" fill="url(#elNail)"/>
+    <path d="M-6 -146 C-2 -154 2 -154 6 -146" fill="none" stroke="#F6E1D6" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  </g>
+
+  <path d="M330 700 C340 664 386 644 432 646 C474 648 504 676 512 720 C520 770 506 826 472 852 L382 856 C350 824 326 760 330 700 Z" fill="url(#elSkin)"/>
+  <path d="M348 760 C384 782 438 780 486 748" fill="none" stroke="#C68F7A" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <path d="M350 812 C378 834 442 832 480 802" fill="none" stroke="#C68F7A" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+  <rect x="356" y="822" width="126" height="28" rx="10" fill="url(#elSleeve)"/>
+  <rect x="364" y="786" width="112" height="14" rx="7" fill="#B87A68" opacity="0.8"/>
+
+  <g fill="none" stroke="#8A7269" stroke-width="3" stroke-linecap="round" opacity="0.75">
+    <path d="M214 900 C206 830 224 772 258 730"/>
+    <path d="M590 900 C604 828 588 772 556 734"/>
+  </g>
+  <g fill="#C99A88" opacity="0.75">
+    <ellipse cx="238" cy="770" rx="9" ry="24" transform="rotate(28 238 770)"/>
+    <ellipse cx="214" cy="826" rx="9" ry="24" transform="rotate(14 214 826)"/>
+    <ellipse cx="572" cy="774" rx="9" ry="24" transform="rotate(-26 572 774)"/>
+    <ellipse cx="592" cy="832" rx="9" ry="24" transform="rotate(-12 592 832)"/>
+  </g>
+</svg>

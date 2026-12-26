@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250" role="img" aria-labelledby="heroStudioTitle heroStudioDesc">
+  <title id="heroStudioTitle">Интерьер студии красоты LUMIÈRE</title>
+  <desc id="heroStudioDesc">Зеркало в форме арки, силуэт девушки с пучком, косметика и сухоцветы в тёплых шампань-тонах</desc>
+  <defs>
+    <linearGradient id="hsBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FDFBF9"/>
+      <stop offset="0.6" stop-color="#F8F0EB"/>
+      <stop offset="1" stop-color="#F5ECE8"/>
+    </linearGradient>
+    <radialGradient id="hsGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E7C3B4" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#E7C3B4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hsMirror" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3E4DC"/>
+      <stop offset="1" stop-color="#E4CDC2"/>
+    </linearGradient>
+    <linearGradient id="hsSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8A48F"/>
+      <stop offset="1" stop-color="#B87A68"/>
+    </linearGradient>
+    <linearGradient id="hsHair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A3630"/>
+      <stop offset="1" stop-color="#231D1B"/>
+    </linearGradient>
+    <linearGradient id="hsBottle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9B3A2"/>
+      <stop offset="1" stop-color="#B87A68"/>
+    </linearGradient>
+    <linearGradient id="hsVase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F5ECE8"/>
+      <stop offset="1" stop-color="#DCC4B8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#hsBg)"/>
+  <circle cx="770" cy="200" r="300" fill="url(#hsGlow)"/>
+  <circle cx="160" cy="900" r="240" fill="url(#hsGlow)" opacity="0.7"/>
+  <circle cx="128" cy="238" r="74" fill="none" stroke="#D9B3A2" stroke-width="2"/>
+  <circle cx="128" cy="238" r="52" fill="#EBD6CC" opacity="0.7"/>
+  <g stroke="#B87A68" stroke-width="2" stroke-linecap="round" opacity="0.75">
+    <path d="M846 176 L846 208 M830 192 L862 192"/>
+    <path d="M118 470 L118 492 M107 481 L129 481"/>
+    <path d="M888 610 L888 626 M880 618 L896 618"/>
+  </g>
+
+  <path d="M250 1066 L250 512 A250 250 0 0 1 750 512 L750 1066 Z" fill="url(#hsMirror)" stroke="#C99A88" stroke-width="3"/>
+  <path d="M278 1040 L278 512 A222 222 0 0 1 722 512 L722 1040" fill="none" stroke="#E3C7BB" stroke-width="2"/>
+
+  <ellipse cx="500" cy="880" rx="150" ry="172" fill="#231D1B" opacity="0.08"/>
+  <path d="M356 1042 C372 900 446 842 500 832 C554 842 628 900 644 1042 Z" fill="url(#hsSkin)"/>
+  <path d="M462 742 C464 790 462 820 440 850 C470 868 530 868 560 850 C538 820 536 790 538 742 Z" fill="#C58B77"/>
+  <ellipse cx="500" cy="672" rx="86" ry="106" fill="url(#hsHair)"/>
+  <circle cx="500" cy="548" r="54" fill="url(#hsHair)"/>
+  <path d="M458 560 C476 536 524 536 542 560" fill="none" stroke="#7E5A4E" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+  <g fill="none" stroke="#8E665A" stroke-width="3" stroke-linecap="round" opacity="0.6">
+    <path d="M446 636 C470 612 530 612 554 636"/>
+    <path d="M440 686 C472 668 528 668 560 686"/>
+    <path d="M452 736 C478 720 522 720 548 736"/>
+    <path d="M500 596 C492 650 510 714 500 770"/>
+  </g>
+  <circle cx="418" cy="690" r="10" fill="none" stroke="#E7C9A9" stroke-width="3"/>
+  <circle cx="582" cy="690" r="10" fill="none" stroke="#E7C9A9" stroke-width="3"/>
+
+  <rect x="176" y="1066" width="648" height="20" rx="10" fill="#231D1B"/>
+  <rect x="224" y="1086" width="10" height="86" rx="5" fill="#3A2E2A"/>
+  <rect x="766" y="1086" width="10" height="86" rx="5" fill="#3A2E2A"/>
+  <ellipse cx="500" cy="1190" rx="300" ry="16" fill="#DCC4B8" opacity="0.55"/>
+
+  <g>
+    <rect x="252" y="972" width="58" height="94" rx="12" fill="url(#hsBottle)"/>
+    <rect x="268" y="944" width="26" height="32" rx="6" fill="#231D1B"/>
+    <rect x="264" y="1010" width="34" height="32" rx="4" fill="#F8ECE6" opacity="0.55"/>
+    <rect x="326" y="1004" width="46" height="62" rx="10" fill="#E8C9BB"/>
+    <rect x="340" y="980" width="18" height="28" rx="5" fill="#B87A68"/>
+    <circle cx="400" cy="1048" r="22" fill="#D9B3A2"/>
+    <rect x="388" y="1010" width="24" height="20" rx="5" fill="#231D1B"/>
+  </g>
+
+  <g>
+    <path d="M724 1066 C710 1016 716 962 748 936 C774 960 778 1016 762 1066 Z" fill="url(#hsVase)"/>
+    <g fill="none" stroke="#8A7269" stroke-width="3" stroke-linecap="round">
+      <path d="M742 936 C730 860 690 800 656 766"/>
+      <path d="M744 936 C748 852 780 792 812 752"/>
+      <path d="M748 938 C770 884 806 852 838 838"/>
+    </g>
+    <g fill="#C99A88" opacity="0.85">
+      <ellipse cx="660" cy="758" rx="12" ry="30" transform="rotate(-34 660 758)"/>
+      <ellipse cx="704" cy="812" rx="10" ry="26" transform="rotate(-26 704 812)"/>
+      <ellipse cx="806" cy="748" rx="11" ry="28" transform="rotate(28 806 748)"/>
+      <ellipse cx="772" cy="806" rx="10" ry="24" transform="rotate(20 772 806)"/>
+      <ellipse cx="832" cy="838" rx="9" ry="22" transform="rotate(46 832 838)"/>
+    </g>
+    <g fill="#E3C7BB" opacity="0.9">
+      <ellipse cx="686" cy="770" rx="8" ry="20" transform="rotate(-28 686 770)"/>
+      <ellipse cx="796" cy="784" rx="8" ry="20" transform="rotate(24 796 784)"/>
+      <ellipse cx="812" cy="880" rx="7" ry="18" transform="rotate(54 812 880)"/>
+    </g>
+  </g>
+
+  <g stroke="#C99A88" stroke-width="2" fill="none" opacity="0.7">
+    <path d="M124 706 C170 690 214 690 254 706"/>
+    <path d="M118 730 C168 712 214 712 260 730"/>
+    <path d="M132 754 C176 738 212 738 248 754"/>
+  </g>
+  <circle cx="852" cy="330" r="38" fill="none" stroke="#D9B3A2" stroke-width="2"/>
+  <circle cx="852" cy="330" r="16" fill="#E7C9A9" opacity="0.8"/>
+</svg>

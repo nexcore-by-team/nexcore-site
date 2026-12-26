@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-labelledby="annaTitle annaDesc">
+  <title id="annaTitle">Портрет Анны Верещагиной, топ-стилиста и колориста</title>
+  <desc id="annaDesc">Абстрактный редакционный силуэт девушки с длинными волнистыми волосами в тёплых розово-коричневых тонах</desc>
+  <defs>
+    <linearGradient id="anBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF4F0"/>
+      <stop offset="1" stop-color="#F1E1D8"/>
+    </linearGradient>
+    <linearGradient id="anCircle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EFDBD1"/>
+      <stop offset="1" stop-color="#E2C6B9"/>
+    </linearGradient>
+    <linearGradient id="anHair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8E5A48"/>
+      <stop offset="0.55" stop-color="#6D4337"/>
+      <stop offset="1" stop-color="#3A2924"/>
+    </linearGradient>
+    <linearGradient id="anSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EBC8B8"/>
+      <stop offset="1" stop-color="#D3A18D"/>
+    </linearGradient>
+    <linearGradient id="anTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#332925"/>
+      <stop offset="1" stop-color="#231D1B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#anBg)"/>
+  <circle cx="400" cy="400" r="278" fill="url(#anCircle)"/>
+  <circle cx="400" cy="400" r="310" fill="none" stroke="#C99A88" stroke-width="2" opacity="0.6"/>
+  <circle cx="114" cy="176" r="46" fill="none" stroke="#D9B3A2" stroke-width="2"/>
+  <g stroke="#B87A68" stroke-width="2" stroke-linecap="round" opacity="0.75">
+    <path d="M670 190 L670 220 M655 205 L685 205"/>
+    <path d="M116 550 L116 572 M105 561 L127 561"/>
+    <path d="M680 690 L680 706 M672 698 L688 698"/>
+  </g>
+
+  <path d="M132 1000 C156 842 268 774 400 762 C532 774 644 842 668 1000 Z" fill="url(#anTop)"/>
+  <path d="M356 690 C358 742 354 778 324 806 C362 830 438 830 476 806 C446 778 442 742 444 690 Z" fill="#D3A18D"/>
+  <path d="M286 560 C282 676 292 820 342 920 C316 820 330 706 322 616 Z" fill="#4A3028"/>
+  <path d="M514 560 C518 676 508 820 458 920 C484 820 470 706 478 616 Z" fill="#3E2923"/>
+  <path d="M400 806 C486 812 556 866 574 1000 L526 1000 C512 900 464 856 400 848 C336 856 288 900 274 1000 L226 1000 C244 866 314 812 400 806 Z" fill="#2B2220"/>
+  <ellipse cx="400" cy="540" rx="122" ry="152" fill="url(#anHair)"/>
+  <ellipse cx="400" cy="562" rx="86" ry="110" fill="url(#anSkin)"/>
+  <path d="M292 540 C298 438 350 394 400 394 C450 394 502 438 508 540 C486 486 450 456 400 456 C350 456 314 486 292 540 Z" fill="url(#anHair)"/>
+  <g fill="none" stroke="#8E5A48" stroke-width="4" stroke-linecap="round" opacity="0.5">
+    <path d="M304 610 C280 706 292 790 322 870"/>
+    <path d="M496 610 C520 706 508 790 478 870"/>
+    <path d="M330 470 C358 440 442 440 470 470"/>
+    <path d="M352 520 C368 500 432 500 448 520"/>
+  </g>
+  <g stroke="#5A3A30" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M350 560 C360 550 374 550 384 560"/>
+    <path d="M416 560 C426 550 440 550 450 560"/>
+    <path d="M382 612 C394 622 406 622 418 612"/>
+    <path d="M354 540 C364 532 376 532 386 540"/>
+    <path d="M414 540 C424 532 436 532 446 540"/>
+  </g>
+  <path d="M388 628 C396 636 404 636 412 628 C406 642 394 642 388 628 Z" fill="#B87A68"/>
+  <circle cx="292" cy="594" r="10" fill="none" stroke="#E7C9A9" stroke-width="3"/>
+  <circle cx="508" cy="594" r="10" fill="none" stroke="#E7C9A9" stroke-width="3"/>
+
+  <g fill="none" stroke="#C99A88" stroke-width="2" opacity="0.7">
+    <path d="M110 846 C170 828 218 830 272 848"/>
+    <path d="M528 848 C582 830 630 828 690 846"/>
+  </g>
+</svg>

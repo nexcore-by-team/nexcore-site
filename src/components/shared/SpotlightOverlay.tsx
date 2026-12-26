@@ -17,7 +17,7 @@ export function SpotlightOverlay({
         className
       )}
       style={{
-        background: `radial-gradient(600px circle at 0% 0%, rgba(0,240,255,${intensity}), transparent 45%)`,
+        background: `radial-gradient(600px circle at 0% 0%, rgb(var(--spotlight-rgb, 0 240 255) / ${intensity}), transparent 45%)`,
       }}
     />
   );

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="barnTitle barnDesc">
+  <title id="barnTitle">Барнхаус «Тихий амбар» с большой террасой</title>
+  <desc id="barnDesc">Современный деревянный барнхаус со светящимися окнами и огнём в чаше на террасе</desc>
+  <defs>
+    <linearGradient id="barnSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#142a2c"/>
+      <stop offset="0.5" stop-color="#3d5148"/>
+      <stop offset="1" stop-color="#d39c69"/>
+    </linearGradient>
+    <linearGradient id="barnGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9bd"/>
+      <stop offset="1" stop-color="#e08b47"/>
+    </linearGradient>
+    <linearGradient id="barnGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13261f"/>
+      <stop offset="1" stop-color="#071310"/>
+    </linearGradient>
+    <filter id="barnBlur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <g id="barnPine">
+      <path d="M0 -180 L30 -118 L17 -118 L44 -58 L25 -58 L56 0 L-56 0 L-25 -58 L-44 -58 L-17 -118 L-30 -118 Z"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#barnSky)"/>
+  <g fill="#f8ecd8" opacity="0.55">
+    <circle cx="84" cy="52" r="1.5"/>
+    <circle cx="212" cy="88" r="1.2"/>
+    <circle cx="356" cy="46" r="1.4"/>
+    <circle cx="612" cy="64" r="1.3"/>
+    <circle cx="712" cy="110" r="1.1"/>
+  </g>
+  <circle cx="620" cy="350" r="140" fill="#ffcf99" opacity="0.26" filter="url(#barnBlur)"/>
+
+  <path d="M0 400 C120 366 240 378 350 388 C490 354 640 370 800 392 L800 440 L0 440 Z" fill="#1b312c"/>
+  <path d="M0 420 L20 390 L38 412 L60 380 L80 410 L102 388 L122 414 L144 384 L166 412 L188 390 L208 414 L230 384 L252 412 L274 390 L296 414 L318 382 L340 412 L362 390 L384 414 L406 384 L428 412 L450 390 L472 414 L494 382 L516 412 L538 390 L560 414 L582 384 L604 412 L626 390 L648 414 L670 382 L692 412 L714 390 L736 414 L758 386 L780 412 L800 398 L800 440 L0 440 Z" fill="#10241f"/>
+  <path d="M0 434 C170 414 300 420 420 410 C560 398 690 404 800 422 L800 600 L0 600 Z" fill="url(#barnGround)"/>
+
+  <ellipse cx="400" cy="470" rx="250" ry="48" fill="#ffb96e" opacity="0.24" filter="url(#barnBlur)"/>
+  <ellipse cx="400" cy="330" rx="210" ry="150" fill="#ffb96e" opacity="0.24" filter="url(#barnBlur)"/>
+
+  <g>
+    <rect x="222" y="282" width="356" height="218" rx="3" fill="#182c25"/>
+    <path d="M182 292 L400 112 L618 292 L596 300 L400 146 L204 300 Z" fill="#0d1d18"/>
+    <path d="M204 292 L400 136 L596 292 L596 300 L400 152 L204 300 Z" fill="#14261f"/>
+    <g stroke="#0f201b" stroke-width="2" opacity="0.7">
+      <line x1="250" y1="292" x2="250" y2="500"/>
+      <line x1="290" y1="292" x2="290" y2="500"/>
+      <line x1="510" y1="292" x2="510" y2="500"/>
+      <line x1="550" y1="292" x2="550" y2="500"/>
+    </g>
+    <polygon points="338,264 400,172 462,264" fill="url(#barnGlass)"/>
+    <g stroke="#172b24" stroke-width="5">
+      <line x1="400" y1="172" x2="400" y2="264"/>
+      <line x1="360" y1="232" x2="440" y2="232"/>
+    </g>
+    <rect x="304" y="302" width="192" height="182" fill="url(#barnGlass)"/>
+    <g stroke="#172b24" stroke-width="6">
+      <line x1="368" y1="302" x2="368" y2="484"/>
+      <line x1="432" y1="302" x2="432" y2="484"/>
+      <line x1="304" y1="392" x2="496" y2="392"/>
+    </g>
+    <rect x="240" y="340" width="40" height="82" rx="3" fill="url(#barnGlass)" opacity="0.9"/>
+    <rect x="518" y="340" width="40" height="82" rx="3" fill="url(#barnGlass)" opacity="0.75"/>
+    <rect x="380" y="404" width="40" height="80" rx="2" fill="#10201a"/>
+    <circle cx="410" cy="446" r="3" fill="#ffcf8f"/>
+    <rect x="208" y="498" width="406" height="14" rx="4" fill="#0c1b17"/>
+    <rect x="244" y="512" width="334" height="10" rx="3" fill="#091512"/>
+    <g fill="#0c1b17">
+      <rect x="232" y="466" width="8" height="34" rx="2"/>
+      <rect x="560" y="466" width="8" height="34" rx="2"/>
+      <rect x="590" y="466" width="8" height="34" rx="2"/>
+      <rect x="212" y="458" width="48" height="10" rx="3"/>
+      <rect x="556" y="458" width="60" height="10" rx="3"/>
+    </g>
+    <g>
+      <ellipse cx="500" cy="492" rx="26" ry="7" fill="#0a1814"/>
+      <path d="M486 490 C492 474 504 464 510 450 C512 466 522 476 516 492 Z" fill="#f29b4b"/>
+      <path d="M498 490 C500 480 506 474 508 466 C512 478 512 486 508 490 Z" fill="#ffd58f"/>
+      <circle cx="500" cy="462" r="26" fill="#ff9f4a" opacity="0.25" filter="url(#barnBlur)"/>
+    </g>
+  </g>
+
+  <g fill="#07120f">
+    <use href="#barnPine" transform="translate(62 600) scale(1.95)"/>
+    <use href="#barnPine" transform="translate(152 572) scale(1.3)" fill="#0a1a16"/>
+    <use href="#barnPine" transform="translate(742 600) scale(2.05)"/>
+    <use href="#barnPine" transform="translate(660 566) scale(1.25)" fill="#0a1a16"/>
+    <use href="#barnPine" transform="translate(174 544) scale(0.85)" fill="#0d211c"/>
+    <use href="#barnPine" transform="translate(658 544) scale(0.85)" fill="#0d211c"/>
+  </g>
+  <g fill="#ffbe72">
+    <circle cx="156" cy="530" r="3.5" opacity="0.8"/>
+    <circle cx="88" cy="556" r="3" opacity="0.65"/>
+    <circle cx="700" cy="540" r="3.5" opacity="0.8"/>
+  </g>
+</svg>

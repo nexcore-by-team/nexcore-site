@@ -1,5 +1,6 @@
 import { HeroSection } from '@/components/sections/HeroSection';
 import { ServicesGrid } from '@/components/sections/ServicesGrid';
+import { DemoShowcaseSection } from '@/components/sections/DemoShowcaseSection';
 import { BenefitsSection } from '@/components/sections/BenefitsSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
 import { FaqSection } from '@/components/sections/FaqSection';
@@ -12,6 +13,8 @@ export default function Home() {
       <HeroSection />
       <SectionDivider />
       <ServicesGrid />
+      <SectionDivider />
+      <DemoShowcaseSection />
       <SectionDivider />
       <BenefitsSection />
       <SectionDivider />

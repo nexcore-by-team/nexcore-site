@@ -1,0 +1,231 @@
+import { useEffect, useRef, useState } from 'react';
+import { createCoreRenderer, type CoreRenderer } from '@/lib/hero/renderer';
+import {
+  initialQuality,
+  lowerQuality,
+  quality,
+  shouldSaveData,
+  type QualityLevel,
+} from '@/lib/hero/quality';
+
+export function useHeroCore() {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [ready, setReady] = useState(false);
+  const [level, setLevel] = useState<QualityLevel | null>(null);
+
+  useEffect(() => {
+    const host = hostRef.current;
+    const canvas = canvasRef.current;
+    if (
+      !host ||
+      !canvas ||
+      shouldSaveData() ||
+      !('IntersectionObserver' in window) ||
+      !('ResizeObserver' in window)
+    )
+      return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let renderer: CoreRenderer | null = null;
+    let raf = 0,
+      lastDraw = 0,
+      lastFrame = 0,
+      time = 0;
+    let size = host.clientWidth;
+    let current = initialQuality(size);
+    let visible = false,
+      rendered = false,
+      failed = false;
+    let sampled = 0,
+      elapsed = 0,
+      warmup = 20;
+    let pointerX = 0,
+      pointerY = 0,
+      targetX = 0,
+      targetY = 0;
+    let morph = 0,
+      targetMorph = 0;
+    let hovered = false;
+    let touchUntil = 0;
+    let brand = 0;
+    let hover = 0;
+
+    const stop = (): void => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      lastDraw = lastFrame = sampled = elapsed = 0;
+      warmup = 20;
+    };
+    const resize = (): void => {
+      size = host.clientWidth;
+      const desired = initialQuality(size);
+      if (desired < current) {
+        current = desired;
+        setLevel(current);
+      }
+      if (renderer && size > 0) {
+        renderer.resize(
+          size,
+          Math.min(window.devicePixelRatio || 1, quality[current].dpr),
+        );
+      }
+    };
+    const updateScroll = (): void => {
+      if (!visible) return;
+      const rect = host.getBoundingClientRect();
+      const progress = Math.max(
+        0,
+        Math.min(1, (48 - rect.top) / Math.max(1, rect.height * 0.7)),
+      );
+      targetMorph = progress * progress * (3 - 2 * progress);
+    };
+    const trackPerformance = (now: number): boolean => {
+      if (lastFrame && warmup > 0) warmup--;
+      else if (lastFrame) {
+        elapsed += Math.min(now - lastFrame, 200);
+        sampled++;
+      }
+      lastFrame = now;
+      if (sampled < 60) return true;
+      const slow = elapsed / sampled > quality[current].maxFrameMs;
+      sampled = elapsed = 0;
+      if (!slow) return true;
+      const next = lowerQuality(current);
+      if (next === null) {
+        failed = true;
+        setReady(false);
+        setLevel(null);
+        renderer?.dispose();
+        renderer = null;
+        return false;
+      }
+      current = next;
+      setLevel(current);
+      resize();
+      warmup = 20;
+      return true;
+    };
+
+    const tick = (now: number): void => {
+      raf = 0;
+      if (!visible || document.hidden || reduced.matches || failed) return;
+      if (!renderer) {
+        renderer = createCoreRenderer(canvas, quality[current].particles);
+        if (!renderer) {
+          failed = true;
+          return;
+        }
+        resize();
+        updateScroll();
+        setLevel(current);
+      }
+      if (!trackPerformance(now)) return;
+      const interval = 1000 / quality[current].fps;
+      if (!lastDraw || now - lastDraw >= interval - 1) {
+        const delta = lastDraw ? Math.min((now - lastDraw) / 1000, 0.05) : 0;
+        lastDraw = now;
+        time += delta;
+        const ease = 1 - Math.exp(-delta * 6);
+        pointerX += (targetX - pointerX) * ease;
+        pointerY += (targetY - pointerY) * ease;
+        morph += (targetMorph - morph) * ease;
+        const active = hovered || now < touchUntil;
+        hover += ((active ? 1 : 0) - hover) * ease;
+        // Linear travel keeps the scatter/assembly phase visible in both directions.
+        const step = delta * (active ? 1 / 1.05 : 1 / 1.2);
+        brand = active ? Math.min(1, brand + step) : Math.max(0, brand - step);
+        renderer.draw({
+          time,
+          pointerX,
+          pointerY,
+          morph,
+          brand,
+          hover,
+          particles: quality[current].particles,
+        });
+        if (!rendered) {
+          rendered = true;
+          setReady(true);
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    const sync = (): void => {
+      if (visible && !document.hidden && !reduced.matches && !failed) {
+        if (!raf) raf = requestAnimationFrame(tick);
+      } else stop();
+    };
+    const onMotion = (): void => {
+      if (reduced.matches) setReady(false);
+      else if (rendered && !failed) setReady(true);
+      sync();
+    };
+    const onMove = (event: PointerEvent): void => {
+      if (event.pointerType === 'touch') return;
+      hovered = true;
+      const rect = host.getBoundingClientRect();
+      targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    };
+    const onLeave = (): void => {
+      hovered = false;
+      targetX = targetY = 0;
+    };
+    const onTouch = (event: PointerEvent): void => {
+      // Pointerup does not fire after a cancelled scroll gesture.
+      if (event.pointerType === 'touch') touchUntil = performance.now() + 2800;
+    };
+    const onContextLost = (event: Event): void => {
+      event.preventDefault();
+      failed = true;
+      rendered = false;
+      stop();
+      setReady(false);
+    };
+    const onContextRestored = (): void => {
+      renderer?.dispose();
+      renderer = null;
+      failed = false;
+      sync();
+    };
+
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateScroll();
+      sync();
+    });
+    const sizeObserver = new ResizeObserver(() => {
+      resize();
+      updateScroll();
+    });
+    intersection.observe(host);
+    sizeObserver.observe(host);
+    reduced.addEventListener('change', onMotion);
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    document.addEventListener('visibilitychange', sync);
+    host.addEventListener('pointerenter', onMove);
+    host.addEventListener('pointermove', onMove);
+    host.addEventListener('pointerup', onTouch);
+    host.addEventListener('pointerleave', onLeave);
+    canvas.addEventListener('webglcontextlost', onContextLost);
+    canvas.addEventListener('webglcontextrestored', onContextRestored);
+    return () => {
+      stop();
+      intersection.disconnect();
+      sizeObserver.disconnect();
+      reduced.removeEventListener('change', onMotion);
+      window.removeEventListener('scroll', updateScroll);
+      document.removeEventListener('visibilitychange', sync);
+      host.removeEventListener('pointerenter', onMove);
+      host.removeEventListener('pointermove', onMove);
+      host.removeEventListener('pointerup', onTouch);
+      host.removeEventListener('pointerleave', onLeave);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
+      renderer?.dispose();
+    };
+  }, []);
+
+  return { hostRef, canvasRef, ready, level };
+}

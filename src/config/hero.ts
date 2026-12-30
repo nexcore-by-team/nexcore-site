@@ -20,8 +20,7 @@ export const heroContent = {
   ],
   form: {
     title: 'Расскажите о задаче',
-    subtitle:
-      'Оставьте контакт — свяжемся в Telegram или по телефону, изучим задачу и подготовим расчёт стоимости.',
+    subtitle: 'Оставьте имя и контакт, выберите интересующую услугу.',
     nameLabel: 'Ваше имя',
     namePlaceholder: 'Как к вам обращаться?',
     contactLabel: 'Телефон или Telegram',
@@ -47,7 +46,7 @@ export const heroContent = {
     },
     submitText: 'Получить расчёт',
     submittingText: 'Отправляю...',
-    footnote: 'Отвечаем лично в мессенджере • Без спама и навязчивых звонков',
+    footnote: 'Без спама и навязчивых звонков',
     success: {
       title: 'Заявка отправлена',
       description:

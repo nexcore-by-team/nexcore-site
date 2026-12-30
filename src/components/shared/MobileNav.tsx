@@ -15,6 +15,7 @@ export function MobileNav() {
   const [prevPathname, setPrevPathname] = useState(pathname);
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
@@ -27,7 +28,10 @@ export function MobileNav() {
     if (!open) return;
 
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
     };
 
     const onPointerDown = (event: PointerEvent): void => {
@@ -59,12 +63,13 @@ export function MobileNav() {
   return (
     <div ref={containerRef} className="lg:hidden">
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border transition-colors hover:text-white"
+        className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 focus-visible:ring-ring hover:text-primary inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border transition-colors focus-visible:ring-2 focus-visible:outline-none"
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
@@ -84,7 +89,7 @@ export function MobileNav() {
                 href={item.href}
                 label={item.label}
                 onClick={close}
-                className="text-foreground hover:bg-card block rounded-lg px-3 py-2.5 text-sm font-medium"
+                className="text-foreground hover:bg-card flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm font-medium"
               />
             ))}
 
@@ -117,7 +122,6 @@ export function MobileNav() {
                 <ScrollToSectionButton
                   label={siteConfig.cta.label}
                   targetId={siteConfig.cta.targetId}
-                  block="center"
                   variant="default"
                   size="lg"
                   className="w-full"

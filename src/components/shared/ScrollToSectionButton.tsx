@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -29,9 +30,19 @@ export function ScrollToSectionButton({
   className,
   onClick,
 }: ScrollToSectionButtonProps) {
+  const router = useRouter();
+
   const handleClick = (): void => {
     const target = document.getElementById(targetId);
-    target?.scrollIntoView({ behavior: "smooth", block });
+    if (!target) {
+      if (window.location.pathname !== "/") {
+        onClick?.();
+        router.push(`/#${targetId}`);
+      }
+      return;
+    }
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block });
     window.history.replaceState(null, "", `#${targetId}`);
     onClick?.();
   };

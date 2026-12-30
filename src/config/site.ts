@@ -2,8 +2,7 @@ export const siteConfig = {
   name: 'NEXCORE',
   domain: 'nexcore.by',
   url: 'https://nexcore.by',
-  description:
-    'Разработка продающих сайтов и веб-сервисов под ключ',
+  description: 'Разработка продающих сайтов и веб-сервисов под ключ',
   links: {
     telegram: 'https://t.me/nexcoreby',
     telegramLabel: 'Написать в Telegram',
@@ -21,10 +20,10 @@ export const siteConfig = {
     { label: 'Услуги и цены', href: '/#services' },
     { label: 'Преимущества', href: '/#benefits' },
     { label: 'Этапы', href: '/#process' },
+    { label: 'О нас', href: '/#about' },
     { label: 'FAQ', href: '/#faq' },
     // Добавить по мере готовности разделов:
     // { label: 'Кейсы', href: '/#cases' },
-    // { label: 'О нас', href: '/about' },
     // { label: 'Блог', href: '/blog' },
   ],
   legal: {

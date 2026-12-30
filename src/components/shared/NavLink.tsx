@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import type { MouseEvent } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import type { MouseEvent } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils';
 
 interface NavLinkProps {
   href: string;
@@ -17,20 +17,30 @@ export function NavLink({ href, label, className, onClick }: NavLinkProps) {
   const pathname = usePathname();
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>): void => {
-    if (!href.startsWith("/#") || pathname !== "/") {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    if (!href.startsWith('/#') || pathname !== '/') {
       onClick?.();
       return;
     }
 
     event.preventDefault();
     const id = href.slice(2);
-    const block: ScrollLogicalPosition = id === "contact" ? "center" : "start";
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
 
     document.getElementById(id)?.scrollIntoView({
-      behavior: "smooth",
-      block,
+      behavior: reducedMotion ? 'auto' : 'smooth',
+      block: 'start',
     });
-    window.history.replaceState(null, "", `#${id}`);
+    window.history.replaceState(null, '', `#${id}`);
     onClick?.();
   };
 
@@ -39,8 +49,8 @@ export function NavLink({ href, label, className, onClick }: NavLinkProps) {
       href={href}
       onClick={handleClick}
       className={cn(
-        "text-sm text-muted-foreground transition-colors hover:text-foreground",
-        className
+        'text-muted-foreground hover:text-primary focus-visible:ring-ring rounded-sm text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none',
+        className,
       )}
     >
       {label}

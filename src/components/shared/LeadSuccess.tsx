@@ -26,9 +26,9 @@ export function LeadSuccess({ leadId, onReset }: LeadSuccessProps) {
         <Send className="plane-fly text-primary absolute -top-2 -right-2 h-5 w-5" />
       </div>
 
-      <h2 className="text-foreground text-xl font-bold sm:text-2xl">
+      <h3 className="text-foreground text-xl font-bold sm:text-2xl">
         {success.title}
-      </h2>
+      </h3>
 
       <p className="text-muted-foreground mt-2 max-w-sm text-sm leading-relaxed">
         {success.description}
@@ -46,7 +46,7 @@ export function LeadSuccess({ leadId, onReset }: LeadSuccessProps) {
           size="lg"
           variant="outline"
           onClick={onReset}
-          className="border-border bg-card/60 text-foreground hover:border-primary hover:bg-primary/20 dark:border-border dark:bg-card/60 dark:hover:border-primary dark:hover:bg-primary/20 w-full cursor-pointer transition-colors duration-200 hover:text-white sm:w-auto dark:hover:text-white"
+          className="border-border bg-card/60 text-foreground hover:border-primary hover:bg-primary/20 dark:border-border dark:bg-card/60 dark:hover:border-primary dark:hover:bg-primary/20 hover:text-foreground w-full cursor-pointer transition-colors duration-200 sm:w-auto"
         >
           {success.againLabel}
         </Button>

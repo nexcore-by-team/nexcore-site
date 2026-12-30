@@ -1,0 +1,176 @@
+.roadmap {
+  position: relative;
+  display: grid;
+  gap: 0;
+}
+
+/* Single track, with a fully visible static fallback. */
+.roadmap::before,
+.roadmap::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset-block: 5px 0;
+  left: 2px;
+  width: 1px;
+}
+
+.roadmap::before {
+  background: color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.roadmap::after {
+  background: var(--primary);
+  opacity: 0.65;
+  transform-origin: top;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.5rem 0.75rem;
+  padding: 0 0 2.25rem 1.1rem;
+  min-width: 0;
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.number {
+  grid-row: span 3;
+  color: var(--muted-foreground);
+  font-size: 1.9rem;
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.step:last-child .number,
+.step:last-child h3 {
+  color: var(--primary);
+}
+
+.result {
+  padding-top: 0.4rem;
+}
+
+@media (min-width: 1024px) {
+  .roadmap {
+    --track-offset: 4.3rem;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 2vw, 2rem);
+    row-gap: 0.65rem;
+  }
+
+  .roadmap::before,
+  .roadmap::after {
+    inset-inline: 0;
+    inset-block: var(--track-offset) auto;
+    width: auto;
+    height: 2px;
+  }
+
+  .roadmap::after {
+    transform-origin: left;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0;
+  }
+
+  .step::before {
+    top: calc(var(--track-offset) - 2px);
+    width: 6px;
+    height: 6px;
+  }
+
+  .number {
+    height: 5rem;
+    font-size: clamp(2.75rem, 4vw, 3.5rem);
+  }
+
+  .result {
+    margin-top: auto;
+    padding-top: 0.9rem;
+  }
+
+  /* Align every row across steps even when descriptions wrap differently. */
+  @supports (grid-template-rows: subgrid) {
+    .step {
+      display: grid;
+      grid-row: span 4;
+      grid-template: subgrid / minmax(0, 1fr);
+    }
+
+    .number {
+      grid-row: auto;
+    }
+
+    .result {
+      margin-top: 0;
+    }
+  }
+}
+
+@keyframes route-horizontal {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes route-vertical {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .roadmap {
+      view-timeline-name: --process-roadmap;
+      view-timeline-axis: block;
+    }
+
+    .roadmap::after {
+      animation: route-vertical 1ms linear both;
+      animation-timeline: --process-roadmap;
+      animation-range: entry 0% cover 75%;
+    }
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    /* Wait until the track itself reaches 80% of the viewport height. */
+    .roadmap {
+      view-timeline-inset: 0 calc(var(--track-offset) + 20%);
+    }
+
+    .roadmap::after {
+      animation-name: route-horizontal;
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}

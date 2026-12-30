@@ -132,13 +132,15 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
   return (
     <>
       <div className="mb-5">
-        <h2 className="text-foreground text-xl font-bold sm:text-2xl">
+        <h3 className="text-foreground text-2xl font-semibold tracking-tight sm:text-3xl">
           {title}
-        </h2>
-        <p className="text-muted-foreground mt-1 text-sm">{subtitle}</p>
+        </h3>
+        <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+          {subtitle}
+        </p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
         <ShakeOnError
           hasError={Boolean(errors.name)}
           trigger={submitCount}
@@ -150,8 +152,9 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
             </Label>
             {errors.name?.message && (
               <span
-                className="text-destructive text-[11px] leading-4"
+                className="text-destructive text-xs leading-4"
                 role="alert"
+                id="lead-name-error"
               >
                 {errors.name.message}
               </span>
@@ -162,12 +165,13 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
             placeholder={form.namePlaceholder}
             autoComplete="name"
             aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? 'lead-name-error' : undefined}
             {...register('name')}
             className={cn(
-              'bg-background text-foreground placeholder:text-muted-foreground/50 h-11',
+              'bg-background! text-foreground placeholder:text-muted-foreground h-12',
               errors.name
-                ? 'border-destructive focus-visible:ring-destructive/40'
-                : 'border-border focus-visible:ring-ring',
+                ? 'border-destructive! focus-visible:ring-destructive/40'
+                : 'border-muted-foreground/80! focus-visible:ring-ring',
             )}
           />
         </ShakeOnError>
@@ -186,8 +190,9 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
             </Label>
             {errors.contact?.message && (
               <span
-                className="text-destructive text-[11px] leading-4"
+                className="text-destructive text-xs leading-4"
                 role="alert"
+                id="lead-contact-error"
               >
                 {errors.contact.message}
               </span>
@@ -198,12 +203,13 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
             placeholder={form.contactPlaceholder}
             autoComplete="tel"
             aria-invalid={Boolean(errors.contact)}
+            aria-describedby={errors.contact ? 'lead-contact-error' : undefined}
             {...register('contact')}
             className={cn(
-              'bg-background text-foreground placeholder:text-muted-foreground/50 h-11',
+              'bg-background! text-foreground placeholder:text-muted-foreground h-12',
               errors.contact
-                ? 'border-destructive focus-visible:ring-destructive/40'
-                : 'border-border focus-visible:ring-ring',
+                ? 'border-destructive! focus-visible:ring-destructive/40'
+                : 'border-muted-foreground/80! focus-visible:ring-ring',
             )}
           />
         </ShakeOnError>
@@ -213,60 +219,60 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
           trigger={submitCount}
           className="space-y-2"
         >
-          <div className="flex items-baseline justify-between gap-2">
-            <span className="text-foreground/90 text-sm font-medium">
+          <fieldset className="min-w-0 space-y-2">
+            <legend className="text-foreground/90 text-sm font-medium">
               {form.serviceLabel}
-            </span>
+            </legend>
             {errors.service?.message && (
-              <span
-                className="text-destructive text-[11px] leading-4"
-                role="alert"
-              >
+              <span className="text-destructive text-xs leading-4" role="alert">
                 {errors.service.message}
               </span>
             )}
-          </div>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {form.serviceOptions.map((option) => (
-              <label key={option.value} className="flex cursor-pointer">
-                <input
-                  type="radio"
-                  value={option.value}
-                  {...register('service')}
-                  className="peer sr-only"
-                />
-                <span className="border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground peer-checked:border-primary peer-checked:bg-primary/10 peer-checked:text-foreground flex h-full w-full items-center rounded-md border px-3 py-2.5 text-left text-xs leading-snug transition-colors">
-                  {option.label}
-                </span>
-              </label>
-            ))}
-          </div>
+            <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
+              {form.serviceOptions.map((option) => (
+                <label key={option.value} className="flex cursor-pointer">
+                  <input
+                    type="radio"
+                    value={option.value}
+                    {...register('service')}
+                    className="peer sr-only"
+                  />
+                  <span className="border-muted-foreground/80! bg-background text-muted-foreground hover:border-primary/70! hover:text-foreground peer-checked:border-primary! peer-checked:bg-primary/10 peer-checked:text-foreground peer-focus-visible:ring-ring/50 flex h-full min-h-11 w-full items-center rounded-md border px-3 py-2.5 text-left text-sm leading-snug transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2">
+                    {option.label}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
         </ShakeOnError>
 
         {!isCommentVisible ? (
           <button
             type="button"
             onClick={() => setShowComment(true)}
-            className="text-muted-foreground hover:text-primary inline-flex cursor-pointer items-center gap-1.5 text-xs transition-colors"
+            className="text-muted-foreground hover:text-primary inline-flex min-h-9 cursor-pointer items-center gap-1.5 text-sm transition-colors"
           >
             <MessageSquarePlus className="text-primary/80 h-3.5 w-3.5" />
             <span>{form.comment.toggle}</span>
           </button>
         ) : (
-          <div className="animate-in fade-in slide-in-from-top-1 space-y-1.5 duration-200">
+          <div className="animate-in fade-in slide-in-from-top-1 space-y-1.5 duration-200 motion-reduce:animate-none">
             <div className="flex items-center justify-between gap-2">
               <Label
                 htmlFor="lead-comment"
                 className="text-muted-foreground text-xs"
               >
                 {form.comment.label}{' '}
-                <span className="opacity-60">{form.comment.optionalLabel}</span>
+                <span className="text-muted-foreground">
+                  {form.comment.optionalLabel}
+                </span>
               </Label>
               <div className="flex items-center gap-2">
                 {errors.comment?.message && (
                   <span
-                    className="text-destructive text-[11px] leading-4"
+                    className="text-destructive text-xs leading-4"
                     role="alert"
+                    id="lead-comment-error"
                   >
                     {errors.comment.message}
                   </span>
@@ -288,12 +294,15 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
               rows={2}
               placeholder={form.comment.placeholder}
               aria-invalid={Boolean(errors.comment)}
+              aria-describedby={
+                errors.comment ? 'lead-comment-error' : undefined
+              }
               {...register('comment')}
               className={cn(
-                'bg-background text-foreground placeholder:text-muted-foreground/50 w-full resize-none rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none',
+                'bg-background! text-foreground placeholder:text-muted-foreground w-full resize-none rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none',
                 errors.comment
-                  ? 'border-destructive focus-visible:ring-destructive/40'
-                  : 'border-border focus-visible:ring-ring',
+                  ? 'border-destructive! focus-visible:ring-destructive/40'
+                  : 'border-muted-foreground/80! focus-visible:ring-ring',
               )}
             />
           </div>
@@ -305,15 +314,18 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
           className="space-y-1"
         >
           <div className="flex items-start gap-2">
-            <span className="relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center">
+            <span className="relative mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
               <input
                 id="lead-consent"
                 type="checkbox"
                 {...register('consent')}
                 aria-invalid={Boolean(errors.consent)}
+                aria-describedby={
+                  errors.consent ? 'lead-consent-error' : undefined
+                }
                 className={cn(
-                  'peer bg-background checked:border-primary checked:bg-primary focus-visible:ring-ring/50 h-4 w-4 cursor-pointer appearance-none rounded border transition-colors focus-visible:ring-2 focus-visible:outline-none',
-                  errors.consent ? 'border-destructive' : 'border-border',
+                  'peer bg-background checked:border-primary! checked:bg-primary focus-visible:ring-ring/50 h-5 w-5 cursor-pointer appearance-none rounded border transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                  errors.consent ? 'border-destructive!' : 'border-muted-foreground/80!',
                 )}
               />
               <svg
@@ -327,7 +339,7 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
                 />
               </svg>
             </span>
-            <div className="text-muted-foreground text-[11px] leading-relaxed">
+            <div className="text-muted-foreground text-[13px] leading-relaxed">
               <label
                 htmlFor="lead-consent"
                 className="cursor-pointer select-none"
@@ -344,7 +356,11 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
               </Link>
             </div>
           </div>
-          <p className="text-destructive min-h-4 text-[11px] leading-4">
+          <p
+            id="lead-consent-error"
+            role={errors.consent ? 'alert' : undefined}
+            className="text-destructive min-h-4 text-xs leading-4"
+          >
             {errors.consent?.message ?? ''}
           </p>
         </ShakeOnError>
@@ -352,7 +368,7 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="bg-primary text-primary-foreground hover:bg-accent cta-shimmer h-11 w-full cursor-pointer text-base font-bold disabled:cursor-not-allowed"
+          className="bg-primary text-primary-foreground hover:bg-accent h-12 w-full cursor-pointer text-base font-bold disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <>
@@ -367,7 +383,7 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
           )}
         </Button>
 
-        <p className="text-muted-foreground text-center text-[11px]">
+        <p className="text-muted-foreground text-center text-xs">
           {form.footnote}
         </p>
       </form>

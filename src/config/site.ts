@@ -31,6 +31,6 @@ export const siteConfig = {
     status: 'Плательщик налога на профессиональный доход (НПД)',
     unp: 'AC2352491',
     privacyHref: '/privacy',
-    privacyLabel: 'Политика конфиденциальности',
+    privacyLabel: 'Политика в отношении обработки персональных данных',
   },
 } as const;

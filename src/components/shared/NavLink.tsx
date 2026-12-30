@@ -11,9 +11,16 @@ interface NavLinkProps {
   label: string;
   className?: string;
   onClick?: () => void;
+  active?: boolean;
 }
 
-export function NavLink({ href, label, className, onClick }: NavLinkProps) {
+export function NavLink({
+  href,
+  label,
+  className,
+  onClick,
+  active = false,
+}: NavLinkProps) {
   const pathname = usePathname();
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>): void => {
@@ -48,9 +55,11 @@ export function NavLink({ href, label, className, onClick }: NavLinkProps) {
     <Link
       href={href}
       onClick={handleClick}
+      aria-current={active ? 'location' : undefined}
       className={cn(
         'text-muted-foreground hover:text-primary focus-visible:ring-ring rounded-sm text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none',
         className,
+        active && 'text-primary!',
       )}
     >
       {label}

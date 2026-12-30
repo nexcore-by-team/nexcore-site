@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: 'Политика обработки персональных данных',
+  title: siteConfig.legal.privacyLabel,
   description:
-    'Политика обработки персональных данных сайта nexcore.by в соответствии с Законом Республики Беларусь № 99-З.',
+    'Политика в отношении обработки персональных данных сайта nexcore.by в соответствии с Законом Республики Беларусь № 99-З.',
 };
 
 export default function PrivacyPage() {
@@ -20,7 +21,7 @@ export default function PrivacyPage() {
       </Link>
 
       <h1 className="text-foreground text-3xl font-extrabold tracking-tight sm:text-4xl">
-        Политика обработки персональных данных
+        {siteConfig.legal.privacyLabel}
       </h1>
 
       <div className="text-muted-foreground mt-8 space-y-6 text-sm leading-relaxed">
@@ -41,7 +42,7 @@ export default function PrivacyPage() {
             <strong>Шахов Алексей Юрьевич</strong> (УНП: AC2352491, e-mail:{' '}
             <a
               href="mailto:hello.nexcoreby@gmail.com"
-              className="text-foreground underline transition-colors hover:text-primary"
+              className="text-foreground hover:text-primary underline transition-colors"
             >
               hello.nexcoreby@gmail.com
             </a>
@@ -60,6 +61,7 @@ export default function PrivacyPage() {
           <ul className="list-disc space-y-1 pl-5">
             <li>имя;</li>
             <li>номер телефона или никнейм в Telegram;</li>
+            <li>выбранный вид услуги;</li>
             <li>
               сведения о задаче (комментарий или ссылку на сайт, если указаны).
             </li>
@@ -75,14 +77,18 @@ export default function PrivacyPage() {
             3. Условия и сроки обработки
           </h2>
           <ul className="list-disc space-y-1 pl-5">
-          <li>
-  Обработка осуществляется с согласия пользователя, выраженного
-  путём установки соответствующего чекбокса при отправке формы на сайте.
-</li>
             <li>
-              Для оперативного уведомления оператора данные заявки передаются
-              через защищённый API мессенджера Telegram. Данные не продаются и
-              не передаются третьим лицам в рекламных целях.
+              Обработка осуществляется с согласия пользователя, выраженного
+              путём установки соответствующего чекбокса при отправке формы на
+              сайте.
+            </li>
+            <li>
+              Для уведомления оператора данные заявки передаются через Telegram
+              Bot API. Обработка посредством Telegram-ботов осуществляется на
+              серверах за пределами Республики Беларусь, что влечёт
+              трансграничную передачу персональных данных. В отдельных странах
+              возможны риски, связанные с отсутствием надлежащего уровня их
+              защиты.
             </li>
             <li>
               Персональные данные хранятся не дольше, чем этого требуют цели
@@ -95,28 +101,47 @@ export default function PrivacyPage() {
           <h2 className="text-foreground text-base font-bold">
             4. Права пользователя и отзыв согласия
           </h2>
+          <p>В соответствии со статьями 10–15 Закона пользователь вправе:</p>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>отозвать согласие в любое время;</li>
+            <li>
+              получить информацию об обработке своих данных в течение пяти
+              рабочих дней;
+            </li>
+            <li>
+              потребовать уточнения неполных, устаревших или неточных данных;
+            </li>
+            <li>
+              получить сведения о предоставлении своих данных третьим лицам один
+              раз в календарный год бесплатно;
+            </li>
+            <li>
+              потребовать прекращения обработки и удаления данных при отсутствии
+              правовых оснований для обработки;
+            </li>
+            <li>
+              обжаловать действия оператора в Национальный центр защиты
+              персональных данных Республики Беларусь и в суд.
+            </li>
+          </ul>
           <p>
-            Пользователь вправе в любое время отозвать согласие на обработку
-            данных, запросить информацию об их обработке, потребовать их
-            уточнения или удаления, направив обращение на электронную почту{' '}
+            Для отзыва согласия, уточнения данных, получения сведений об их
+            предоставлении третьим лицам и прекращения обработки применяются
+            сроки и условия, предусмотренные Законом (в частности,
+            пятнадцатидневный срок).
+          </p>
+          <p>
+            Заявления подаются в порядке статьи 14 Закона, а отзыв согласия
+            возможен также в форме, посредством которой оно было получено. По
+            вопросам обработки данных и порядка подачи заявлений можно связаться
+            с оператором по электронной почте{' '}
             <a
-              href="mailto:hello.nexcoreby@gmail.com"
-              className="text-foreground underline transition-colors hover:text-primary"
+              href={`mailto:${siteConfig.links.email}`}
+              className="text-foreground hover:text-primary underline transition-colors"
             >
-              hello.nexcoreby@gmail.com
-            </a>{' '}
-            или в Telegram{' '}
-            <a
-              href={"https://t.me/nexcoreby"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-foreground underline transition-colors hover:text-primary"
-            >
-              @nexcoreby
+              {siteConfig.links.email}
             </a>
-            . Запрос рассматривается в срок до 15 календарных дней.
-            Пользователь также вправе обжаловать действия оператора в
-            Национальный центр защиты персональных данных Республики Беларусь.
+            .
           </p>
         </section>
 

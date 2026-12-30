@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Send } from 'lucide-react';
 import { siteConfig } from '@/config/site';
-import { NavLink } from './NavLink';
+import { DesktopNav } from './DesktopNav';
 import { MobileNav } from './MobileNav';
 import { ScrollToSectionButton } from './ScrollToSectionButton';
 import { InstagramIcon } from '@/components/shared/icons/InstagramIcon';
@@ -13,19 +13,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <LogoLink priority />
 
-        <nav
-          aria-label="Основная навигация"
-          className="hidden flex-1 items-center justify-center gap-3 lg:flex xl:gap-6"
-        >
-          {siteConfig.navItems.map((item) => (
-            <NavLink
-              key={item.href}
-              href={item.href}
-              label={item.label}
-              className="inline-flex min-h-11 items-center whitespace-nowrap"
-            />
-          ))}
-        </nav>
+        <DesktopNav />
 
         <div className="flex items-center gap-2">
           <Link

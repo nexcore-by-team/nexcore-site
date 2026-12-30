@@ -3,7 +3,7 @@ import { ServicesGrid } from '@/components/sections/ServicesGrid';
 import { BenefitsSection } from '@/components/sections/BenefitsSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
 import { FaqSection } from '@/components/sections/FaqSection';
-import { CtaSection } from '@/components/sections/CtaSection';
+import { ContactSection } from '@/components/sections/ContactSection';
 import { SectionDivider } from '@/components/shared/SectionDivider';
 
 export default function Home() {
@@ -19,7 +19,7 @@ export default function Home() {
       <SectionDivider />
       <FaqSection />
       <SectionDivider />
-      <CtaSection />
+      <ContactSection />
       <SectionDivider />
     </main>
   );

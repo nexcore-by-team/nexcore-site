@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { FileCheck2, Palette, Send, ShieldCheck } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { LeadForm } from '@/components/shared/LeadForm';
 import { heroContent } from '@/config/hero';
 import { ScrollToSectionButton } from '@/components/shared/ScrollToSectionButton';
 
@@ -13,7 +12,7 @@ const trustIcons = {
 } as const;
 
 export function HeroSection() {
-  const { badge, title, description, buttons, trustItems, form } = heroContent;
+  const { badge, title, description, buttons, trustItems } = heroContent;
 
   return (
     <section className="bg-background relative overflow-hidden py-16 lg:py-24">
@@ -21,7 +20,7 @@ export function HeroSection() {
       <div className="bg-primary/10 pointer-events-none absolute top-1/4 -left-24 -z-10 h-[420px] w-[420px] rounded-full blur-[120px]" />
       <div className="bg-primary/15 pointer-events-none absolute top-1/3 -right-24 -z-10 h-[420px] w-[420px] rounded-full blur-[130px]" />
 
-      <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 xl:gap-16">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div>
           <div className="border-border bg-card/90 text-muted-foreground mb-6 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-wide sm:text-xs">
             <span className="shadow-dot bg-primary h-1.5 w-1.5 rounded-full" />
@@ -73,18 +72,6 @@ export function HeroSection() {
                 </div>
               );
             })}
-          </div>
-        </div>
-
-        <div className="mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none">
-          <div className="relative">
-            <div className="from-primary/25 absolute -inset-1 rounded-2xl bg-gradient-to-br via-transparent to-transparent blur-xl" />
-            <div
-              id="contact"
-              className="shadow-glow border-border bg-card relative scroll-mt-24 rounded-2xl border p-5 sm:p-6"
-            >
-              <LeadForm title={form.title} subtitle={form.subtitle} />
-            </div>
           </div>
         </div>
       </div>

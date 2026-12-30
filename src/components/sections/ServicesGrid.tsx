@@ -2,63 +2,71 @@ import { Check, Clock } from 'lucide-react';
 
 import { ScrollToContactButton } from '@/components/shared/ScrollToContactButton';
 import { servicesContent, type ServiceTariff } from '@/config/services';
-import { cn } from '@/lib/utils';
-import { SpotlightOverlay } from '@/components/shared/SpotlightOverlay';
 
-function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
+function ServiceRow({
+  tariff,
+  index,
+}: {
+  tariff: ServiceTariff;
+  index: number;
+}) {
   return (
     <article
-      className={cn(
-        'group bg-card hover:border-primary/50 relative flex h-full flex-col rounded-2xl border p-6 transition-colors sm:p-8 lg:p-6 xl:p-8',
-        tariff.featured
-          ? 'shadow-glow border-primary/50 from-primary/10 via-card to-card bg-gradient-to-b'
-          : 'border-border',
-      )}
+      aria-labelledby={`service-${tariff.id}-title`}
+      className="border-border grid gap-6 border-t py-9 sm:py-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.2fr)_minmax(0,0.78fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6 xl:gap-x-14"
     >
-      <SpotlightOverlay intensity={tariff.featured ? 0.06 : 0.1} />
-
-      {tariff.featured && (
-        <span className="border-primary/50 bg-background text-primary absolute -top-3 left-6 z-10 rounded-full border px-3 py-1 font-mono text-[11px] tracking-wide">
-          {servicesContent.featuredBadge}
-        </span>
-      )}
-
-      <h3 className="text-foreground relative text-xl font-bold tracking-tight lg:text-lg xl:text-[19px]">
-        {tariff.title}
-      </h3>
-
-      <div className="relative mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-2 xl:gap-x-3">
-        <p className="text-primary text-2xl font-extrabold tracking-tight whitespace-nowrap sm:text-3xl lg:text-[26px] xl:text-3xl">
-          {servicesContent.pricePrefix}{' '}
-          {tariff.priceFrom.toLocaleString('ru-RU')}{' '}
-          <span className="text-sm font-semibold xl:text-base">
-            {tariff.currency}
+      <div className="lg:row-span-2">
+        <div className="mb-5 flex flex-wrap items-center gap-4">
+          <span
+            aria-hidden="true"
+            className="text-primary font-mono text-xs tracking-widest"
+          >
+            / {String(index + 1).padStart(2, '0')}
           </span>
-        </p>
-        <span className="border-border bg-background text-muted-foreground inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs whitespace-nowrap">
-          <Clock aria-hidden="true" className="text-primary h-3.5 w-3.5" />
-          {tariff.duration}
-        </span>
-      </div>
-
-      <div className="relative mt-6">
-        <p className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
-          {servicesContent.audienceLabel}
-        </p>
-        <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed lg:min-h-[4.5rem]">
+          {tariff.featured && (
+            <span className="bg-primary/10 text-primary rounded-full px-3 py-1 text-xs font-semibold">
+              {servicesContent.featuredBadge}
+            </span>
+          )}
+        </div>
+        <h3
+          id={`service-${tariff.id}-title`}
+          className="text-foreground max-w-sm text-[clamp(1.55rem,2.6vw,2rem)] leading-tight font-semibold tracking-[-0.035em]"
+        >
+          {tariff.title}
+        </h3>
+        <p className="text-muted-foreground mt-4 max-w-sm text-base leading-relaxed">
           {tariff.audience}
         </p>
       </div>
 
-      <div className="relative mt-6 flex-1">
-        <p className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
+      <div className="lg:col-start-3 lg:row-start-1">
+        <p className="text-foreground flex flex-wrap items-baseline gap-2 leading-none">
+          <span className="text-muted-foreground text-base">
+            {servicesContent.pricePrefix}
+          </span>
+          <span className="text-[clamp(2.4rem,3.5vw,3rem)] font-semibold tracking-[-0.06em] tabular-nums">
+            {tariff.priceFrom.toLocaleString('ru-RU')}
+          </span>
+          <span className="text-muted-foreground text-base font-semibold">
+            {tariff.currency}
+          </span>
+        </p>
+        <span className="text-muted-foreground mt-3 inline-flex items-center gap-2 text-sm">
+          <Clock aria-hidden="true" className="text-primary h-4 w-4" />
+          {tariff.duration}
+        </span>
+      </div>
+
+      <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-0.5">
+        <p className="text-muted-foreground mb-4 font-mono text-xs tracking-widest uppercase">
           {servicesContent.includesLabel}
         </p>
-        <ul className="mt-3 space-y-2">
+        <ul className="space-y-2.5">
           {tariff.includes.map((item) => (
             <li
               key={item}
-              className="text-muted-foreground flex gap-2 text-sm leading-relaxed"
+              className="text-foreground flex items-start gap-3 text-sm leading-relaxed sm:text-[15px]"
             >
               <Check
                 aria-hidden="true"
@@ -70,7 +78,7 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
         </ul>
       </div>
 
-      <div className="relative mt-auto pt-8">
+      <div className="mt-1 lg:col-start-3 lg:row-start-2 lg:mt-0 lg:self-end">
         <ScrollToContactButton
           label={tariff.cta}
           highlighted={tariff.featured}
@@ -87,34 +95,33 @@ export function ServicesGrid() {
   return (
     <section
       aria-labelledby="services-title"
-      className="bg-background py-16 lg:py-24"
+      className="section-light bg-background text-foreground py-16 lg:py-24"
     >
       <div
         id="services"
         className="mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6 lg:scroll-mt-24"
       >
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="border-border bg-card/80 text-muted-foreground mb-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-wide sm:text-xs">
-            <span className="shadow-dot bg-primary h-1.5 w-1.5 rounded-full" />
-            {badge}
+        <div className="mb-10 grid items-end gap-5 lg:mb-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div>
+            <p className="text-primary mb-5 font-mono text-xs tracking-[0.15em]">
+              {badge}
+            </p>
+            <h2
+              id="services-title"
+              className="text-foreground text-[clamp(2.4rem,5vw,4rem)] leading-[1.05] font-semibold tracking-[-0.045em]"
+            >
+              {title.prefix}
+              <span className="text-primary">{title.accent}</span>
+            </h2>
           </div>
-
-          <h2
-            id="services-title"
-            className="text-foreground text-3xl font-extrabold tracking-tight sm:text-4xl"
-          >
-            {title.prefix}
-            <span className="text-primary">{title.accent}</span>
-          </h2>
-
-          <p className="text-muted-foreground mt-4 text-base leading-relaxed">
+          <p className="text-muted-foreground max-w-md text-base leading-relaxed sm:text-lg lg:pb-1">
             {description}
           </p>
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-lg grid-cols-1 gap-8 lg:max-w-none lg:grid-cols-3 lg:gap-6">
-          {tariffs.map((tariff) => (
-            <ServiceCard key={tariff.id} tariff={tariff} />
+        <div className="border-border border-b">
+          {tariffs.map((tariff, index) => (
+            <ServiceRow key={tariff.id} tariff={tariff} index={index} />
           ))}
         </div>
       </div>

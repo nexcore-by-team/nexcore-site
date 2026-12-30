@@ -47,6 +47,8 @@ export function useHeroCore() {
       targetMorph = 0;
     let hovered = false;
     let touchUntil = 0;
+    let touchPulseUntil = 0;
+    let touchPointerId: number | null = null;
     let brand = 0;
     let hover = 0;
 
@@ -129,8 +131,10 @@ export function useHeroCore() {
         pointerX += (targetX - pointerX) * ease;
         pointerY += (targetY - pointerY) * ease;
         morph += (targetMorph - morph) * ease;
-        const active = hovered || now < touchUntil;
-        hover += ((active ? 1 : 0) - hover) * ease;
+        const touching = touchPointerId !== null;
+        const active = hovered || touching || now < touchUntil;
+        const repelling = hovered || touching || now < touchPulseUntil;
+        hover += ((repelling ? 1 : 0) - hover) * ease;
         // Linear travel keeps the scatter/assembly phase visible in both directions.
         const step = delta * (active ? 1 / 1.05 : 1 / 1.2);
         brand = active ? Math.min(1, brand + step) : Math.max(0, brand - step);
@@ -161,20 +165,47 @@ export function useHeroCore() {
       else if (rendered && !failed) setReady(true);
       sync();
     };
-    const onMove = (event: PointerEvent): void => {
-      if (event.pointerType === 'touch') return;
-      hovered = true;
+    const updatePointer = (event: PointerEvent): void => {
       const rect = host.getBoundingClientRect();
-      targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-      targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const clamp = (value: number): number => Math.max(-1, Math.min(1, value));
+      targetX = clamp(((event.clientX - rect.left) / rect.width - 0.5) * 2);
+      targetY = clamp(((event.clientY - rect.top) / rect.height - 0.5) * 2);
     };
-    const onLeave = (): void => {
+    const onMove = (event: PointerEvent): void => {
+      if (event.pointerType === 'touch') {
+        if (event.pointerId === touchPointerId) updatePointer(event);
+        return;
+      }
+      hovered = true;
+      updatePointer(event);
+    };
+    const onLeave = (event: PointerEvent): void => {
+      // Touch pointerleave follows pointerup; preserve the exact tap position.
+      if (event.pointerType === 'touch') return;
       hovered = false;
       targetX = targetY = 0;
     };
-    const onTouch = (event: PointerEvent): void => {
-      // Pointerup does not fire after a cancelled scroll gesture.
-      if (event.pointerType === 'touch') touchUntil = performance.now() + 2800;
+    const onTouchStart = (event: PointerEvent): void => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      touchPointerId = event.pointerId;
+      updatePointer(event);
+      // Do not interpolate from the center or a previous tap on touch start.
+      pointerX = targetX;
+      pointerY = targetY;
+    };
+    const onTouchEnd = (event: PointerEvent): void => {
+      if (event.pointerId !== touchPointerId) return;
+      updatePointer(event);
+      touchPointerId = null;
+      const now = performance.now();
+      touchUntil = now + 2800;
+      touchPulseUntil = now + 750;
+    };
+    const onTouchCancel = (event: PointerEvent): void => {
+      if (event.pointerId !== touchPointerId) return;
+      touchPointerId = null;
+      touchPulseUntil = 0;
     };
     const onContextLost = (event: Event): void => {
       event.preventDefault();
@@ -206,7 +237,9 @@ export function useHeroCore() {
     document.addEventListener('visibilitychange', sync);
     host.addEventListener('pointerenter', onMove);
     host.addEventListener('pointermove', onMove);
-    host.addEventListener('pointerup', onTouch);
+    host.addEventListener('pointerdown', onTouchStart);
+    host.addEventListener('pointerup', onTouchEnd);
+    host.addEventListener('pointercancel', onTouchCancel);
     host.addEventListener('pointerleave', onLeave);
     canvas.addEventListener('webglcontextlost', onContextLost);
     canvas.addEventListener('webglcontextrestored', onContextRestored);
@@ -219,7 +252,9 @@ export function useHeroCore() {
       document.removeEventListener('visibilitychange', sync);
       host.removeEventListener('pointerenter', onMove);
       host.removeEventListener('pointermove', onMove);
-      host.removeEventListener('pointerup', onTouch);
+      host.removeEventListener('pointerdown', onTouchStart);
+      host.removeEventListener('pointerup', onTouchEnd);
+      host.removeEventListener('pointercancel', onTouchCancel);
       host.removeEventListener('pointerleave', onLeave);
       canvas.removeEventListener('webglcontextlost', onContextLost);
       canvas.removeEventListener('webglcontextrestored', onContextRestored);

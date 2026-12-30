@@ -26,6 +26,30 @@
   --radius: 0.75rem;
 }
 
+/* Local light palette. Other sections retain the default dark theme. */
+.section-light {
+  color-scheme: light;
+  --background: #f4f4f1;
+  --foreground: #161b1d;
+  --card: #ffffff;
+  --card-foreground: #161b1d;
+  --popover: #ffffff;
+  --popover-foreground: #161b1d;
+  --primary: #006d78;
+  --primary-foreground: #ffffff;
+  --secondary: #e7eae7;
+  --secondary-foreground: #161b1d;
+  --muted: #e8ebe8;
+  --muted-foreground: #505b60;
+  --accent: #00545d;
+  --accent-foreground: #ffffff;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #cbd0cd;
+  --input: #bfc6c3;
+  --ring: #006d78;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

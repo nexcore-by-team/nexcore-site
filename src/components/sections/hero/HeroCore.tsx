@@ -14,7 +14,7 @@ export function HeroCore() {
       data-quality={ready ? level : 'static'}
       className={cn(
         'relative mx-auto aspect-square w-full max-w-[19rem] select-none sm:max-w-[34rem]',
-        ready && 'cursor-crosshair',
+        ready && 'cursor-crosshair [touch-action:pan-y_pinch-zoom]',
       )}
     >
       <div className="bg-primary/5 pointer-events-none absolute inset-[18%] rounded-full blur-[90px]" />

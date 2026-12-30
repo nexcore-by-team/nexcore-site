@@ -58,10 +58,24 @@ export async function submitLeadAction(
   const chatId = process.env.TELEGRAM_CHAT_ID;
 
   if (!token || !chatId) {
+    if (process.env.NODE_ENV === 'production') {
+      console.error(
+        '[NEXCORE LEAD] Telegram credentials are not configured. Lead was not sent.',
+        { leadId },
+      );
+
+      return {
+        success: false,
+        message:
+          'Не удалось отправить заявку. Напишите нам в Telegram напрямую.',
+      };
+    }
+
     console.info('[NEXCORE LEAD - TEST MODE]\n' + text);
+
     return {
       success: true,
-      message: 'Заявка принята (тестовый режим без Telegram).',
+      message: 'Тестовая заявка принята локально.',
       leadId,
     };
   }

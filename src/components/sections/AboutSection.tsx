@@ -30,9 +30,9 @@ export function AboutSection() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_25%_50%,rgba(0,240,255,0.065),transparent_60%)]"
       />
       <div
-        className="mx-auto grid w-full max-w-6xl items-start gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-x-20 lg:gap-y-5"
+        className="mx-auto grid w-full max-w-6xl items-start gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-x-20"
       >
-        <div className="order-2 lg:order-1 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+        <div>
           <figure className="relative mx-auto max-w-[430px] lg:mx-0">
             <div className="relative overflow-hidden rounded-sm border border-white/10">
               <Image
@@ -43,35 +43,27 @@ export function AboutSection() {
                 className="aspect-square h-auto w-full object-cover"
               />
             </div>
-            <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2 border-b border-white/15 pb-4">
-              <span className="text-foreground text-base font-medium">
+            <figcaption className="mt-5 border-b border-white/15 pb-5">
+              <p className="text-foreground text-[clamp(1.45rem,3vw,1.75rem)] leading-tight font-semibold tracking-tight">
                 {name}
-              </span>
-              <span className="text-muted-foreground font-mono text-[11px] tracking-widest">
-                NEXCORE / РАЗРАБОТКА
-              </span>
+              </p>
+              <p className="text-primary mt-2 text-sm font-medium sm:text-base">
+                {role}
+              </p>
             </figcaption>
           </figure>
         </div>
 
-        <div className="order-1 lg:order-2 lg:col-start-2 lg:row-start-1">
+        <div>
           <p className="text-primary mb-5 font-mono text-xs tracking-[0.15em]">
             {badge}
           </p>
           <h2
             id="about-title"
-            className="text-foreground text-[clamp(2.4rem,5vw,3.75rem)] leading-[1.05] font-semibold tracking-[-0.045em]"
+            className="text-foreground max-w-xl text-balance text-[clamp(1.95rem,3.5vw,2.85rem)] leading-[1.12] font-semibold tracking-[-0.035em]"
           >
-            {name}
-          </h2>
-          <p className="text-primary mt-3 text-sm font-medium sm:text-base">
-            {role}
-          </p>
-        </div>
-        <div className="order-3 lg:col-start-2 lg:row-start-2">
-          <p className="text-foreground max-w-xl text-xl leading-snug font-medium tracking-tight sm:text-2xl">
             {statement}
-          </p>
+          </h2>
           <p className="text-muted-foreground mt-4 max-w-xl text-base leading-relaxed">
             {description}
           </p>
@@ -83,9 +75,9 @@ export function AboutSection() {
             <ul className="mt-4 grid gap-5 sm:grid-cols-2">
               {expertise.map((item) => (
                 <li key={item.title}>
-                  <p className="text-primary text-2xl font-semibold tracking-tight">
+                  <h3 className="text-primary text-2xl font-semibold tracking-tight">
                     {item.title}
-                  </p>
+                  </h3>
                   <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
                     {item.description}
                   </p>

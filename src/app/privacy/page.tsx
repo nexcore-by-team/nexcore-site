@@ -2,12 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { siteConfig } from '@/config/site';
+import { createPageMetadata } from '@/config/seo';
 
-export const metadata: Metadata = {
-  title: siteConfig.legal.privacyLabel,
-  description:
-    'Политика в отношении обработки персональных данных сайта nexcore.by в соответствии с Законом Республики Беларусь № 99-З.',
-};
+export function generateMetadata(): Metadata {
+  return createPageMetadata({
+    title: `${siteConfig.legal.privacyLabel} | NEXCORE`,
+    description:
+      'Политика в отношении обработки персональных данных сайта nexcore.by.',
+    path: siteConfig.legal.privacyHref,
+    index: false,
+  });
+}
 
 export default function PrivacyPage() {
   return (

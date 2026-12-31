@@ -15,7 +15,7 @@
   --secondary: #1f2430;
   --secondary-foreground: #fafafa;
   --muted: #161a23;
-  --muted-foreground: #9ca3af;
+  --muted-foreground: #b0b8c3;
   --accent: #00b8d4;
   --accent-foreground: #000000;
   --destructive: #ef4444;
@@ -225,25 +225,6 @@ body {
     display: none;
   }
 }
-
-/* Optional one-time entrance treatment. The server-rendered content is always
-   present; without JavaScript or with reduced motion it remains fully static. */
-@media (prefers-reduced-motion: no-preference) {
-  .scroll-reveal {
-    opacity: 1;
-    transform: translateY(0);
-    transition:
-      opacity 650ms ease-out,
-      transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .scroll-reveal.scroll-reveal-pending {
-    opacity: 0.68;
-    transform: translateY(24px);
-    transition: none;
-  }
-}
-
 
 /* Anchor the background boundary, not an inner column with variable padding. */
 .section-anchor {

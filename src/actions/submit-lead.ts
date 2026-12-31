@@ -67,7 +67,7 @@ export async function submitLeadAction(
       return {
         success: false,
         message:
-          'Не удалось отправить заявку. Напишите нам в Telegram напрямую.',
+          'Не удалось отправить заявку. Напишите в Telegram напрямую.',
       };
     }
 
@@ -99,13 +99,13 @@ export async function submitLeadAction(
       return {
         success: false,
         message:
-          'Не удалось отправить заявку. Напишите нам в Telegram напрямую.',
+          'Не удалось отправить заявку. Напишите в Telegram напрямую.',
       };
     }
 
     return {
       success: true,
-      message: 'Заявка отправлена! Свяжемся с вами в ближайшее время.',
+      message: 'Заявка отправлена.',
       leadId,
     };
   } catch (error) {

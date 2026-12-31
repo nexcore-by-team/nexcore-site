@@ -41,10 +41,25 @@ export function createCoreRenderer(
     alpha: true,
     antialias: false,
     depth: false,
+    // Avoid expensive software rendering or unavailable hardware acceleration.
+    failIfMajorPerformanceCaveat: true,
     powerPreference: 'low-power',
     premultipliedAlpha: true,
   });
   if (!gl) return null;
+
+  // Some browsers allow software WebGL despite the caveat flag. Avoid
+  // compiling shaders on the CPU-only renderer; keep the static core instead.
+  const rendererInfo = gl.getExtension('WEBGL_debug_renderer_info');
+  const rendererName: unknown = gl.getParameter(
+    rendererInfo?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER,
+  );
+  if (
+    typeof rendererName === 'string' &&
+    /swiftshader|llvmpipe|softpipe|software rasterizer|microsoft basic render driver/i.test(rendererName)
+  ) {
+    return null;
+  }
 
   let vertex: WebGLShader | null = null;
   let fragment: WebGLShader | null = null;

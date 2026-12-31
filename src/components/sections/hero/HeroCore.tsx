@@ -23,15 +23,17 @@ export function HeroCore() {
         alt=""
         width={640}
         height={640}
-        unoptimized
+        sizes="(min-width: 1200px) 544px, (min-width: 1024px) 48vw, (min-width: 640px) 544px, 304px"
+        loading="eager"
+        fetchPriority="high"
         className={cn(
-          'pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-500 motion-reduce:transition-none',
+          'pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-500 motion-reduce:opacity-100! motion-reduce:transition-none',
           ready ? 'opacity-0' : 'opacity-100',
         )}
       />
       <canvas
         ref={canvasRef}
-        className="pointer-events-none absolute inset-0 h-full w-full"
+        className="pointer-events-none absolute inset-0 h-full w-full motion-reduce:opacity-0!"
         style={{ opacity: ready ? 1 : 0 }}
       />
     </div>

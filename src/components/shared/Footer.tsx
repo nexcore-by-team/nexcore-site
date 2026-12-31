@@ -22,7 +22,7 @@ export function Footer() {
               Дизайн, разработка и SEO для бизнеса.
             </p>
             <p className="text-muted-foreground mt-4 text-sm">
-              Минск, Беларусь · Работаем удалённо
+              Минск, Беларусь · Удалённая работа
             </p>
           </div>
 

@@ -27,6 +27,8 @@ export function useHeroCore() {
       return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let renderer: CoreRenderer | null = null;
+    let idleHandle: number | null = null;
+    let startTimeout: number | null = null;
     let raf = 0,
       lastDraw = 0,
       lastFrame = 0,
@@ -54,6 +56,9 @@ export function useHeroCore() {
 
     const stop = (): void => {
       cancelAnimationFrame(raf);
+      if (idleHandle !== null) window.cancelIdleCallback(idleHandle);
+      if (startTimeout !== null) window.clearTimeout(startTimeout);
+      idleHandle = startTimeout = null;
       raf = 0;
       lastDraw = lastFrame = sampled = elapsed = 0;
       warmup = 20;
@@ -110,7 +115,11 @@ export function useHeroCore() {
 
     const tick = (now: number): void => {
       raf = 0;
-      if (!visible || document.hidden || reduced.matches || failed) return;
+      if (reduced.matches) {
+        setReady(false);
+        return;
+      }
+      if (!visible || document.hidden || failed) return;
       if (!renderer) {
         renderer = createCoreRenderer(canvas, quality[current].particles);
         if (!renderer) {
@@ -156,9 +165,29 @@ export function useHeroCore() {
     };
 
     const sync = (): void => {
-      if (visible && !document.hidden && !reduced.matches && !failed) {
-        if (!raf) raf = requestAnimationFrame(tick);
-      } else stop();
+      if (!visible || document.hidden || reduced.matches || failed) {
+        stop();
+        return;
+      }
+      if (raf || idleHandle !== null || startTimeout !== null) return;
+      if (renderer) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+
+      // The static hero is already visible. Give hydration, image decoding and
+      // input a chance to finish before allocating the WebGL resources.
+      const start = (): void => {
+        idleHandle = startTimeout = null;
+        if (visible && !document.hidden && !reduced.matches && !failed && !raf) {
+          raf = requestAnimationFrame(tick);
+        }
+      };
+      if (typeof window.requestIdleCallback === 'function') {
+        idleHandle = window.requestIdleCallback(start, { timeout: 800 });
+      } else {
+        startTimeout = window.setTimeout(start, 120);
+      }
     };
     const onMotion = (): void => {
       if (reduced.matches) setReady(false);

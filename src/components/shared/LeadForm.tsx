@@ -110,7 +110,7 @@ export function LeadForm({ title, subtitle }: LeadFormProps) {
     } catch (error) {
       console.error('submitLeadAction failed:', error);
       toast.error(
-        'Ошибка сети. Попробуйте ещё раз или напишите нам в Telegram.',
+        'Ошибка сети. Попробуйте ещё раз или напишите в Telegram.',
       );
     }
   };

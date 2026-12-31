@@ -1,9 +1,7 @@
 import {
   Code2,
-  MessagesSquare,
   Palette,
   Search,
-  ShieldCheck,
   Target,
 } from 'lucide-react';
 
@@ -18,8 +16,6 @@ const benefitIcons = {
   palette: Palette,
   code: Code2,
   seo: Search,
-  shield: ShieldCheck,
-  users: MessagesSquare,
 } as const satisfies Record<BenefitIcon, typeof Code2>;
 
 function BenefitItemView({

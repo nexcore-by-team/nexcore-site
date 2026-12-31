@@ -1,4 +1,4 @@
-import { ArrowDown, FileCheck2, Palette, ShieldCheck } from 'lucide-react';
+import { ArrowDown, FileCheck2, MessagesSquare, ShieldCheck } from 'lucide-react';
 
 import { heroContent } from '@/config/hero';
 import { siteConfig } from '@/config/site';
@@ -6,7 +6,7 @@ import { ScrollToSectionButton } from '@/components/shared/ScrollToSectionButton
 import { HeroCore } from './hero/HeroCore';
 
 const trustIcons = {
-  palette: Palette,
+  message: MessagesSquare,
   shield: ShieldCheck,
   file: FileCheck2,
 } as const;
@@ -30,11 +30,8 @@ export function HeroSection() {
             {badge}
           </p>
           <h1 className="text-foreground text-[clamp(2.35rem,5.1vw,3.65rem)] leading-[1.06] font-semibold tracking-[-0.045em]">
-            {title.prefix}
-            {title.accent1}
-            {title.middle}
-            {title.beforeAccent2}
-            <span className="text-primary block">{title.accent2}</span>
+            {title.prefix}{' '}
+            <span className="text-primary block">{title.accent}</span>
           </h1>
           <p className="text-muted-foreground mt-4 max-w-lg text-base leading-relaxed sm:mt-6 sm:text-lg">
             {description}

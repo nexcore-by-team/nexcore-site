@@ -18,19 +18,34 @@ export function HeroCore() {
       )}
     >
       <div className="bg-primary/5 pointer-events-none absolute inset-[18%] rounded-full blur-[90px]" />
-      <Image
-        src="/hero-core.webp"
-        alt=""
-        width={640}
-        height={640}
-        sizes="(min-width: 1200px) 544px, (min-width: 1024px) 48vw, (min-width: 640px) 544px, 304px"
-        loading="eager"
-        fetchPriority="high"
-        className={cn(
-          'pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-500 motion-reduce:opacity-100! motion-reduce:transition-none',
-          ready ? 'opacity-0' : 'opacity-100',
-        )}
-      />
+      {/* Pre-encoded opaque images blend into the dark hero without a costly
+          alpha channel or runtime resizing. WebGL remains independent. */}
+      <picture>
+        <source
+          media="(max-width: 639px)"
+          type="image/avif"
+          srcSet="/hero-core-mobile.avif"
+        />
+        <source
+          media="(max-width: 639px)"
+          type="image/webp"
+          srcSet="/hero-core-mobile.webp"
+        />
+        <source type="image/avif" srcSet="/hero-core-desktop.avif" />
+        <Image
+          src="/hero-core-desktop.webp"
+          alt=""
+          width={640}
+          height={640}
+          unoptimized
+          loading="eager"
+          fetchPriority="high"
+          className={cn(
+            'pointer-events-none absolute inset-0 h-full w-full object-contain mix-blend-screen transition-opacity duration-500 motion-reduce:opacity-100! motion-reduce:transition-none',
+            ready ? 'opacity-0' : 'opacity-100',
+          )}
+        />
+      </picture>
       <canvas
         ref={canvasRef}
         className="pointer-events-none absolute inset-0 h-full w-full motion-reduce:opacity-0!"

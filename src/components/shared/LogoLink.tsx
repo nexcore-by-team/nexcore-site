@@ -32,6 +32,7 @@ export function LogoLink({ priority = false }: { priority?: boolean }) {
   return (
     <Link
       href="/"
+      prefetch={pathname === '/' ? false : undefined}
       onClick={handleClick}
       aria-label={`${siteConfig.name} — на главную`}
       className="focus-visible:ring-ring inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-sm focus-visible:ring-2 focus-visible:outline-none"

@@ -54,6 +54,7 @@ export function NavLink({
   return (
     <Link
       href={href}
+      prefetch={href.startsWith('/#') ? false : undefined}
       onClick={handleClick}
       aria-current={active ? 'location' : undefined}
       className={cn(

@@ -60,16 +60,16 @@ export function BenefitsSection() {
 
   return (
     <section
+      id="benefits"
       aria-labelledby="benefits-title"
-      className="bg-background relative isolate py-16 lg:py-24"
+      className="section-anchor bg-background relative isolate py-16 lg:py-24"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_10%_40%,color-mix(in_oklab,var(--primary)_5%,transparent),transparent_52%)]"
       />
       <div
-        id="benefits"
-        className="mx-auto grid max-w-6xl scroll-mt-20 items-start gap-10 px-4 sm:px-6 lg:scroll-mt-24 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)] lg:gap-16"
+        className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)] lg:gap-16"
       >
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="text-primary mb-5 font-mono text-xs tracking-[0.15em]">

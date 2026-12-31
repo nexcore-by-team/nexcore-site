@@ -1,4 +1,4 @@
-import { FileCheck2, Palette, ShieldCheck } from 'lucide-react';
+import { ArrowDown, FileCheck2, Palette, ShieldCheck } from 'lucide-react';
 
 import { heroContent } from '@/config/hero';
 import { siteConfig } from '@/config/site';
@@ -15,12 +15,12 @@ export function HeroSection() {
   const { badge, title, description, buttons, trustItems } = heroContent;
 
   return (
-    <section className="bg-background relative isolate overflow-hidden py-8 sm:py-16 lg:py-16 xl:py-20">
+    <section className="hero-screen bg-background relative isolate overflow-hidden py-8 sm:py-16 lg:py-16 xl:py-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_50%,color-mix(in_oklab,var(--primary)_6%,transparent),transparent_55%)]"
       />
-      <div className="mx-auto grid max-w-6xl items-center gap-4 px-4 sm:px-6 lg:min-h-[32rem] lg:grid-cols-[1.04fr_1fr] lg:gap-8">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-4 px-4 sm:px-6 lg:flex-1 lg:grid-cols-[1.04fr_1fr] lg:gap-8">
         <div className="relative z-10 max-w-xl">
           <p className="text-muted-foreground mb-4 flex items-center gap-3 font-mono text-[11px] tracking-[0.15em] sm:mb-6 sm:text-xs">
             <span
@@ -70,6 +70,13 @@ export function HeroSection() {
         </div>
         <HeroCore />
       </div>
+      <a
+        href="#services"
+        className="text-muted-foreground hover:text-primary focus-visible:ring-ring mx-auto hidden min-h-11 items-center gap-2 rounded-sm px-3 font-mono text-xs tracking-wider transition-colors focus-visible:ring-2 focus-visible:outline-none lg:inline-flex"
+      >
+        Листайте вниз
+        <ArrowDown aria-hidden="true" className="text-primary h-4 w-4" />
+      </a>
     </section>
   );
 }

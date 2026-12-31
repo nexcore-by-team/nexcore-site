@@ -94,12 +94,12 @@ export function ServicesGrid() {
 
   return (
     <section
+      id="services"
       aria-labelledby="services-title"
-      className="section-light bg-background text-foreground py-16 lg:py-24"
+      className="section-anchor section-light bg-background text-foreground py-16 lg:py-24"
     >
       <div
-        id="services"
-        className="mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6 lg:scroll-mt-24"
+        className="mx-auto max-w-6xl px-4 sm:px-6"
       >
         <div className="mb-10 grid items-end gap-5 lg:mb-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>

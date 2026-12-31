@@ -21,16 +21,16 @@ export function AboutSection() {
 
   return (
     <section
+      id="about"
       aria-labelledby="about-title"
-      className="relative isolate overflow-hidden bg-[#0a1011] py-16 lg:py-24"
+      className="section-anchor chapter-screen relative isolate overflow-hidden bg-[#0a1011] py-16 lg:py-24"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_25%_50%,rgba(0,240,255,0.065),transparent_60%)]"
       />
       <div
-        id="about"
-        className="mx-auto grid max-w-6xl scroll-mt-20 items-start gap-8 px-4 sm:px-6 lg:scroll-mt-24 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-x-20 lg:gap-y-5"
+        className="mx-auto grid w-full max-w-6xl items-start gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-x-20 lg:gap-y-5"
       >
         <div className="order-2 lg:order-1 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <figure className="relative mx-auto max-w-[430px] lg:mx-0">

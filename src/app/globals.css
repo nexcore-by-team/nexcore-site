@@ -24,6 +24,7 @@
   --input: #1f2430;
   --ring: #00f0ff;
   --radius: 0.75rem;
+  --site-header-height: calc(4rem + 1px);
 }
 
 /* Local light palette. Other sections retain the default dark theme. */
@@ -240,5 +241,42 @@ body {
     opacity: 0.68;
     transform: translateY(24px);
     transition: none;
+  }
+}
+
+
+/* Anchor the background boundary, not an inner column with variable padding. */
+.section-anchor {
+  scroll-margin-top: var(--site-header-height);
+}
+
+.contact-anchor {
+  scroll-margin-top: calc(var(--site-header-height) + 1rem);
+}
+
+@media (min-width: 1024px) {
+  /* The form starts after the contact section's 6rem top padding. */
+  .contact-anchor {
+    scroll-margin-top: calc(var(--site-header-height) + 6rem);
+  }
+
+  /* Allow long content or short screens to grow naturally. */
+  .hero-screen,
+  .chapter-screen {
+    min-height: calc(100svh - var(--site-header-height));
+  }
+
+  .hero-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding-block: clamp(2rem, 5svh, 5rem) 1.5rem;
+  }
+
+  .chapter-screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
   }
 }

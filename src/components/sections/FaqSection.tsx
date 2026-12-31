@@ -41,12 +41,12 @@ export function FaqSection() {
 
   return (
     <section
+      id="faq"
       aria-labelledby="faq-title"
-      className="section-light bg-background text-foreground py-16 lg:py-24"
+      className="section-anchor section-light bg-background text-foreground py-16 lg:py-24"
     >
       <div
-        id="faq"
-        className="mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6 lg:scroll-mt-24"
+        className="mx-auto max-w-6xl px-4 sm:px-6"
       >
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-primary mb-5 font-mono text-xs tracking-[0.15em]">

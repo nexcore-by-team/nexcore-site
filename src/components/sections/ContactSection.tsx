@@ -80,7 +80,7 @@ export function ContactSection() {
 
         <div
           id="contact"
-          className="section-light border-border bg-card text-foreground mx-auto w-full max-w-xl min-w-0 scroll-mt-24 rounded-2xl border p-5 shadow-[0_18px_60px_rgba(0,0,0,0.3)] sm:p-8 lg:mx-0"
+          className="contact-anchor section-light border-border bg-card text-foreground mx-auto w-full max-w-xl min-w-0 rounded-2xl border p-5 shadow-[0_18px_60px_rgba(0,0,0,0.3)] sm:p-8 lg:mx-0"
         >
           <LeadForm title={form.title} subtitle={form.subtitle} />
         </div>

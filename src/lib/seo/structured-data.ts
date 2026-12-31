@@ -81,6 +81,6 @@ export function homeStructuredData() {
   };
 }
 
-export function serializeJsonLd(data: ReturnType<typeof homeStructuredData>): string {
+export function serializeJsonLd(data: object): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }

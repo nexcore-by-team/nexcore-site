@@ -24,7 +24,7 @@ export const siteConfig = {
     { label: 'FAQ', href: '/#faq' },
     // Добавить по мере готовности разделов:
     // { label: 'Кейсы', href: '/#cases' },
-    // { label: 'Блог', href: '/blog' },
+    { label: 'Блог', href: '/blog' },
   ],
   legal: {
     owner: 'Шахов Алексей Юрьевич',

@@ -77,7 +77,7 @@ export function MobileNav() {
       {open && (
         <div
           id="mobile-menu"
-          className="border-border bg-background absolute inset-x-0 top-full z-50 border-b shadow-2xl"
+          className="border-border bg-background absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-var(--site-header-height))] overflow-y-auto border-b shadow-2xl"
         >
           <nav
             aria-label="Мобильная навигация"
@@ -89,6 +89,7 @@ export function MobileNav() {
                 href={item.href}
                 label={item.label}
                 onClick={close}
+                active={!item.href.startsWith('/#') && (pathname === item.href || pathname.startsWith(`${item.href}/`))}
                 className="text-foreground hover:bg-card flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm font-medium"
               />
             ))}

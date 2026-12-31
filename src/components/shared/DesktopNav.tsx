@@ -64,15 +64,15 @@ export function DesktopNav() {
   return (
     <nav
       aria-label="Основная навигация"
-      className="hidden flex-1 items-center justify-center gap-3 lg:flex xl:gap-6"
+      className="hidden flex-1 items-center justify-center gap-2 lg:flex xl:gap-5"
     >
       {siteConfig.navItems.map((item) => (
         <NavLink
           key={item.href}
           href={item.href}
           label={item.label}
-          active={pathname === '/' && active === item.href}
-          className="text-foreground/90 after:bg-primary relative inline-flex min-h-11 items-center text-[15px] font-medium whitespace-nowrap after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:transition-transform hover:after:scale-x-100 aria-[current=location]:after:scale-x-100 motion-reduce:after:transition-none"
+          active={item.href.startsWith('/#') ? pathname === '/' && active === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`)}
+          className="text-foreground/90 after:bg-primary relative inline-flex min-h-11 items-center text-sm xl:text-[15px] font-medium whitespace-nowrap after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:transition-transform hover:after:scale-x-100 aria-[current=location]:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none"
         />
       ))}
     </nav>

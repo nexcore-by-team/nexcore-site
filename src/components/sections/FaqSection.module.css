@@ -1,0 +1,52 @@
+/* Animate the inner grid, not Radix's measuring container. All answers remain
+   server-rendered, including those in collapsed panels. */
+.item > [data-slot='accordion-content'] {
+  animation: none !important;
+}
+
+.panel.panel {
+  display: grid;
+  height: auto;
+  padding: 0;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    visibility 0s linear 320ms;
+}
+
+.item > [data-state='open'] > .panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Rotate one chevron instead of switching between two separate icons. */
+.item [data-slot='accordion-trigger-icon']:first-of-type {
+  display: block;
+  transform: rotate(0deg);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.item [data-slot='accordion-trigger-icon']:last-of-type {
+  display: none;
+}
+
+.item [aria-expanded='true'] [data-slot='accordion-trigger-icon']:first-of-type {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel.panel,
+  .item [data-slot='accordion-trigger-icon']:first-of-type {
+    transition: none;
+  }
+}

@@ -2,6 +2,7 @@ export interface ProcessStep {
   readonly id: string;
   readonly title: string;
   readonly description: string;
+  readonly result: string;
 }
 
 export interface ProcessContent {
@@ -11,47 +12,50 @@ export interface ProcessContent {
     readonly accent: string;
   };
   readonly description: string;
+  readonly resultLabel: string;
   readonly steps: readonly ProcessStep[];
 }
 
 export const processContent = {
-  badge: '[ КАК МЫ РАБОТАЕМ ]',
+  badge: 'ЭТАПЫ РАБОТЫ',
   title: {
-    prefix: 'Прозрачные ',
-    accent: 'этапы работы',
+    prefix: 'От идеи ',
+    accent: 'до запуска.',
   },
   description:
-    'Ведём проект от брифа до запуска без сюрпризов по срокам и бюджету — вы видите результат на каждом этапе.',
+    'На каждом из пяти этапов понятно, что требуется от вас и какой результат вы получаете.',
+  resultLabel: 'Результат',
   steps: [
     {
       id: 'brief',
-      title: 'Бриф и анализ',
+      title: 'Анализ',
       description:
-        'Изучаем нишу, конкурентов и цель сайта, формируем структуру страниц и согласуем её с вами до старта работ.',
+        'Обсуждаем бизнес, клиентов и цели. Определяем структуру сайта.',
+      result: 'Бриф и план сайта',
     },
     {
       id: 'estimate',
-      title: 'Смета и договор',
-      description:
-        'Согласовываем объём работ, сроки и точную стоимость и закрепляем все условия в договоре — без скрытых доплат.',
+      title: 'Смета',
+      description: 'Согласуем стоимость, сроки и объём работ до старта.',
+      result: 'Смета и договор',
     },
     {
       id: 'design',
-      title: 'Дизайн и прототип',
-      description:
-        'Собираем современный интерфейс под ваш бренд с акцентом на удобство с телефона и понятную структуру.',
+      title: 'Дизайн',
+      description: 'Показываю ключевые экраны. Вы согласуете дизайн.',
+      result: 'Утверждённый дизайн',
     },
     {
       id: 'development',
-      title: 'Разработка и интеграции',
-      description:
-        'Пишем чистый код на Next.js, подключаем формы в Telegram, аналитику и техническое SEO.',
+      title: 'Разработка',
+      description: 'Вы проверяете тестовую версию перед публикацией.',
+      result: 'Тестовая версия',
     },
     {
       id: 'launch',
-      title: 'Запуск и чек НПД',
-      description:
-        'Помогаем с доменом .by и хостингом в РБ, передаём все права на код и выдаём официальный чек НПД.',
+      title: 'Запуск',
+      description: 'Запускаю сайт на вашем домене и передаю доступы.',
+      result: 'Работающий сайт',
     },
   ],
 } as const satisfies ProcessContent;

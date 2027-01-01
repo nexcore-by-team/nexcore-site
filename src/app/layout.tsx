@@ -4,6 +4,8 @@ import './globals.css';
 import { Toaster } from '@/components/ui/sonner';
 import { Header } from '@/components/shared/Header';
 import { Footer } from '@/components/shared/Footer';
+import { siteConfig } from '@/config/site';
+import { homeTitle, isSiteIndexable, siteOrigin } from '@/config/seo';
 
 const inter = Inter({
   subsets: ['latin', 'cyrillic'],
@@ -13,12 +15,15 @@ const inter = Inter({
 const jetbrains = JetBrains_Mono({
   subsets: ['latin', 'cyrillic'],
   variable: '--font-jetbrains',
+  weight: '400',
+  preload: false,
 });
 
 export const metadata: Metadata = {
-  title: 'NEXCORE — разработка сайтов и веб-сервисов | Web & SEO',
-  description:
-    'Разработка продающих сайтов и веб-сервисов под ключ в Минске и по всему миру. Индивидуальный дизайн, PageSpeed 90+, SEO и официальный договор (НПД).',
+  metadataBase: siteOrigin,
+  title: homeTitle,
+  description: siteConfig.description,
+  robots: { index: isSiteIndexable, follow: true },
 };
 
 export default function RootLayout({

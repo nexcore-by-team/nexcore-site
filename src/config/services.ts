@@ -18,7 +18,6 @@ export interface ServiceTariff {
 }
 
 export interface ServicesContent {
-  readonly badge: string;
   readonly title: {
     readonly prefix: string;
     readonly accent: string;
@@ -28,21 +27,22 @@ export interface ServicesContent {
   readonly audienceLabel: string;
   readonly includesLabel: string;
   readonly featuredBadge: string;
+  readonly scopeNote: string;
   readonly tariffs: readonly ServiceTariff[];
 }
 
 export const servicesContent = {
-  badge: "[ УСЛУГИ И ЦЕНЫ ]",
   title: {
     prefix: "Услуги и ",
-    accent: "прозрачные цены",
+    accent: "цены",
   },
   description:
-    "Фиксируем стартовую стоимость и сроки до старта. После брифа называем точную смету — без скрытых доплат в процессе работы.",
+    "Стартовые цены и сроки. Точную смету и состав работ согласуем до разработки.",
   pricePrefix: "от",
   audienceLabel: "Для кого",
   includesLabel: "Что входит",
-  featuredBadge: "Популярный выбор",
+  featuredBadge: "Для продвижения в поиске",
+  scopeNote: "Объём правок фиксируется в смете. Домен, хостинг и платные сервисы оплачиваются отдельно.",
   tariffs: [
     {
       id: "landing",
@@ -52,13 +52,13 @@ export const servicesContent = {
       currency: "BYN",
       duration: "7–14 дней",
       audience:
-        "Малый бизнес, мастера и эксперты для быстрого запуска рекламы и заявок.",
+        "Для рекламы, презентации услуги и приёма заявок.",
       includes: [
         "Анализ ниши и конкурентов",
-        "Продающая структура и тексты",
+        "Структура и тексты с фокусом на клиента",
         "Уникальный дизайн и адаптив",
-        "Заявки в Telegram без спама",
-        "Базовое SEO, Метрика и GA4",
+        "Подключение согласованного канала заявок",
+        "Базовое SEO и настройка аналитики",
       ],
       cta: "Заказать лендинг",
     },
@@ -70,15 +70,15 @@ export const servicesContent = {
       currency: "BYN",
       duration: "от 14 дней",
       audience:
-        "Компании, сервисы и специалисты, которым нужен поток клиентов из поиска.",
+        "Для нескольких услуг и развития поискового трафика.",
       includes: [
         "Проектирование структуры страниц",
         "Каталоги услуг, кейсов и отзывов",
-        "Раздел блога для SEO-трафика",
-        "Скорость загрузки PageSpeed 90+",
+        "Блог для публикации материалов",
+        "Оптимизация скорости и Core Web Vitals",
         "Техническое SEO и микроразметка",
       ],
-      cta: "Обсудить проект",
+      cta: "Обсудить сайт",
       featured: true,
     },
     {
@@ -89,12 +89,12 @@ export const servicesContent = {
       currency: "BYN",
       duration: "1–5 дней",
       audience:
-        "Владельцы действующих сайтов, которым нужно ускорение или правки.",
+        "Для действующих сайтов, которым нужны правки или ускорение.",
       includes: [
-        "Отправка заявок в Telegram",
+        "Подключение согласованного канала заявок",
         "Редизайн и вёрстка новых блоков",
         "Адаптив под мобильные экраны",
-        "Ускорение загрузки PageSpeed",
+        "Оптимизация скорости загрузки",
         "Доработка и валидация форм",
       ],
       cta: "Оценить задачу",

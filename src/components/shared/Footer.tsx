@@ -1,88 +1,118 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { Mail, Send } from 'lucide-react';
+import { ArrowUpRight, Mail, Send } from 'lucide-react';
 
 import { InstagramIcon } from '@/components/shared/icons/InstagramIcon';
 import { siteConfig } from '@/config/site';
+import { LogoLink } from './LogoLink';
+import { NavLink } from './NavLink';
+
+const contactLinkClass =
+  'group text-foreground hover:text-primary focus-visible:ring-ring inline-flex min-h-10 items-center gap-2 rounded-sm text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none';
 
 export function Footer() {
-  const { legal, links } = siteConfig;
+  const { legal, links, navItems } = siteConfig;
 
   return (
-    <footer className="bg-background py-12">
+    <footer className="bg-[#101316] pt-8 pb-6 lg:pt-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-[1.2fr_1fr]">
-          <div>
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <Image
-                src="/logo.png"
-                alt={siteConfig.name}
-                width={36}
-                height={36}
-                className="h-9 w-9 rounded-xl object-cover"
-              />
-              <span className="text-foreground text-lg font-extrabold tracking-tight">
-                {siteConfig.name}
-              </span>
-            </Link>
-            <p className="text-muted-foreground mt-4 max-w-sm text-sm leading-relaxed">
-              {siteConfig.description}. Работаем официально по договору и НПД.
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-10">
+          <div className="min-w-0 sm:col-span-2 lg:col-span-1">
+            <LogoLink />
+            <p className="text-foreground mt-2 max-w-xs text-xl leading-snug font-medium tracking-tight">
+              Дизайн, разработка и SEO для бизнеса.
+            </p>
+            <p className="text-muted-foreground mt-2 text-sm">
+              Минск, Беларусь · Удалённая работа
             </p>
           </div>
 
-          <div className="flex flex-col gap-4 md:items-end">
-            <div className="flex items-center gap-2">
-              <Link
-                href={links.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={links.telegramLabel}
-                className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors hover:text-white"
-              >
-                <Send className="h-4 w-4" />
-              </Link>
-              <Link
-                href={links.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={links.instagramLabel}
-                className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors hover:text-white"
-              >
-                <InstagramIcon className="h-4 w-4" />
-              </Link>
-              <Link
-                href={`mailto:${links.email}`}
-                aria-label="Написать на почту"
-                className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors hover:text-white"
-              >
-                <Mail className="h-4 w-4" />
-              </Link>
-            </div>
-            <Link
-              href={`mailto:${links.email}`}
-              className="text-muted-foreground hover:text-foreground text-sm transition-colors"
-            >
-              {links.email}
-            </Link>
+          <nav aria-label="Навигация в подвале">
+            <p className="text-muted-foreground mb-3 font-mono text-xs tracking-[0.12em]">
+              НАВИГАЦИЯ
+            </p>
+            <ul className="grid grid-cols-2 gap-x-2 sm:grid-cols-1">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <NavLink
+                    href={item.href}
+                    label={item.label}
+                    className="text-foreground inline-flex min-h-9 items-center"
+                  />
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="min-w-0">
+            <p className="text-muted-foreground mb-3 font-mono text-xs tracking-[0.12em]">
+              СВЯЗЬ
+            </p>
+            <ul className="space-y-1">
+              <li>
+                <Link
+                  href={links.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={contactLinkClass}
+                >
+                  <Send
+                    aria-hidden="true"
+                    className="text-primary h-4 w-4 shrink-0"
+                  />
+                  {links.telegramShort}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="text-muted-foreground h-3.5 w-3.5"
+                  />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={links.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={contactLinkClass}
+                >
+                  <InstagramIcon className="text-primary h-4 w-4 shrink-0" />
+                  {links.instagramShort}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="text-muted-foreground h-3.5 w-3.5"
+                  />
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${links.email}`}
+                  className={`${contactLinkClass} break-all`}
+                >
+                  <Mail
+                    aria-hidden="true"
+                    className="text-primary h-4 w-4 shrink-0"
+                  />
+                  {links.email}
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="border-border text-muted-foreground mt-10 border-t pt-6 text-xs leading-relaxed">
-          <p>
-            © {new Date().getFullYear()} {siteConfig.name} ({siteConfig.domain}
-            ) • Авторская веб-разработка • Минск, Беларусь.
-          </p>
-          <p className="mt-1">
-            Исполнитель: {legal.owner}, {legal.status}. УНП: {legal.unp}.
-          </p>
-          <p className="mt-2">
-            <Link
-              href={legal.privacyHref}
-              className="hover:text-foreground underline-offset-4 transition-colors hover:underline"
-            >
-              {legal.privacyLabel}
-            </Link>
-          </p>
+        <div className="border-border text-muted-foreground mt-6 grid gap-3 border-t pt-4 text-xs leading-relaxed lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <div className="space-y-1.5">
+            <p>
+              © {new Date().getFullYear()} {siteConfig.name} ·{' '}
+              {siteConfig.domain}
+            </p>
+            <p>
+              Исполнитель: {legal.owner}, {legal.status}. УНП: {legal.unp}.
+            </p>
+          </div>
+          <Link
+            href={legal.privacyHref}
+            className="hover:text-primary focus-visible:ring-ring inline-flex min-h-9 items-center rounded-sm underline underline-offset-4 transition-colors focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none"
+          >
+            {legal.privacyLabel}
+          </Link>
         </div>
       </div>
     </footer>

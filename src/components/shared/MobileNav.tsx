@@ -7,7 +7,6 @@ import { Menu, Send, X } from 'lucide-react';
 
 import { siteConfig } from '@/config/site';
 import { NavLink } from './NavLink';
-import { ScrollToSectionButton } from './ScrollToSectionButton';
 import { InstagramIcon } from '@/components/shared/icons/InstagramIcon';
 
 export function MobileNav() {
@@ -15,6 +14,7 @@ export function MobileNav() {
   const [prevPathname, setPrevPathname] = useState(pathname);
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
@@ -24,10 +24,22 @@ export function MobileNav() {
   const close = (): void => setOpen(false);
 
   useEffect(() => {
+    const media = window.matchMedia('(min-width: 1200px)');
+    const onChange = (event: MediaQueryListEvent): void => {
+      if (event.matches) setOpen(false);
+    };
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
 
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
     };
 
     const onPointerDown = (event: PointerEvent): void => {
@@ -57,14 +69,15 @@ export function MobileNav() {
   }, [open]);
 
   return (
-    <div ref={containerRef} className="lg:hidden">
+    <div ref={containerRef} className="min-[1200px]:hidden">
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border transition-colors hover:text-white"
+        className="border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-primary/10 focus-visible:ring-ring hover:text-primary inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border transition-colors focus-visible:ring-2 focus-visible:outline-none"
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
@@ -72,7 +85,7 @@ export function MobileNav() {
       {open && (
         <div
           id="mobile-menu"
-          className="border-border bg-background absolute inset-x-0 top-full z-50 border-b shadow-2xl"
+          className="border-border bg-background absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-var(--site-header-height))] overflow-y-auto border-b shadow-2xl"
         >
           <nav
             aria-label="Мобильная навигация"
@@ -84,7 +97,12 @@ export function MobileNav() {
                 href={item.href}
                 label={item.label}
                 onClick={close}
-                className="text-foreground hover:bg-card block rounded-lg px-3 py-2.5 text-sm font-medium"
+                active={
+                  !item.href.startsWith('/#') &&
+                  (pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`))
+                }
+                className="text-foreground hover:bg-card flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm font-medium"
               />
             ))}
 
@@ -111,18 +129,6 @@ export function MobileNav() {
                   <InstagramIcon className="text-primary h-4 w-4" />
                   {siteConfig.links.instagramShort}
                 </Link>
-              </div>
-
-              <div className="sm:hidden">
-                <ScrollToSectionButton
-                  label={siteConfig.cta.label}
-                  targetId={siteConfig.cta.targetId}
-                  block="center"
-                  variant="default"
-                  size="lg"
-                  className="w-full"
-                  onClick={close}
-                />
               </div>
             </div>
           </nav>

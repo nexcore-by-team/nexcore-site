@@ -1,76 +1,32 @@
-import { Check, Clock } from 'lucide-react';
-
 import { ScrollToContactButton } from '@/components/shared/ScrollToContactButton';
 import { servicesContent, type ServiceTariff } from '@/config/services';
-import { cn } from '@/lib/utils';
-import { SpotlightOverlay } from '@/components/shared/SpotlightOverlay';
+import { Price, Includes } from './services/ServiceDetails';
 
 function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
   return (
     <article
-      className={cn(
-        'group bg-card hover:border-primary/50 relative flex h-full flex-col rounded-2xl border p-6 transition-colors sm:p-8 lg:p-6 xl:p-8',
-        tariff.featured
-          ? 'shadow-glow border-primary/50 from-primary/10 via-card to-card bg-gradient-to-b'
-          : 'border-border',
-      )}
+      aria-labelledby={`service-${tariff.id}-title`}
+      className="border-border bg-card flex min-w-0 flex-col rounded-xl border p-5 sm:p-6"
     >
-      <SpotlightOverlay intensity={tariff.featured ? 0.06 : 0.1} />
-
-      {tariff.featured && (
-        <span className="border-primary/50 bg-background text-primary absolute -top-3 left-6 z-10 rounded-full border px-3 py-1 font-mono text-[11px] tracking-wide">
-          {servicesContent.featuredBadge}
-        </span>
-      )}
-
-      <h3 className="text-foreground relative text-xl font-bold tracking-tight lg:text-lg xl:text-[19px]">
+      <h3
+        id={`service-${tariff.id}-title`}
+        className="text-foreground text-[clamp(1.35rem,2.5vw,1.75rem)] leading-snug font-semibold tracking-tight"
+      >
         {tariff.title}
       </h3>
-
-      <div className="relative mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-2 xl:gap-x-3">
-        <p className="text-primary text-2xl font-extrabold tracking-tight whitespace-nowrap sm:text-3xl lg:text-[26px] xl:text-3xl">
-          {servicesContent.pricePrefix}{' '}
-          {tariff.priceFrom.toLocaleString('ru-RU')}{' '}
-          <span className="text-sm font-semibold xl:text-base">
-            {tariff.currency}
-          </span>
-        </p>
-        <span className="border-border bg-background text-muted-foreground inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs whitespace-nowrap">
-          <Clock aria-hidden="true" className="text-primary h-3.5 w-3.5" />
-          {tariff.duration}
-        </span>
+      <div className="mt-3">
+        <Price tariff={tariff} />
       </div>
-
-      <div className="relative mt-6">
-        <p className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
-          {servicesContent.audienceLabel}
-        </p>
-        <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed lg:min-h-[4.5rem]">
-          {tariff.audience}
-        </p>
-      </div>
-
-      <div className="relative mt-6 flex-1">
-        <p className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
+      <p className="text-muted-foreground mt-3 text-base leading-relaxed">
+        {tariff.audience}
+      </p>
+      <div className="border-border mt-4 flex-1 border-t pt-4">
+        <p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
           {servicesContent.includesLabel}
         </p>
-        <ul className="mt-3 space-y-2">
-          {tariff.includes.map((item) => (
-            <li
-              key={item}
-              className="text-muted-foreground flex gap-2 text-sm leading-relaxed"
-            >
-              <Check
-                aria-hidden="true"
-                className="text-primary mt-0.5 h-4 w-4 shrink-0"
-              />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
+        <Includes tariff={tariff} />
       </div>
-
-      <div className="relative mt-auto pt-8">
+      <div className="mt-5">
         <ScrollToContactButton
           label={tariff.cta}
           highlighted={tariff.featured}
@@ -81,42 +37,73 @@ function ServiceCard({ tariff }: { tariff: ServiceTariff }) {
   );
 }
 
+function IntegrationRow({ tariff }: { tariff: ServiceTariff }) {
+  return (
+    <article
+      aria-labelledby={`service-${tariff.id}-title`}
+      className="border-border mt-5 grid items-start gap-4 border-y py-5 lg:grid-cols-[1fr_1fr_minmax(0,0.7fr)] lg:gap-6"
+    >
+      <div>
+        <h3
+          id={`service-${tariff.id}-title`}
+          className="text-xl font-semibold tracking-tight sm:text-2xl"
+        >
+          {tariff.title}
+        </h3>
+        <p className="text-muted-foreground mt-2 text-base leading-relaxed">
+          {tariff.audience}
+        </p>
+        <div className="mt-3 lg:hidden">
+          <Price tariff={tariff} />
+        </div>
+      </div>
+      <Includes tariff={tariff} />
+      <div className="grid gap-3">
+        <div className="hidden lg:block">
+          <Price tariff={tariff} />
+        </div>
+        <ScrollToContactButton
+          label={tariff.cta}
+          service={tariff.formService}
+        />
+      </div>
+    </article>
+  );
+}
+
 export function ServicesGrid() {
-  const { badge, title, description, tariffs } = servicesContent;
+  const { title, description, tariffs } = servicesContent;
+  const [landing, multipage, integrations] = tariffs;
 
   return (
     <section
+      id="services"
       aria-labelledby="services-title"
-      className="bg-background py-16 lg:py-24"
+      className="section-anchor section-light bg-background text-foreground py-10 sm:py-14 lg:py-16"
     >
-      <div
-        id="services"
-        className="mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6 lg:scroll-mt-24"
-      >
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="border-border bg-card/80 text-muted-foreground mb-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-wide sm:text-xs">
-            <span className="shadow-dot bg-primary h-1.5 w-1.5 rounded-full" />
-            {badge}
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mb-6 grid items-end gap-3 lg:mb-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+          <div>
+            <h2
+              id="services-title"
+              className="text-foreground text-[clamp(2.4rem,5vw,4rem)] leading-[1.05] font-semibold tracking-[-0.045em]"
+            >
+              {title.prefix}
+              <span className="text-primary">{title.accent}</span>
+            </h2>
           </div>
-
-          <h2
-            id="services-title"
-            className="text-foreground text-3xl font-extrabold tracking-tight sm:text-4xl"
-          >
-            {title.prefix}
-            <span className="text-primary">{title.accent}</span>
-          </h2>
-
-          <p className="text-muted-foreground mt-4 text-base leading-relaxed">
+          <p className="text-muted-foreground max-w-md text-base leading-relaxed sm:text-lg">
             {description}
           </p>
         </div>
-
-        <div className="mx-auto mt-12 grid max-w-lg grid-cols-1 gap-8 lg:max-w-none lg:grid-cols-3 lg:gap-6">
-          {tariffs.map((tariff) => (
-            <ServiceCard key={tariff.id} tariff={tariff} />
-          ))}
+        <div className="grid gap-4 md:grid-cols-2 md:gap-5">
+          <ServiceCard tariff={landing} />
+          <ServiceCard tariff={multipage} />
         </div>
+        <IntegrationRow tariff={integrations} />
+        <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
+          {servicesContent.scopeNote}
+        </p>
       </div>
     </section>
   );

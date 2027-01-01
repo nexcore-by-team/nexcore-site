@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@plugin '@tailwindcss/typography';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -15,7 +16,7 @@
   --secondary: #1f2430;
   --secondary-foreground: #fafafa;
   --muted: #161a23;
-  --muted-foreground: #9ca3af;
+  --muted-foreground: #b0b8c3;
   --accent: #00b8d4;
   --accent-foreground: #000000;
   --destructive: #ef4444;
@@ -24,6 +25,31 @@
   --input: #1f2430;
   --ring: #00f0ff;
   --radius: 0.75rem;
+  --site-header-height: calc(4rem + 1px);
+}
+
+/* Local light palette. Other sections retain the default dark theme. */
+.section-light {
+  color-scheme: light;
+  --background: #f4f4f1;
+  --foreground: #161b1d;
+  --card: #ffffff;
+  --card-foreground: #161b1d;
+  --popover: #ffffff;
+  --popover-foreground: #161b1d;
+  --primary: #006d78;
+  --primary-foreground: #ffffff;
+  --secondary: #e7eae7;
+  --secondary-foreground: #161b1d;
+  --muted: #e8ebe8;
+  --muted-foreground: #505b60;
+  --accent: #00545d;
+  --accent-foreground: #ffffff;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #cbd0cd;
+  --input: #bfc6c3;
+  --ring: #006d78;
 }
 
 @theme inline {
@@ -183,7 +209,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .success-in {
-    animation: success-in 0.4s ease-out both;
+    animation: success-in 0.2s ease-out both;
   }
 
   .success-pop {
@@ -191,12 +217,36 @@ body {
   }
 
   .plane-fly {
-    animation: plane-fly 1.2s ease-out 0.2s both;
+    animation: plane-fly 0.7s ease-out 0.12s both;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .plane-fly {
     display: none;
+  }
+}
+
+/* Anchor the background boundary, not an inner column with variable padding. */
+.section-anchor {
+  scroll-margin-top: var(--site-header-height);
+}
+
+.contact-anchor {
+  scroll-margin-top: calc(var(--site-header-height) + 1rem);
+}
+
+@media (min-width: 1024px) {
+  /* Keep only the introduction close to viewport height. */
+  .hero-screen {
+    min-height: calc(100svh - var(--site-header-height));
+  }
+
+  .hero-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding-block: clamp(2rem, 5svh, 5rem) 1.5rem;
   }
 }

@@ -1,93 +1,93 @@
-import Link from 'next/link';
-import { FileCheck2, Palette, Send, ShieldCheck } from 'lucide-react';
+import {
+  ArrowDown,
+  FileCheck2,
+  MessagesSquare,
+  ShieldCheck,
+} from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
-import { LeadForm } from '@/components/shared/LeadForm';
 import { heroContent } from '@/config/hero';
+import { siteConfig } from '@/config/site';
+import { servicesContent } from '@/config/services';
 import { ScrollToSectionButton } from '@/components/shared/ScrollToSectionButton';
+import { HeroCore } from './hero/HeroCore';
 
 const trustIcons = {
-  palette: Palette,
+  message: MessagesSquare,
   shield: ShieldCheck,
   file: FileCheck2,
 } as const;
 
 export function HeroSection() {
-  const { badge, title, description, buttons, trustItems, form } = heroContent;
+  const { badge, title, description, buttons, trustItems } = heroContent;
 
   return (
-    <section className="bg-background relative overflow-hidden py-16 lg:py-24">
-      <div className="bg-tech-grid pointer-events-none absolute inset-0 -z-20" />
-      <div className="bg-primary/10 pointer-events-none absolute top-1/4 -left-24 -z-10 h-[420px] w-[420px] rounded-full blur-[120px]" />
-      <div className="bg-primary/15 pointer-events-none absolute top-1/3 -right-24 -z-10 h-[420px] w-[420px] rounded-full blur-[130px]" />
-
-      <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 xl:gap-16">
-        <div>
-          <div className="border-border bg-card/90 text-muted-foreground mb-6 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-wide sm:text-xs">
-            <span className="shadow-dot bg-primary h-1.5 w-1.5 rounded-full" />
+    <section className="hero-screen bg-background relative isolate overflow-hidden py-6 sm:py-10 lg:py-16 xl:py-20">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_50%,color-mix(in_oklab,var(--primary)_6%,transparent),transparent_55%)]"
+      />
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-4 px-4 sm:px-6 md:grid-cols-[1.04fr_1fr] md:gap-6 lg:flex-1 lg:gap-8">
+        <div className="relative z-10 max-w-xl">
+          <p className="text-muted-foreground mb-3 flex items-center gap-3 font-mono text-[11px] tracking-[0.15em] sm:mb-6 sm:text-xs">
+            <span
+              aria-hidden="true"
+              className="shadow-dot bg-primary h-1.5 w-1.5 shrink-0 rounded-full"
+            />
             {badge}
-          </div>
-
-          <h1 className="text-foreground text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-            {title.prefix}
-            <span className="text-primary">{title.accent1}</span>
-            {title.middle}
-            {title.beforeAccent2}
-            <span className="text-primary">{title.accent2}</span>
+          </p>
+          <h1 className="text-foreground text-[clamp(2.35rem,5.1vw,3.65rem)] leading-[1.06] font-semibold tracking-[-0.045em]">
+            {title.prefix}{' '}
+            <span className="text-primary block">{title.accent}</span>
           </h1>
-
-          <p className="text-muted-foreground mt-6 max-w-xl text-base leading-relaxed sm:text-lg">
+          <p className="text-muted-foreground mt-3 max-w-lg text-base leading-relaxed sm:mt-6 sm:text-lg">
             {description}
           </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+          <p className="text-muted-foreground mt-3 text-sm">
+            Лендинги{' '}
+            <span className="text-foreground font-semibold">
+              от {servicesContent.tariffs[0].priceFrom}{' '}
+              {servicesContent.tariffs[0].currency}
+            </span>
+          </p>
+          <div className="mt-4 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap">
+            <ScrollToSectionButton
+              id="hero-project-cta"
+              label={siteConfig.cta.label}
+              targetId={siteConfig.cta.targetId}
+              variant="default"
+              showIcon
+              className="h-12 w-full px-6 sm:w-auto"
+            />
             <ScrollToSectionButton
               label={buttons.primary}
               targetId="services"
+              className="h-12 w-full px-6 sm:w-auto"
             />
-
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-border bg-card/60 text-foreground hover:border-primary hover:bg-primary/20 dark:border-border dark:bg-card/60 dark:hover:border-primary dark:hover:bg-primary/20 w-full cursor-pointer transition-colors duration-200 hover:text-white sm:w-auto dark:hover:text-white"
-            >
-              <Link
-                href="https://t.me/nexcoreby"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Send className="mr-2 h-4 w-4" />
-                {buttons.telegram}
-              </Link>
-            </Button>
           </div>
-
-          <div className="text-muted-foreground mt-10 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm">
+          <ul className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:mt-5 sm:text-sm">
             {trustItems.map((item) => {
               const Icon = trustIcons[item.icon];
               return (
-                <div key={item.text} className="flex items-center gap-2">
-                  <Icon className="text-primary h-4 w-4 shrink-0" />
-                  <span>{item.text}</span>
-                </div>
+                <li key={item.text} className="flex items-center gap-2">
+                  <Icon
+                    aria-hidden="true"
+                    className="text-primary h-4 w-4 shrink-0"
+                  />
+                  {item.text}
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
-
-        <div className="mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none">
-          <div className="relative">
-            <div className="from-primary/25 absolute -inset-1 rounded-2xl bg-gradient-to-br via-transparent to-transparent blur-xl" />
-            <div
-              id="contact"
-              className="shadow-glow border-border bg-card relative scroll-mt-24 rounded-2xl border p-5 sm:p-6"
-            >
-              <LeadForm title={form.title} subtitle={form.subtitle} />
-            </div>
-          </div>
-        </div>
+        <HeroCore />
       </div>
+      <a
+        href="#services"
+        className="text-muted-foreground hover:text-primary focus-visible:ring-ring mx-auto hidden min-h-11 items-center gap-2 rounded-sm px-3 font-mono text-xs tracking-wider transition-colors focus-visible:ring-2 focus-visible:outline-none lg:inline-flex"
+      >
+        Листайте вниз
+        <ArrowDown aria-hidden="true" className="text-primary h-4 w-4" />
+      </a>
     </section>
   );
 }

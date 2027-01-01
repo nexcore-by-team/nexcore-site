@@ -5,6 +5,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { faqContent, type FaqItem } from '@/config/faq';
+import styles from './FaqSection.module.css';
 
 interface FaqJsonLd {
   readonly '@context': 'https://schema.org';
@@ -42,24 +43,23 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="bg-background scroll-mt-20 py-16 lg:scroll-mt-0 lg:py-24"
+      className="section-anchor section-light bg-background text-foreground py-10 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="border-border bg-card/90 text-muted-foreground mb-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-wide sm:text-xs lg:mb-5">
-            <span className="shadow-dot bg-primary h-1.5 w-1.5 rounded-full" />
+        <div className="mx-auto max-w-3xl lg:text-center">
+          <p className="text-primary mb-3 font-mono text-xs tracking-[0.15em]">
             {badge}
-          </div>
+          </p>
 
           <h2
             id="faq-title"
-            className="text-foreground text-3xl font-extrabold tracking-tight sm:text-4xl"
+            className="text-foreground text-[clamp(2.4rem,5vw,4rem)] leading-[1.05] font-semibold tracking-[-0.045em]"
           >
             {title.prefix}
             <span className="text-primary">{title.accent}</span>
           </h2>
 
-          <p className="text-muted-foreground mt-4 text-base leading-relaxed">
+          <p className="text-muted-foreground mt-3 max-w-lg text-base leading-relaxed sm:text-lg lg:mx-auto">
             {description}
           </p>
         </div>
@@ -67,20 +67,23 @@ export function FaqSection() {
         <Accordion
           type="single"
           collapsible
-          defaultValue={items[0].id}
-          className="mx-auto mt-8 max-w-3xl gap-3 lg:mt-10"
+          className="border-border mx-auto mt-6 max-w-3xl border-t lg:mt-8"
         >
           {items.map((item) => (
             <AccordionItem
               key={item.id}
               value={item.id}
-              className="border-border bg-card hover:border-primary/50 data-[state=open]:border-primary/50 rounded-2xl border px-5 transition-colors sm:px-6"
+              className={`border-border border-b ${styles.item}`}
             >
-              <AccordionTrigger className="text-foreground hover:text-primary **:data-[slot=accordion-trigger-icon]:text-primary! py-5 text-base font-semibold hover:no-underline sm:text-lg">
+              <AccordionTrigger className="text-foreground hover:text-primary data-[state=open]:text-primary **:data-[slot=accordion-trigger-icon]:text-primary! items-center gap-5 rounded-none py-4 text-left text-base leading-snug font-medium hover:no-underline **:data-[slot=accordion-trigger-icon]:size-5! motion-reduce:transition-none sm:py-4 sm:text-lg">
                 {item.question}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground pb-5 text-sm leading-relaxed sm:text-base">
-                {item.answer}
+              <AccordionContent forceMount className={styles.panel}>
+                <div className={styles.clip}>
+                  <p className="text-muted-foreground max-w-2xl pr-4 pb-4 text-[15px] leading-relaxed sm:text-base">
+                    {item.answer}
+                  </p>
+                </div>
               </AccordionContent>
             </AccordionItem>
           ))}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { createCoreRenderer, type CoreRenderer } from '@/lib/hero/renderer';
+import type { CoreRenderer } from '@/lib/hero/renderer';
 import {
   initialQuality,
   lowerQuality,
@@ -27,6 +27,10 @@ export function useHeroCore() {
       return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let renderer: CoreRenderer | null = null;
+    let rendererFactory:
+      typeof import('@/lib/hero/renderer').createCoreRenderer | null = null;
+    let loadingRenderer = false;
+    let disposed = false;
     let idleHandle: number | null = null;
     let startTimeout: number | null = null;
     let raf = 0,
@@ -35,6 +39,12 @@ export function useHeroCore() {
       time = 0;
     let size = host.clientWidth;
     let current = initialQuality(size);
+    // On touch-first devices the pre-rendered image is the default. Avoid
+    // shader compilation and rendering contention during the initial page load.
+    let activated =
+      window.innerWidth >= 768 &&
+      !window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (!activated) current = 0;
     let visible = false,
       rendered = false,
       failed = false;
@@ -121,7 +131,8 @@ export function useHeroCore() {
       }
       if (!visible || document.hidden || failed) return;
       if (!renderer) {
-        renderer = createCoreRenderer(canvas, quality[current].particles);
+        if (!rendererFactory) return;
+        renderer = rendererFactory(canvas, quality[current].particles);
         if (!renderer) {
           failed = true;
           return;
@@ -165,7 +176,13 @@ export function useHeroCore() {
     };
 
     const sync = (): void => {
-      if (!visible || document.hidden || reduced.matches || failed) {
+      if (
+        !activated ||
+        !visible ||
+        document.hidden ||
+        reduced.matches ||
+        failed
+      ) {
         stop();
         return;
       }
@@ -175,11 +192,36 @@ export function useHeroCore() {
         return;
       }
 
+      if (!rendererFactory) {
+        if (loadingRenderer) return;
+        loadingRenderer = true;
+        // Avoid downloading/parsing the shader and particle code until needed.
+        void import('@/lib/hero/renderer')
+          .then(({ createCoreRenderer }) => {
+            if (disposed) return;
+            rendererFactory = createCoreRenderer;
+            loadingRenderer = false;
+            sync();
+          })
+          .catch(() => {
+            if (disposed) return;
+            loadingRenderer = false;
+            failed = true;
+          });
+        return;
+      }
+
       // The static hero is already visible. Give hydration, image decoding and
       // input a chance to finish before allocating the WebGL resources.
       const start = (): void => {
         idleHandle = startTimeout = null;
-        if (visible && !document.hidden && !reduced.matches && !failed && !raf) {
+        if (
+          visible &&
+          !document.hidden &&
+          !reduced.matches &&
+          !failed &&
+          !raf
+        ) {
           raf = requestAnimationFrame(tick);
         }
       };
@@ -208,6 +250,10 @@ export function useHeroCore() {
       }
       hovered = true;
       updatePointer(event);
+      if (!activated) {
+        activated = true;
+        sync();
+      }
     };
     const onLeave = (event: PointerEvent): void => {
       // Touch pointerleave follows pointerup; preserve the exact tap position.
@@ -217,11 +263,13 @@ export function useHeroCore() {
     };
     const onTouchStart = (event: PointerEvent): void => {
       if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      activated = true;
       touchPointerId = event.pointerId;
       updatePointer(event);
       // Do not interpolate from the center or a previous tap on touch start.
       pointerX = targetX;
       pointerY = targetY;
+      sync();
     };
     const onTouchEnd = (event: PointerEvent): void => {
       if (event.pointerId !== touchPointerId) return;
@@ -273,6 +321,7 @@ export function useHeroCore() {
     canvas.addEventListener('webglcontextlost', onContextLost);
     canvas.addEventListener('webglcontextrestored', onContextRestored);
     return () => {
+      disposed = true;
       stop();
       intersection.disconnect();
       sizeObserver.disconnect();

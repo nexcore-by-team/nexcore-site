@@ -13,7 +13,7 @@ export function HeroCore() {
       data-hero-core={ready ? 'webgl' : 'static'}
       data-quality={ready ? level : 'static'}
       className={cn(
-        'relative mx-auto aspect-square w-full max-w-[19rem] select-none sm:max-w-[34rem]',
+        'relative mx-auto aspect-square w-full max-w-[16rem] select-none sm:max-w-[22rem] lg:max-w-[34rem]',
         ready && 'cursor-crosshair [touch-action:pan-y_pinch-zoom]',
       )}
     >

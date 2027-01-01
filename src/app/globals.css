@@ -209,7 +209,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .success-in {
-    animation: success-in 0.4s ease-out both;
+    animation: success-in 0.2s ease-out both;
   }
 
   .success-pop {
@@ -217,7 +217,7 @@ body {
   }
 
   .plane-fly {
-    animation: plane-fly 1.2s ease-out 0.2s both;
+    animation: plane-fly 0.7s ease-out 0.12s both;
   }
 }
 
@@ -237,14 +237,8 @@ body {
 }
 
 @media (min-width: 1024px) {
-  /* The form starts after the contact section's 6rem top padding. */
-  .contact-anchor {
-    scroll-margin-top: calc(var(--site-header-height) + 6rem);
-  }
-
-  /* Allow long content or short screens to grow naturally. */
-  .hero-screen,
-  .chapter-screen {
+  /* Keep only the introduction close to viewport height. */
+  .hero-screen {
     min-height: calc(100svh - var(--site-header-height));
   }
 
@@ -254,11 +248,5 @@ body {
     justify-content: center;
     gap: 1rem;
     padding-block: clamp(2rem, 5svh, 5rem) 1.5rem;
-  }
-
-  .chapter-screen {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: center;
   }
 }

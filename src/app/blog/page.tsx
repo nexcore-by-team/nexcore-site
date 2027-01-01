@@ -22,7 +22,7 @@ export default function BlogPage() {
   const posts = getBlogPosts();
 
   return (
-    <main className="section-light bg-background text-foreground min-h-screen py-8 sm:py-12 lg:py-12">
+    <main className="section-light bg-background text-foreground min-h-screen py-5 sm:py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -31,12 +31,12 @@ export default function BlogPage() {
       />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <BlogBreadcrumbs />
-        <div className="border-border mt-8 mb-8 grid items-end gap-6 border-b pb-8 lg:mt-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div className="border-border mt-5 mb-5 grid items-end gap-3 border-b pb-5 lg:mt-7 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
-            <p className="text-primary mb-5 font-mono text-xs tracking-[0.15em]">
+            <p className="text-primary mb-3 font-mono text-xs tracking-[0.15em]">
               {blogConfig.badge}
             </p>
-            <h1 className="text-foreground text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.03] font-semibold tracking-[-0.05em] text-balance">
+            <h1 className="text-foreground text-[clamp(2.4rem,5vw,3.75rem)] leading-[1.03] font-semibold tracking-[-0.05em] text-balance">
               {blogConfig.heading}
             </h1>
           </div>
@@ -54,7 +54,7 @@ export default function BlogPage() {
             </p>
           )}
         </div>
-        <div className="mt-16 sm:mt-20">
+        <div className="mt-8 sm:mt-12">
           <BlogCta />
         </div>
       </div>

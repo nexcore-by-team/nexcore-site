@@ -7,7 +7,6 @@ import { Menu, Send, X } from 'lucide-react';
 
 import { siteConfig } from '@/config/site';
 import { NavLink } from './NavLink';
-import { ScrollToSectionButton } from './ScrollToSectionButton';
 import { InstagramIcon } from '@/components/shared/icons/InstagramIcon';
 
 export function MobileNav() {
@@ -89,7 +88,11 @@ export function MobileNav() {
                 href={item.href}
                 label={item.label}
                 onClick={close}
-                active={!item.href.startsWith('/#') && (pathname === item.href || pathname.startsWith(`${item.href}/`))}
+                active={
+                  !item.href.startsWith('/#') &&
+                  (pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`))
+                }
                 className="text-foreground hover:bg-card flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm font-medium"
               />
             ))}
@@ -117,17 +120,6 @@ export function MobileNav() {
                   <InstagramIcon className="text-primary h-4 w-4" />
                   {siteConfig.links.instagramShort}
                 </Link>
-              </div>
-
-              <div className="sm:hidden">
-                <ScrollToSectionButton
-                  label={siteConfig.cta.label}
-                  targetId={siteConfig.cta.targetId}
-                  variant="default"
-                  size="lg"
-                  className="w-full"
-                  onClick={close}
-                />
               </div>
             </div>
           </nav>

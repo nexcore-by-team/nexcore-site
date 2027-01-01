@@ -33,8 +33,8 @@ export function BlogPostCard({
             className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transform-none"
           />
         </div>
-        <div className="flex min-w-0 flex-col justify-center p-6 sm:p-10 lg:p-12">
-          <div className="text-muted-foreground mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
+        <div className="flex min-w-0 flex-col justify-center p-4 sm:p-6 lg:p-8">
+          <div className="text-muted-foreground mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
             <span className="bg-primary/10 text-primary rounded-full px-3 py-1 font-semibold">
               {post.category}
             </span>
@@ -46,14 +46,14 @@ export function BlogPostCard({
           </div>
           <h2
             id={titleId}
-            className="text-foreground group-hover:text-primary text-[clamp(1.75rem,3.3vw,2.65rem)] leading-[1.1] font-semibold tracking-[-0.035em] text-balance transition-colors"
+            className="text-foreground group-hover:text-primary text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.1] font-semibold tracking-[-0.035em] text-balance transition-colors"
           >
             {post.title}
           </h2>
-          <p className="text-muted-foreground mt-5 max-w-md leading-relaxed">
+          <p className="text-muted-foreground mt-3 max-w-md leading-relaxed">
             {post.description}
           </p>
-          <span className="text-primary mt-8 inline-flex min-h-11 items-center gap-2 self-start font-semibold">
+          <span className="text-primary mt-4 inline-flex min-h-11 items-center gap-2 self-start font-semibold">
             Читать статью
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </span>

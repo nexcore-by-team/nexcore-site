@@ -58,7 +58,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   });
 
   return (
-    <main className="section-light bg-background text-foreground min-h-screen py-10 sm:py-16 lg:py-20">
+    <main className="section-light bg-background text-foreground min-h-screen py-5 sm:py-8 lg:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -68,9 +68,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <BlogBreadcrumbs articleTitle={post.title} />
         <article>
-          <header className="border-border mt-10 grid items-center gap-8 border-b pb-10 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-12 lg:pb-12">
+          <header className="border-border mt-5 grid items-center gap-5 border-b pb-6 lg:mt-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-8 lg:pb-8">
             <div>
-              <div className="text-muted-foreground mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+              <div className="text-muted-foreground mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
                 <span className="text-primary font-semibold">
                   {post.category}
                 </span>
@@ -81,16 +81,16 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 <span aria-hidden="true">·</span>
                 <span>{post.readingMinutes} мин</span>
               </div>
-              <h1 className="text-foreground text-[clamp(2.4rem,4.5vw,4rem)] leading-[1.06] font-semibold tracking-[-0.04em] text-balance">
+              <h1 className="text-foreground text-[clamp(2.15rem,4.2vw,3.25rem)] leading-[1.06] font-semibold tracking-[-0.04em] text-balance">
                 {post.title}
               </h1>
-              <p className="text-muted-foreground mt-5 text-lg leading-relaxed">
+              <p className="text-muted-foreground mt-3 text-base leading-relaxed sm:text-lg">
                 {post.description}
               </p>
               <Link
                 href="/#about"
                 prefetch={false}
-                className="text-foreground focus-visible:ring-ring mt-6 inline-flex min-h-12 items-center gap-3 rounded-lg font-medium focus-visible:ring-2 focus-visible:outline-none"
+                className="text-foreground focus-visible:ring-ring mt-3 inline-flex min-h-12 items-center gap-3 rounded-lg font-medium focus-visible:ring-2 focus-visible:outline-none"
               >
                 <Image
                   src="/alexey-shakhov.webp"
@@ -124,10 +124,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               sizes="(min-width: 1024px) 44vw, 100vw"
               loading="eager"
               fetchPriority="high"
-              className="border-border w-full rounded-2xl border object-cover"
+              className="border-border hidden w-full rounded-xl border object-cover lg:block"
             />
           </header>
-          <div className="mx-auto max-w-3xl pt-10 sm:pt-14">
+          <div className="mx-auto max-w-3xl pt-5 sm:pt-8">
             <div className="prose prose-lg prose-headings:text-foreground prose-headings:tracking-tight prose-p:text-foreground/85 prose-li:text-foreground/85 prose-strong:text-foreground prose-a:text-primary prose-a:underline-offset-4 prose-hr:border-border max-w-none">
               {content}
             </div>

@@ -5,23 +5,25 @@ import { LeadForm } from '@/components/shared/LeadForm';
 import { ctaContent } from '@/config/cta';
 import { heroContent } from '@/config/hero';
 import { siteConfig } from '@/config/site';
+import { isLeadIntakeEnabled } from '@/config/lead-intake';
 
 export function ContactSection() {
   const { badge, title, description, telegramLabel, points } = ctaContent;
   const { form } = heroContent;
+  const intakeEnabled = isLeadIntakeEnabled();
 
   return (
     <section
       aria-labelledby="contact-title"
-      className="bg-background text-foreground relative isolate overflow-hidden py-16 lg:py-24"
+      className="bg-background text-foreground relative isolate overflow-hidden py-10 sm:py-14 lg:py-16"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_45%,rgba(0,240,255,0.06),transparent_60%)]"
       />
-      <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16">
-        <div className="lg:pt-8">
-          <p className="text-primary mb-5 font-mono text-xs tracking-[0.15em]">
+      <div className="mx-auto grid max-w-6xl items-start gap-6 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
+        <div className="lg:pt-2">
+          <p className="text-primary mb-3 font-mono text-xs tracking-[0.15em]">
             {badge}
           </p>
           <h2
@@ -31,10 +33,10 @@ export function ContactSection() {
             {title.prefix}
             <span className="text-primary block">{title.accent}</span>
           </h2>
-          <p className="text-muted-foreground mt-6 max-w-md text-base leading-relaxed sm:text-lg">
+          <p className="text-muted-foreground mt-3 max-w-md text-base leading-relaxed sm:text-lg">
             {description}
           </p>
-          <ul className="text-foreground mt-7 space-y-3 text-sm sm:text-base">
+          <ul className="text-foreground mt-4 space-y-2 text-sm sm:text-base">
             {points.map((point) => (
               <li key={point} className="flex items-start gap-3">
                 <Check
@@ -46,43 +48,73 @@ export function ContactSection() {
             ))}
           </ul>
 
-          <div className="border-border mt-9 max-w-md border-t pt-6">
-            <p className="text-muted-foreground mb-3 text-sm">
-              Удобнее связаться напрямую?
-            </p>
-            <div className="flex flex-col items-start gap-1">
-              <Link
-                href={siteConfig.links.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group text-primary focus-visible:ring-ring inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
-              >
-                <Send aria-hidden="true" className="h-4 w-4" />
-                {telegramLabel}
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-                />
-              </Link>
-              <a
-                href={`mailto:${siteConfig.links.email}`}
-                className="text-foreground hover:text-primary focus-visible:ring-ring inline-flex min-h-11 items-center gap-2 rounded-sm text-sm break-all underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
-              >
-                <Mail
-                  aria-hidden="true"
-                  className="text-primary h-4 w-4 shrink-0"
-                />
-                {siteConfig.links.email}
-              </a>
+          {intakeEnabled && (
+            <div className="border-border mt-5 max-w-md border-t pt-3">
+              <p className="text-muted-foreground mb-1 text-sm">
+                Удобнее связаться напрямую?
+              </p>
+              <div className="flex flex-col items-start gap-1">
+                <Link
+                  href={siteConfig.links.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group text-primary focus-visible:ring-ring inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  <Send aria-hidden="true" className="h-4 w-4" />
+                  {telegramLabel}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                  />
+                </Link>
+                <a
+                  href={`mailto:${siteConfig.links.email}`}
+                  className="text-foreground hover:text-primary focus-visible:ring-ring inline-flex min-h-11 items-center gap-2 rounded-sm text-sm break-all underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  <Mail
+                    aria-hidden="true"
+                    className="text-primary h-4 w-4 shrink-0"
+                  />
+                  {siteConfig.links.email}
+                </a>
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         <div
           id="contact"
-          className="contact-anchor section-light border-border bg-card text-foreground mx-auto w-full max-w-xl min-w-0 rounded-2xl border p-5 shadow-[0_18px_60px_rgba(0,0,0,0.3)] sm:p-8 lg:mx-0"
+          className="contact-anchor section-light border-border bg-card text-foreground mx-auto w-full max-w-xl min-w-0 rounded-2xl border p-4 shadow-[0_18px_60px_rgba(0,0,0,0.3)] sm:p-6 lg:mx-0"
         >
-          <LeadForm title={form.title} subtitle={form.subtitle} />
+          {intakeEnabled ? (
+            <LeadForm title={form.title} subtitle={form.subtitle} />
+          ) : (
+            <div className="space-y-4">
+              <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                Свяжитесь напрямую
+              </h3>
+              <p className="text-muted-foreground text-base leading-relaxed">
+                Расскажите о проекте в Telegram или письмом. Обсудим задачу и
+                подходящий формат работы.
+              </p>
+              <Link
+                href={siteConfig.links.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-primary text-primary-foreground hover:bg-accent flex min-h-12 items-center justify-center gap-2 rounded-lg px-4 font-semibold"
+              >
+                <Send aria-hidden="true" className="size-4" />
+                {telegramLabel}
+              </Link>
+              <a
+                href={`mailto:${siteConfig.links.email}`}
+                className="text-primary border-border flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 text-sm font-medium break-all"
+              >
+                <Mail aria-hidden="true" className="size-4 shrink-0" />
+                {siteConfig.links.email}
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -8,6 +8,7 @@ uniform float uDpr;
 uniform float uMorph;
 uniform float uBrand;
 uniform float uHover;
+uniform float uFocus;
 uniform vec2 uPointer;
 varying vec3 vColor;
 varying float vOpacity;
@@ -45,21 +46,24 @@ void main() {
 
   // Scatter outward first, then assemble the same particles into the brand mark.
   float brand = smoothstep(0.13, 0.98, uBrand);
-  float burst = sin(uBrand * 3.14159265);
+  float burst = sin(uBrand * 3.14159265) * (1.0 - uFocus * 0.55);
   float angle = seed * 6.2831853 + aParticle.x * 2.0;
   vec2 drift = vec2(cos(angle), sin(angle)) * burst * (0.10 + seed * 0.24);
   vec2 logo = aLogo + vec2(sin(uTime * 1.2 + seed * 50.0), cos(uTime + seed * 23.0)) * 0.004;
   vec2 nearLogo = logo - cursor;
   logo += normalize(nearLogo + vec2(0.0001)) * 0.036 * exp(-dot(nearLogo, nearLogo) * 12.0) * uHover;
   vec2 assembled = mix(core, logo, brand) + drift;
-  vec2 grid = aGrid * 0.66;
+  // Gradually spread into the existing grid while slowing the apparent
+  // upward movement. Work entirely in the shader, without moving the DOM.
+  vec2 grid = aGrid * mix(0.66, 0.92, uMorph);
   vec2 position = mix(assembled, grid, uMorph);
+  position.y -= 0.10 * uMorph;
   gl_Position = vec4(position, 0.0, 1.0);
   float sparkle = pow(seed, 3.5);
   float outerSize = 1.17 + depth * 0.67 + sparkle * 1.06 + filament * 0.62 + sparks * 0.22;
   float energySize = mix(outerSize, 2.15 + sparkle * 1.5, heat);
   float size = mix(energySize, 1.70 + sparkle * 1.15, brand) + burst * 0.35;
-  gl_PointSize = uDpr * mix(size, 1.15, uMorph);
+  gl_PointSize = uDpr * mix(size * (1.0 + 0.08 * uFocus * brand), 1.15, uMorph);
   vec3 violet = vec3(0.58, 0.24, 1.0);
   vec3 blue = vec3(0.12, 0.40, 0.95);
   vec3 cyan = vec3(0.05, 0.96, 1.0);
@@ -84,10 +88,12 @@ void main() {
   float stripe = 1.0 - smoothstep(0.025, 0.12, abs(aLogo.y + aLogo.x * 1.18));
   vec3 silver = mix(vec3(0.53, 0.75, 0.88), ice, 0.45 + sparkle * 0.55);
   vec3 logoColor = mix(silver, cyan, stripe * 0.95);
-  vColor = mix(color, logoColor, brand);
+  vColor = mix(color, mix(logoColor, ice, 0.12 * uFocus), brand);
   float plasmaOpacity = (0.30 + 0.55 * depth + filament * 0.25) * (0.86 + 0.14 * sin(seed * 50.0 + uTime * 1.8));
   float coreOpacity = mix(min(1.0, plasmaOpacity), 0.88 + sparkle * 0.12, heat);
-  vOpacity = mix(mix(coreOpacity, 0.76 + sparkle * 0.24, brand), 0.26, uMorph);
+  float logoOpacity = min(1.0, 0.76 + sparkle * 0.24 + 0.12 * uFocus);
+  float dissolve = 1.0 - smoothstep(0.22, 1.0, uMorph);
+  vOpacity = mix(mix(coreOpacity, logoOpacity, brand), 0.26, uMorph) * dissolve;
 }
 `;
 

@@ -10,6 +10,7 @@ type ScrollButtonVariant = "default" | "outline";
 type ScrollButtonSize = "default" | "sm" | "lg";
 
 interface ScrollToSectionButtonProps {
+  id?: string;
   label: string;
   targetId: string;
   block?: ScrollLogicalPosition;
@@ -21,6 +22,7 @@ interface ScrollToSectionButtonProps {
 }
 
 export function ScrollToSectionButton({
+  id,
   label,
   targetId,
   block = "start",
@@ -49,6 +51,7 @@ export function ScrollToSectionButton({
 
   return (
     <Button
+      id={id}
       type="button"
       size={size}
       variant={variant}

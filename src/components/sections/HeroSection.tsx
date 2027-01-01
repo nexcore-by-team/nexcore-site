@@ -51,6 +51,7 @@ export function HeroSection() {
           </p>
           <div className="mt-4 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap">
             <ScrollToSectionButton
+              id="hero-project-cta"
               label={siteConfig.cta.label}
               targetId={siteConfig.cta.targetId}
               variant="default"

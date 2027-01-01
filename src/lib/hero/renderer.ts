@@ -9,6 +9,7 @@ interface Frame {
   particles: number;
   brand: number;
   hover: number;
+  focus: number;
 }
 
 export interface CoreRenderer {
@@ -109,6 +110,7 @@ export function createCoreRenderer(
     const morph = gl.getUniformLocation(program, 'uMorph');
     const brand = gl.getUniformLocation(program, 'uBrand');
     const hover = gl.getUniformLocation(program, 'uHover');
+    const focus = gl.getUniformLocation(program, 'uFocus');
 
     gl.enable(gl.BLEND);
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -130,6 +132,7 @@ export function createCoreRenderer(
         gl.uniform1f(morph, frame.morph);
         gl.uniform1f(brand, frame.brand);
         gl.uniform1f(hover, frame.hover);
+        gl.uniform1f(focus, frame.focus);
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.drawArrays(gl.POINTS, 0, Math.min(count, frame.particles));
       },

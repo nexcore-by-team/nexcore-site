@@ -25,6 +25,7 @@ export function useHeroCore() {
       !('ResizeObserver' in window)
     )
       return;
+    const cta = document.getElementById('hero-project-cta');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let renderer: CoreRenderer | null = null;
     let rendererFactory:
@@ -64,6 +65,9 @@ export function useHeroCore() {
     let touchPointerId: number | null = null;
     let brand = 0;
     let hover = 0;
+    let focus = 0;
+    let ctaHovered = false;
+    let ctaFocused = false;
 
     const stop = (): void => {
       cancelAnimationFrame(raf);
@@ -91,9 +95,16 @@ export function useHeroCore() {
     const updateScroll = (): void => {
       if (!visible) return;
       const rect = host.getBoundingClientRect();
+      // Start a little before the core reaches the header, but never fade on
+      // the initial screen. The host itself stays in its normal layout.
+      const start = Math.min(
+        144,
+        window.innerHeight * 0.2,
+        rect.top + window.scrollY - 24,
+      );
       const progress = Math.max(
         0,
-        Math.min(1, (48 - rect.top) / Math.max(1, rect.height * 0.7)),
+        Math.min(1, (start - rect.top) / Math.max(1, rect.height * 0.85)),
       );
       targetMorph = progress * progress * (3 - 2 * progress);
     };
@@ -147,17 +158,19 @@ export function useHeroCore() {
       if (!lastDraw || now - lastDraw >= interval - 1) {
         const delta = lastDraw ? Math.min((now - lastDraw) / 1000, 0.05) : 0;
         lastDraw = now;
-        time += delta;
         const ease = 1 - Math.exp(-delta * 6);
+        const ctaActive = ctaHovered || ctaFocused;
+        focus += ((ctaActive ? 1 : 0) - focus) * ease;
+        time += delta * (1 - focus * 0.45);
         pointerX += (targetX - pointerX) * ease;
         pointerY += (targetY - pointerY) * ease;
         morph += (targetMorph - morph) * ease;
         const touching = touchPointerId !== null;
-        const active = hovered || touching || now < touchUntil;
+        const active = ctaActive || hovered || touching || now < touchUntil;
         const repelling = hovered || touching || now < touchPulseUntil;
         hover += ((repelling ? 1 : 0) - hover) * ease;
         // Linear travel keeps the scatter/assembly phase visible in both directions.
-        const step = delta * (active ? 1 / 1.05 : 1 / 1.2);
+        const step = delta / (active ? (ctaActive ? 0.7 : 1.05) : 1.2);
         brand = active ? Math.min(1, brand + step) : Math.max(0, brand - step);
         renderer.draw({
           time,
@@ -166,6 +179,7 @@ export function useHeroCore() {
           morph,
           brand,
           hover,
+          focus,
           particles: quality[current].particles,
         });
         if (!rendered) {
@@ -242,6 +256,21 @@ export function useHeroCore() {
       if (activated || activationTimeout !== null) return;
       // Keep the initial paint and critical resources ahead of decorative work.
       activationTimeout = window.setTimeout(activate, 500);
+    };
+    const onCtaEnter = (event: PointerEvent): void => {
+      if (event.pointerType === 'touch') return;
+      ctaHovered = true;
+      if (!activated) activate();
+    };
+    const onCtaLeave = (): void => {
+      ctaHovered = false;
+    };
+    const onCtaFocus = (): void => {
+      ctaFocused = cta?.matches(':focus-visible') ?? false;
+      if (ctaFocused && !activated) activate();
+    };
+    const onCtaBlur = (): void => {
+      ctaFocused = false;
     };
     const onMotion = (): void => {
       if (reduced.matches) setReady(false);
@@ -326,6 +355,10 @@ export function useHeroCore() {
     host.addEventListener('pointerup', onTouchEnd);
     host.addEventListener('pointercancel', onTouchCancel);
     host.addEventListener('pointerleave', onLeave);
+    cta?.addEventListener('pointerenter', onCtaEnter);
+    cta?.addEventListener('pointerleave', onCtaLeave);
+    cta?.addEventListener('focus', onCtaFocus);
+    cta?.addEventListener('blur', onCtaBlur);
     canvas.addEventListener('webglcontextlost', onContextLost);
     canvas.addEventListener('webglcontextrestored', onContextRestored);
     if (!activated) {
@@ -348,6 +381,10 @@ export function useHeroCore() {
       host.removeEventListener('pointerup', onTouchEnd);
       host.removeEventListener('pointercancel', onTouchCancel);
       host.removeEventListener('pointerleave', onLeave);
+      cta?.removeEventListener('pointerenter', onCtaEnter);
+      cta?.removeEventListener('pointerleave', onCtaLeave);
+      cta?.removeEventListener('focus', onCtaFocus);
+      cta?.removeEventListener('blur', onCtaBlur);
       canvas.removeEventListener('webglcontextlost', onContextLost);
       canvas.removeEventListener('webglcontextrestored', onContextRestored);
       renderer?.dispose();

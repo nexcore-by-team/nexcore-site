@@ -26,7 +26,7 @@ export function DesktopNav() {
 
     const observe = () => {
       observer?.disconnect();
-      if (!window.matchMedia('(min-width: 1024px)').matches) return;
+      if (!window.matchMedia('(min-width: 1200px)').matches) return;
       const visible = new Set<Element>();
       // A narrow reading line below the sticky header, independent of width.
       const height = window.innerHeight;
@@ -64,7 +64,7 @@ export function DesktopNav() {
   return (
     <nav
       aria-label="Основная навигация"
-      className="hidden flex-1 items-center justify-center gap-2 lg:flex xl:gap-5"
+      className="hidden flex-1 items-center justify-center gap-4 min-[1200px]:flex xl:gap-5"
     >
       {siteConfig.navItems.map((item) => (
         <NavLink

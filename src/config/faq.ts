@@ -19,7 +19,7 @@ export interface FaqContent {
 const [landing, multipage] = servicesContent.tariffs;
 
 export const faqContent = {
-  badge: '05 / ВОПРОСЫ И ОТВЕТЫ',
+  badge: 'ВОПРОСЫ И ОТВЕТЫ',
   title: {
     prefix: 'Перед тем, как ',
     accent: 'начать.',

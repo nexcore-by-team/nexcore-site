@@ -18,7 +18,7 @@ export interface BenefitsContent {
 }
 
 export const benefitsContent = {
-  badge: '02 / ПРЕИМУЩЕСТВА',
+  badge: 'ПРЕИМУЩЕСТВА',
   title: {
     prefix: 'Что получает',
     accent: 'ваш бизнес.',

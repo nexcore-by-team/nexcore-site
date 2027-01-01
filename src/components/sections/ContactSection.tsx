@@ -8,35 +8,38 @@ import { siteConfig } from '@/config/site';
 import { isLeadIntakeEnabled } from '@/config/lead-intake';
 
 export function ContactSection() {
-  const { badge, title, description, telegramLabel, points } = ctaContent;
+  const { badge, title, description, compactDescription, telegramLabel, points } = ctaContent;
   const { form } = heroContent;
   const intakeEnabled = isLeadIntakeEnabled();
 
   return (
     <section
       aria-labelledby="contact-title"
-      className="bg-background text-foreground relative isolate overflow-hidden py-10 sm:py-14 lg:py-16"
+      className="bg-background text-foreground relative isolate overflow-hidden py-10 lg:py-16"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_45%,rgba(0,240,255,0.06),transparent_60%)]"
       />
-      <div className="mx-auto grid max-w-6xl items-start gap-6 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
-        <div className="lg:pt-2">
+      <div className="mx-auto grid max-w-6xl items-start gap-4 px-4 sm:gap-5 sm:px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
+        <div className="mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none lg:pt-2">
           <p className="text-primary mb-3 font-mono text-xs tracking-[0.15em]">
             {badge}
           </p>
           <h2
             id="contact-title"
-            className="text-foreground text-[clamp(2.75rem,6vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.055em]"
+            className="text-foreground text-[clamp(2.5rem,5vw,3.5rem)] lg:text-[clamp(2.75rem,6vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.055em]"
           >
             {title.prefix}
-            <span className="text-primary block">{title.accent}</span>
+            <span className="text-primary lg:block">{title.accent}</span>
           </h2>
-          <p className="text-muted-foreground mt-3 max-w-md text-base leading-relaxed sm:text-lg">
+          <p className="text-muted-foreground mt-3 hidden max-w-md text-base leading-relaxed sm:text-lg lg:block">
             {description}
           </p>
-          <ul className="text-foreground mt-4 space-y-2 text-sm sm:text-base">
+          <p className="text-muted-foreground mt-3 text-base leading-relaxed sm:text-lg lg:hidden">
+            {compactDescription}
+          </p>
+          <ul className="text-foreground mt-4 hidden space-y-2 text-sm sm:text-base lg:block">
             {points.map((point) => (
               <li key={point} className="flex items-start gap-3">
                 <Check
@@ -49,11 +52,11 @@ export function ContactSection() {
           </ul>
 
           {intakeEnabled && (
-            <div className="border-border mt-5 max-w-md border-t pt-3">
-              <p className="text-muted-foreground mb-1 text-sm">
+            <div className="border-border mt-3 border-t pt-2 lg:mt-5 lg:max-w-md lg:pt-3">
+              <p className="text-muted-foreground sr-only lg:not-sr-only lg:mb-1 lg:text-sm">
                 Удобнее связаться напрямую?
               </p>
-              <div className="flex flex-col items-start gap-1">
+              <div className="flex flex-wrap items-start gap-x-5 lg:flex-col lg:gap-1">
                 <Link
                   href={siteConfig.links.telegram}
                   target="_blank"

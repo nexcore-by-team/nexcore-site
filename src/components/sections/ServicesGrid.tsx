@@ -72,7 +72,7 @@ function IntegrationRow({ tariff }: { tariff: ServiceTariff }) {
 }
 
 export function ServicesGrid() {
-  const { badge, title, description, tariffs } = servicesContent;
+  const { title, description, tariffs } = servicesContent;
   const [landing, multipage, integrations] = tariffs;
 
   return (
@@ -84,9 +84,6 @@ export function ServicesGrid() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-6 grid items-end gap-3 lg:mb-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
           <div>
-            <p className="text-primary mb-3 font-mono text-xs tracking-[0.15em]">
-              {badge}
-            </p>
             <h2
               id="services-title"
               className="text-foreground text-[clamp(2.4rem,5vw,4rem)] leading-[1.05] font-semibold tracking-[-0.045em]"

@@ -17,7 +17,7 @@ export interface ProcessContent {
 }
 
 export const processContent = {
-  badge: '03 / ЭТАПЫ РАБОТЫ',
+  badge: 'ЭТАПЫ РАБОТЫ',
   title: {
     prefix: 'От идеи ',
     accent: 'до запуска.',

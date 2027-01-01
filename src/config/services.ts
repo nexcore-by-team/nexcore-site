@@ -18,7 +18,6 @@ export interface ServiceTariff {
 }
 
 export interface ServicesContent {
-  readonly badge: string;
   readonly title: {
     readonly prefix: string;
     readonly accent: string;
@@ -33,7 +32,6 @@ export interface ServicesContent {
 }
 
 export const servicesContent = {
-  badge: "01 / УСЛУГИ И ЦЕНЫ",
   title: {
     prefix: "Услуги и ",
     accent: "цены",

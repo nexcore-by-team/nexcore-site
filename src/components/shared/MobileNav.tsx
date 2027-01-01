@@ -24,6 +24,15 @@ export function MobileNav() {
   const close = (): void => setOpen(false);
 
   useEffect(() => {
+    const media = window.matchMedia('(min-width: 1200px)');
+    const onChange = (event: MediaQueryListEvent): void => {
+      if (event.matches) setOpen(false);
+    };
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
 
     const onKeyDown = (event: KeyboardEvent): void => {
@@ -60,7 +69,7 @@ export function MobileNav() {
   }, [open]);
 
   return (
-    <div ref={containerRef} className="lg:hidden">
+    <div ref={containerRef} className="min-[1200px]:hidden">
       <button
         ref={buttonRef}
         type="button"

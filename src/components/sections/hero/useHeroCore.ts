@@ -33,14 +33,15 @@ export function useHeroCore() {
     let disposed = false;
     let idleHandle: number | null = null;
     let startTimeout: number | null = null;
+    let activationTimeout: number | null = null;
     let raf = 0,
       lastDraw = 0,
       lastFrame = 0,
       time = 0;
     let size = host.clientWidth;
     let current = initialQuality(size);
-    // On touch-first devices the pre-rendered image is the default. Avoid
-    // shader compilation and rendering contention during the initial page load.
+    // Touch-first devices show the pre-rendered image during initial loading,
+    // then automatically try the lowest quality animation.
     let activated =
       window.innerWidth >= 768 &&
       !window.matchMedia('(hover: none) and (pointer: coarse)').matches;
@@ -231,6 +232,17 @@ export function useHeroCore() {
         startTimeout = window.setTimeout(start, 120);
       }
     };
+    const activate = (): void => {
+      if (activationTimeout !== null) window.clearTimeout(activationTimeout);
+      activationTimeout = null;
+      activated = true;
+      sync();
+    };
+    const onPageLoad = (): void => {
+      if (activated || activationTimeout !== null) return;
+      // Keep the initial paint and critical resources ahead of decorative work.
+      activationTimeout = window.setTimeout(activate, 500);
+    };
     const onMotion = (): void => {
       if (reduced.matches) setReady(false);
       else if (rendered && !failed) setReady(true);
@@ -250,10 +262,7 @@ export function useHeroCore() {
       }
       hovered = true;
       updatePointer(event);
-      if (!activated) {
-        activated = true;
-        sync();
-      }
+      if (!activated) activate();
     };
     const onLeave = (event: PointerEvent): void => {
       // Touch pointerleave follows pointerup; preserve the exact tap position.
@@ -263,13 +272,12 @@ export function useHeroCore() {
     };
     const onTouchStart = (event: PointerEvent): void => {
       if (event.pointerType !== 'touch' || !event.isPrimary) return;
-      activated = true;
       touchPointerId = event.pointerId;
       updatePointer(event);
       // Do not interpolate from the center or a previous tap on touch start.
       pointerX = targetX;
       pointerY = targetY;
-      sync();
+      activate();
     };
     const onTouchEnd = (event: PointerEvent): void => {
       if (event.pointerId !== touchPointerId) return;
@@ -320,8 +328,14 @@ export function useHeroCore() {
     host.addEventListener('pointerleave', onLeave);
     canvas.addEventListener('webglcontextlost', onContextLost);
     canvas.addEventListener('webglcontextrestored', onContextRestored);
+    if (!activated) {
+      if (document.readyState === 'complete') onPageLoad();
+      else window.addEventListener('load', onPageLoad, { once: true });
+    }
     return () => {
       disposed = true;
+      window.removeEventListener('load', onPageLoad);
+      if (activationTimeout !== null) window.clearTimeout(activationTimeout);
       stop();
       intersection.disconnect();
       sizeObserver.disconnect();

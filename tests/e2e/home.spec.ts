@@ -75,18 +75,40 @@ test.describe('mobile', () => {
     reducedMotion: 'no-preference',
   });
 
-  test('touch-first hero starts static, navigation and CTA remain available', async ({
+  test.beforeEach(async ({ page }) => {
+    // Simulate unavailable WebGL so the tests are independent of CI GPU support.
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+        configurable: true,
+        value: function (
+          this: HTMLCanvasElement,
+          type: string,
+          ...args: unknown[]
+        ) {
+          if (type === 'webgl' && this.closest('[data-hero-core]')) {
+            this.dataset.webglAttempted = 'true';
+            return null;
+          }
+          return Reflect.apply(original, this, [type, ...args]);
+        },
+      });
+    });
+  });
+
+  test('touch-first hero attempts automatic animation and CTA remains available', async ({
     page,
   }) => {
     await page.goto('/');
-    await page.waitForTimeout(1200);
-    await expect(page.locator('[data-hero-core]')).toHaveAttribute(
-      'data-hero-core',
-      'static',
+    const core = page.locator('[data-hero-core]');
+    await expect(core.locator('canvas')).toHaveAttribute(
+      'data-webgl-attempted',
+      'true',
+      { timeout: 15_000 },
     );
-    await page.locator('[data-hero-core]').tap();
-    // GPU availability varies in headless CI. Either the interactive visual or
-    // a static fallback is valid; the content and contact route must still work.
+    // No tap was needed. Failed WebGL leaves a readable static hero.
+    await expect(core).toHaveAttribute('data-hero-core', 'static');
+    await core.tap();
     await page.getByRole('button', { name: 'Открыть меню' }).click();
     await page
       .locator('#mobile-menu')
@@ -101,5 +123,26 @@ test.describe('mobile', () => {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(390);
+  });
+
+  test('touch-first hero respects reduced motion and resumes when allowed', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const core = page.locator('[data-hero-core]');
+    await page.waitForTimeout(1500);
+    await expect(core).toHaveAttribute('data-hero-core', 'static');
+    await expect(core.locator('canvas')).not.toHaveAttribute(
+      'data-webgl-attempted',
+      'true',
+    );
+
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(core.locator('canvas')).toHaveAttribute(
+      'data-webgl-attempted',
+      'true',
+      { timeout: 15_000 },
+    );
   });
 });

@@ -15,58 +15,55 @@ function sphere(
   ];
 }
 
-/** A spherical reactor: turbulent shell, plasma filaments, orbit lines and hot core. */
+/** A compact sphere, crossed magnetic orbits and a sparse turbulent halo. */
 function sampleReactor(
   index: number,
   random: () => number,
 ): [number, number, number] {
-  // Interleave the layers, so all quality levels retain the same composition.
   const layer = index % 100;
   const polar = Math.acos(2 * random() - 1);
   const azimuth = random() * TAU;
 
-  if (layer < 36) {
-    const radius =
-      0.92 + random() * 0.07 + 0.026 * Math.sin(azimuth * 6 + polar * 7);
+  if (layer < 43) {
+    const radius = 0.91 + random() * 0.085;
     return sphere(radius, polar, azimuth);
   }
 
-  if (layer < 76) {
-    // Four spatially twisted plasma ribbons follow the surface of the sphere.
-    const phase = Math.floor(random() * 4) * (TAU / 4);
-    const angle = phase + polar * 3.2 + (random() - 0.5) * 0.14;
-    const radius =
-      1.035 + 0.022 * Math.sin(polar * 6 + phase) + (random() - 0.5) * 0.032;
-    return sphere(radius, polar, angle);
-  }
-
-  if (layer < 82) {
-    // Thin tilted magnetic-field rings add structure without distorting the silhouette.
+  if (layer < 69) {
+    // Three independently tilted orbit planes. Their projected ellipses
+    // cross around the nucleus rather than wrapping it in horizontal bands.
+    const plane = index % 3;
+    const bearing = 0.12 + plane * (Math.PI / 3);
+    const tilt = 0.93 + plane * 0.045;
     const angle = random() * TAU;
-    const radius = 1.09 + (random() - 0.5) * 0.035;
-    const tilt = layer % 2 === 0 ? 0.82 : -0.82;
-    const x = radius * Math.cos(angle);
-    const z = radius * Math.sin(angle);
+    const radius = 1.075 + (random() - 0.5) * 0.055;
+    const u = radius * Math.cos(angle);
+    const v = radius * Math.sin(angle);
+    const y = v * Math.cos(tilt);
     return [
-      x,
-      -z * Math.sin(tilt) + (random() - 0.5) * 0.028,
-      z * Math.cos(tilt),
+      u * Math.cos(bearing) - y * Math.sin(bearing),
+      u * Math.sin(bearing) + y * Math.cos(bearing),
+      v * Math.sin(tilt) + (random() - 0.5) * 0.045,
     ];
   }
 
-  if (layer < 92) {
-    // A genuinely volumetric, compact energy source at the exact center.
-    return sphere(0.05 + 0.25 * Math.pow(random(), 0.65), polar, azimuth);
+  if (layer < 84) {
+    return sphere(0.025 + 0.25 * Math.pow(random(), 0.62), polar, azimuth);
   }
 
-  // Curved internal streams connect the hot nucleus to the cold outer field.
-  const t = random();
-  const phase = Math.floor(random() * 7) * (TAU / 7);
-  return sphere(
-    0.31 + t * 0.58,
-    0.55 + t * 2.05 + (random() - 0.5) * 0.17,
-    phase + t * 3.1 + (random() - 0.5) * 0.2,
-  );
+  if (layer < 94) {
+    // Short curved energy streams between the nucleus and the outer shell.
+    const t = random();
+    const phase = Math.floor(random() * 9) * (TAU / 9);
+    return sphere(
+      0.28 + t * 0.64,
+      0.35 + t * 2.45 + (random() - 0.5) * 0.32,
+      phase + t * 2.5 + (random() - 0.5) * 0.4,
+    );
+  }
+
+  // Sparse, irregular sparks beyond the otherwise symmetrical boundary.
+  return sphere(1.11 + random() * 0.13, polar, azimuth);
 }
 
 /** Deterministic geometry keeps the digital core consistent between visits. */
